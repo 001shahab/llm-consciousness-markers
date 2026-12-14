@@ -1,0 +1,31 @@
+{
+  "model": "google/gemma-4-E4B",
+  "loader": "AutoModelForCausalLM",
+  "class": "Gemma4ForConditionalGeneration",
+  "dtype": "bfloat16",
+  "device": "mps",
+  "load_seconds": 10.3,
+  "n_params_b": 7.941,
+  "torch": "2.15.0",
+  "transformers": "5.27.1",
+  "layer_output_shape": {
+    "layer_out": [
+      1,
+      8,
+      2560
+    ],
+    "tuple": false
+  },
+  "layers_path": "model.language_model.layers",
+  "n_layers": 42,
+  "n_hidden_states": 42,
+  "d_model": 2560,
+  "seq_len": 10,
+  "sham_max_abs_diff": 0.0,
+  "inject_diff_before_pos": 0.0,
+  "inject_diff_at_L_pos_rel": 0.9999514818191528,
+  "hf_hidden_states_match_hook_capture_max_abs": 114.93359375,
+  "inject_diff_last_layer_after_pos": 21.623111724853516,
+  "probe_seconds": 4.49,
+  "mps_allocated_gb": 15.89
+}

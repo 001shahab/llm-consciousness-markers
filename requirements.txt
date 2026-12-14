@@ -1,0 +1,13 @@
+torch>=2.4
+transformers>=4.46
+accelerate>=1.0
+safetensors
+huggingface_hub>=0.25
+nnsight>=0.4
+numpy>=1.26
+scipy>=1.11
+pandas>=2.1
+statsmodels>=0.14
+matplotlib>=3.8
+python-dotenv>=1.0
+pytest>=8

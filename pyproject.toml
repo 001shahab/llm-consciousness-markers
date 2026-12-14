@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-consciousness-markers"
+version = "0.1.0"
+description = "Building theory-derived consciousness-indicator modules into open-weight LLMs and measuring their functional signatures (pre-registered)."
+requires-python = ">=3.11"
+dependencies = ["torch>=2.4", "transformers>=4.46", "accelerate>=1.0", "safetensors", "huggingface_hub>=0.25",
+                "nnsight>=0.4", "numpy>=1.26", "scipy>=1.11", "pandas>=2.1", "statsmodels>=0.14",
+                "matplotlib>=3.8", "python-dotenv>=1.0", "pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
