@@ -63,3 +63,10 @@ the engineering smoke runs in entry 15 (4 training steps, quarter-size battery),
     at 19.75 GB driver memory), 4-step training of S-full, C1 and S2, and a quarter-size battery of S0, S-full, C1, S2,
     C2, C3, C4, LES and C5 (seed 0). They were used only to debug code (entries 12 and 13 came from this) and to
     estimate run time. Their files are under checkpoints/smoke, results/phase3_train/smoke and results/smoke_battery.
+
+## Post-freeze deviations (v1.0)
+
+16. **2026-12-14: Orchestration only.** Added scripts/pipeline.sh, which runs train_build.py, run_battery.py and
+    analyze_battery.py one after another with the same memory caps as run_safe.sh. analyze_battery.py also prints
+    progress timestamps. No measure, statistic or setting changed. Observed training speed is about 1.67 s per optimiser step
+    (S1), so about 28 min per run, slower than the feasibility estimate.
