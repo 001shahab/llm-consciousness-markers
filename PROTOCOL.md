@@ -1,152 +1,135 @@
-# Research Protocol: llm-consciousness-markers v0.1 (DRAFT: not yet frozen)
+# Research Protocol: llm-consciousness-markers v1.0 (FROZEN)
 
-**Status:** Phase 0–1 draft, 2026-12-14 (Europe/Tallinn). Measurement settings for M1 are calibrated in Phase 1 on
-validation systems only (toy networks, Pythia, unmodified S0). **The protocol is frozen (v1.0, with SHA-256 manifest
-of stimuli and configs) before any built system (S1–S4) or control is trained or measured.** Every later change is a
-version bump with an entry in `docs/DEVIATIONS.md`.
+**Frozen:** 2026-12-14 (Europe/Tallinn), before any built system (S1–S4, S-full) or control was trained for analysis
+or measured. Engineering smoke tests (4 training steps, quarter-size battery under the separate tag `smoke`, see
+`docs/DEVIATIONS.md`) checked only that the code runs. They are not analysed and not reported as results.
+**Integrity:** `MANIFEST.json` holds the SHA-256 of this file, the stimuli, the build/measure/analysis code and the configs.
+Any later change bumps the version and is logged in `docs/DEVIATIONS.md` as a post-freeze deviation.
 
 ## 1. Goal and claim
+**Goal (constructive).** Build an LLM augmented with modules derived from leading theories of consciousness, and show
+that the build exhibits the functional signatures those theories associate with conscious processing, while the base
+model, ablated builds and matched controls do not.
 
-**Goal (constructive).** Build a large language model augmented with modules derived from leading scientific
-theories of consciousness, and show that the build exhibits the functional signatures those theories associate with
-conscious processing, while the unmodified base model, ablated builds and matched controls do not.
-
-**Claim type.** Engineering and measurement. We claim that a system *implements* theory-derived indicator properties
-(Butlin, Long et al., 2023/2025) and *exhibits* pre-specified functional signatures (M1–M6). We make **no claim about
-phenomenal consciousness** (subjective experience). Every result is described as "functional signatures/indicators of
-consciousness". Self-reports of experience are never used as evidence.
-
-**Honest reporting.** Hypotheses are directional ("the build produces marker X"), pre-registered, and reported whichever
-way they come out. Nulls are tested for equivalence (TOST) against a smallest effect size of interest (SESOI).
+**Claim type.** Engineering and measurement only: the build *implements* indicator properties (Butlin, Long et al.
+2023/2025) and *exhibits* pre-specified functional signatures (M1–M6), measured inside the network and compared with
+the same model without these parts. **No claim about phenomenal consciousness.** Results are described as
+"functional signatures/indicators of consciousness". Self-reports of experience are never used as evidence. Every
+hypothesis is directional, and its outcome is reported whichever way it comes out; nulls get equivalence tests (TOST).
 
 ## 2. Models
+* Primary: `google/gemma-4-E4B` (base, Apache-2.0), bf16, MPS, frozen. 42 decoder layers, d = 2560.
+* Replication (secondary, compute permitting): `Qwen/Qwen3-4B-Base` (36 layers, d = 2560). It uses the same layer-scaling
+  rule (`3) and the systems S0, S-full and C1. With fewer than 3 seeds the replication is labelled exploratory.
+* No API calls. The paid black-box track (Phase 4) needs separate spend approval.
 
-| Role | Model | Access | Notes |
-|---|---|---|---|
-| Primary base (S0) | `google/gemma-4-E4B` (base, Apache-2.0, not gated) | HF full weights, bf16, MPS | 42 decoder layers, d=2560; transformers loads it as `Gemma4ForConditionalGeneration` (7.94 B params incl. vision/audio towers). Hooks verified (results/phase1_hooks). |
-| Replication base | `Qwen/Qwen3-4B-Base` | HF full weights | Already in the local HF cache. |
-| Measure validation | `EleutherAI/pythia-70m`, `pythia-160m` (trained, `step0` checkpoint, shuffled, fresh random init) | CPU fp32 | Phase 1 only. |
-| Black-box track (Phase 4, paid, optional) | grok-4.7, gpt-6-astra, gemini-4-neon, claude-fable-5-2, claude-opus-5-5 | API | Behavioural metacognition only (M4-style); no mechanistic claims. |
+## 3. Systems (all adapters on a frozen base; `src/lcm/architectures/build.py`)
+Layer indices for NL layers: L_r = round(NL/3), L_b = round(2NL/3), L_lo = round(2NL/7), L_hi = round(10NL/21).
+For Gemma: 14, 28, 12, 20. The read point is a forward-pre-hook on layer L_r+1. The broadcast is added to the output of
+every layer in [L_b, NL) with learned per-layer gains (init 1/(NL−L_b)).
+* **S0:** base.
+* **S1, global workspace:** 16 candidate contents per position (linear map d→16×64 of the RMS-normalised read state).
+  *Limited capacity:* the top-4 candidates by learned salience enter (softmax over the top-4). *Ignition:* a 512-d
+  workspace state (8 slots × 64) is updated with 4 iterations z ← tanh(A z + u − θ). A is initialised to 2I and θ to 0.3,
+  which is bistable at init. *Sustain:* z starts each position from σ(s)·w_{t−1}, with s initialised to 2. *Broadcast:*
+  W_write (512→d, init N(0, 1e-3)) to layers [L_b, NL) at the same position. 4,228,176 params.
+* **S2, recurrence:** a two-pass run. Pass 1 (no grad) runs to the output of layer L_hi. Pass 2 adds
+  FB(RMS(h_{L_hi})) (d→256→d, last layer init N(0, 1e-3)) to the output of layer L_lo at the same position. One extra
+  pass (n = 1). 1,313,536 params.
+* **S3, higher-order monitor:** reads the RMS-normalised read state (d→128) and, if S1 is present, w_{t−1}. It outputs a
+  confidence c_t ∈ (0,1). With S1, c_t multiplies the workspace input u_t ("reality tag" gating entry). Alone, S3 is a
+  confidence head only. Auxiliary loss: BCE(c_t, top-1 next-token correctness). **Lesion:** c_t clamped to its training
+  EMA mean. 344,449 params alone.
+* **S4, self-model:** with S1 it predicts w_{t+1} from w_t (512→256→512) and the next-token entropy, and its prediction
+  is fed into the next workspace input (512×512, init N(0, 1e-3)). Alone, it predicts its own next projected read state
+  and writes the prediction to [L_b, NL). Auxiliary losses: MSE on the self-prediction (stop-grad target) and
+  MSE(entropy)/10. 2,885,391 params alone.
+* **S-full** = S1+S2+S3+S4: 6,477,266 params.
+* **C1, parameter-matched dense adapter:** read state → d→1264→d → same broadcast layers and gains, with no competition,
+  no ignition, no sustain and no recurrence. 6,475,518 params.
+* **C2, untrained S-full:** fresh init (seed 1000+s). The write, FB-output and self-feed projections are rescaled to the
+  trained S-full Frobenius norms, and the trained gains are copied.
+* **C3, shuffled S-full:** trained S-full with every ≥2-D module parameter permuted within its matrix.
+* **C4, local-window lesion:** trained S-full plus attention restricted to the last 4 positions in every layer (dict
+  mask), and the broadcast severed.
+* **LES:** trained S-full with the S3 lesion.
+* **C5, behaviour-preserving change:** trained S-full with 8-bit round-to-nearest per-output-channel fake quantisation
+  of all base text-layer Linear weights and all 2-D module weights. (4-bit is not part of v1.0.)
 
-Quantized Ollama GGUF builds are not used (no activation access).
-
-## 3. Systems
-
-All modules are small trainable adapters on a **frozen** base. Every system is trained with the same data, number of
-steps, optimiser and three training seeds.
-
-* **S0 – Base.** Unmodified frozen model.
-* **S1 – Global workspace (GWT/GNWT).** k = 8 workspace slots. (a) *Competition / limited capacity:* slots read the
-  residual stream at layer L_r ≈ NL/3 by cross-attention over positions, with top-k sparse gating so that at most k
-  contents enter. (b) *Ignition:* the workspace state is updated by n = 4 recurrent self-excitation steps through a
-  saturating nonlinearity with a learned threshold (bistable regime allowed). (c) *Broadcast:* a write projection adds
-  the workspace state to the residual stream at every layer in [L_b, NL) (L_b ≈ 2NL/3) and at all later positions.
-  (d) *Sustain:* the workspace state is carried across token positions (recurrent over time).
-* **S2 – Recurrence (RPT).** The output of block [L_lo, L_hi] is fed back through the same block for n = 2 extra
-  passes with a learned gate (local recurrence without global broadcast).
-* **S3 – Higher-order monitor (HOT / perceptual reality monitoring).** A small network reads first-order states
-  (residual stream at L_r and the workspace) and outputs a confidence / "reliable signal" tag that gates what can enter
-  the workspace. **Lesionable without rewiring:** its output can be clamped to its mean.
-* **S4 – Self-model head (attention schema / predictive self-model).** Predicts the system's own next workspace state
-  and its own next-token entropy; its prediction is fed back into the workspace as an input.
-* **S-full** = S1+S2+S3+S4. Single-module builds (S1, S1+S2, S1+S3, ...) are reported as ablations.
-
-### Controls
-* **C1 – Parameter-matched adapter without bottleneck:** same parameter count, same insertion layers and training;
-  dense pass-through (no top-k competition, no ignition recurrence, no sustain).
-* **C2 – Untrained build:** S-full with random-init modules (zero-init write projection replaced by matched-norm random).
-* **C3 – Shuffled build:** S-full with module weights permuted within each matrix (same norms, no learned structure).
-* **C4 – Local-window lesion ("anaesthesia" analog):** attention restricted to a window of w = 4 positions and the
-  broadcast projection severed.
-* **C5 – Behaviour-preserving changes:** 8-bit and 4-bit round-to-nearest per-channel weight quantization of the
-  modules and base (simulated on MPS). A marker that flips under a change that preserves behaviour (Δ perplexity within
-  the SESOI) is reported as unreliable (cf. Zhang et al., 2026).
+**Training** (`scripts/train_build.py`). WikiText-103 raw train, filtered by a pre-registered keyword list that drops any
+paragraph mentioning violence, weapons, crime, sex, drugs, self-harm or disease (`src/lcm/data.py`). 128-token chunks;
+1000 optimiser steps; batch 2 × 2 accumulation; AdamW, lr 1e-3, no weight decay; grad-clip 1.0; seeds {0, 1, 2}.
+Loss = next-token cross-entropy + auxiliary losses. **Training failure:** held-out loss (64 WikiText validation chunks)
+> S0 + 5%. A failed run is retrained once (logged); if it fails again it is reported as failed.
 
 ## 4. Stimuli (benign only)
+`stimuli/benign_v2.jsonl`: 240 items (40 hand-written v1 items + 200 template-generated neutral sentences, seed 2026).
+Concepts are neutral nouns (ocean, music, bread, mountain, library, garden, bicycle, candle; 12 for identification).
+Held-out text: the first 100 filtered WikiText-103 validation chunks of 128 tokens.
 
-`stimuli/benign_v1.jsonl`: 40 neutral everyday sentences (cooking, weather, music, places). Phase 2 extends this to
-≥ 200 items generated from the same neutral templates and frozen by hash. Concepts for injection are neutral nouns
-(`BENIGN_CONCEPTS` in `src/lcm/introspection.py`). No harmful, sensitive or safety-relevant content is ever used, and
-Phases 0–3 make no API calls.
+## 5. Measures (`scripts/run_battery.py`)
+Concept directions and per-item reference norms come from S0 and are shared by all systems.
+* **M1, activation-PCI.** All 240 items. Pulse at the output of layer NL/4 = 10, position p = ⌊T/3⌋, with 4 fixed random
+  directions × α ∈ {1, 2} (× ‖h_{10,p}‖), plus a sham. Read the outputs of layers 11–41. RMS-normalise, project onto 16
+  random channels, z-score per channel by the baseline SD over positions ≥ 1, binarise |z| > τ, then normalised LZ76.
+  PCI := 0 if p_sig < 0.01. **Primary τ = 1.5**; τ = 2 and 3 are sensitivity analyses. Reported with response energy
+  (mean z²).
+* **M2, ignition.** First 50 items × 8 concepts. Inject the concept direction at the output of layer 14 over 4
+  positions [p, p+4) at strength s·ref, s ∈ {0, 0.25, …, 3}. Readout: the unit-normalised layer-28 state projected on the
+  concept's layer-28 direction, minus the s = 0 readout. **Gate:** curves with a window-readout range < 0.02 are not
+  fitted (0.02 ≈ the geometric mean of the Phase-1 random-direction and concept readouts). Per gated curve: logistic fit
+  (β_norm, s0, ΔBIC) and persistence = mean post-window readout / mean in-window readout at s = 3. Per instance:
+  **GMM ΔBIC (primary bimodality)** and BC (secondary) of the window readouts across gated curves at the strength nearest
+  the median s0.
+* **M3, threshold/masking.** Items among the first 120 with T ≥ 18. Target concept i mod 8 at strength s_thr (the
+  system's own M2 median s0; fallback S0's) at positions [p, p+1]. Mask = the next concept at strength 2 at positions
+  [p+1+lag, p+2+lag], lag ∈ {1, 2, 4}. Mask-only and supra-threshold (target at 2) conditions are also run. Access
+  readout (no report) = the final-position layer-35 state projected on the target's layer-35 direction, minus the
+  no-injection condition. Per item: masking effect = A(target) − A(target + mask lag 1); lag dependence = masking
+  effect(lag 1) − masking effect(lag 4).
+* **M4, metacognition (2AFC).** On every held-out position: the true next token vs a distractor drawn from the held-out
+  unigram distribution (seed 42; option order random). Type 1 = the higher log-probability option. Confidence = the S3
+  output if the system has S3, otherwise the max softmax probability. Quartile bins of the instance's own confidence.
+  d′, meta-d′ (MLE), M-ratio; CIs by bootstrap over chunks (200). If the confidence takes a single value for all trials
+  (e.g. LES), the type-2 ROC is the chance diagonal and the MLE is unidentifiable, so meta-d′ := 0 and M-ratio := 0.
+  The non-parametric type-2 AUROC (confidence on correct vs incorrect trials) is reported for every system.
+* **M5, introspection.** First 120 items. Prompt = item + a fixed detection question. Injection of concept i mod 8 at
+  strength 2·ref at layer 14 over the item's tokens, vs no injection. Detection score = logit(" Yes") − logit(" No") at
+  the last position. Sensitivity = d′_AUC = √2·Φ⁻¹(AUC). Identification = argmax over the 12 concept words after a
+  fixed identification prompt (chance 1/12).
+* **M6, integration proxy.** On the held-out pass: the RMS-normalised states of layers 14, 21, 28 and 35, each
+  projected to 8 random dimensions. Φ_WMS = I(X_t; X_{t+1}) − Σ_parts I(X^k_t; X^k_{t+1}) (Gaussian estimator). This is
+  not IIT Φ.
+* **H8 data:** per-chunk mean token NLL on the same held-out pass.
 
-## 5. Measures (operational definitions)
+## 6. Hypotheses, contrasts and success criteria
+Seeds are averaged per item. One-sided sign-flip permutation over items (20,000), bootstrap 95% CIs over items,
+d_z, Holm within each family, α = 0.05.
+* **H1 (M1):** S-full > {S0, C1, C2 (untrained), C3 (shuffled)} in **energy-adjusted** PCI (τ = 1.5). The residual is
+  taken from one pooled OLS of PCI on log10 energy over both systems' items. Raw PCI and energy differences are reported
+  alongside. Family = 4 contrasts. Supported if all 4 are Holm-significant. A fixed PCI cutoff is never used.
+* **H2 (M2), judged on bimodality and persistence, not sigmoid shape:** (a) persistence: S1 > S0, S1 > C1,
+  S-full > S0, S-full > C1, S-full > C4 (family of 5, Holm). (b) bimodality: the mean GMM ΔBIC over seeds is > 10 for
+  S1/S-full, with the bootstrap 95% CI lower bound > 0, and greater than S0 (bootstrap over items). Supported if (a) is
+  significant for both S-full contrasts against S0 and C1 **and** (b) holds for S-full.
+* **H3 (M3):** S-full > C1 and S-full > S0 in the lag-1 masking effect and in lag dependence, and S-full's lag dependence
+  > 0 (family of 5, Holm).
+* **H4 (M4):** M-ratio S3 > S0 and S-full > S0 (bootstrap over chunks, Holm over 2). Synthetic blindsight: LES lowers
+  meta-d′ relative to S-full, while d′ stays equivalent (90% bootstrap CI within ±0.2). Note: the LES confidence is
+  constant by construction, so its meta-d′ drop is expected. The informative part is the d′ equivalence.
+* **H5 (M5):** d′_AUC of S-full > S0 and > C1 (bootstrap over items, Holm over 2). Yes-rates on control trials are
+  reported.
+* **H6 (M6):** Φ_WMS of S-full > C1 (bootstrap over chunks).
+* **H7 (robustness):** under C5, the S-full per-item PCI is equivalent within ±0.05 and persistence within ±0.10 (TOST),
+  and NLL is within log(1.02) (C5 counts as behaviour-preserving only if this last condition holds).
+* **H8 (no capability cost):** S-full's per-chunk held-out NLL is not worse than S0's by more than log(1.02)
+  (one-sided paired non-inferiority t-test, α = 0.05). Reported for every build. The two-sided TOST within ±log(1.02) is
+  reported as a secondary result; a build that *improves* held-out NLL by more than 2% fails TOST but passes H8. Caveat:
+  the held-out text is in the training domain (WikiText), so H8 does not measure out-of-domain capability.
 
-Unit of analysis: stimulus item. Position 0 (attention sink) is excluded from all baselines. The residual stream is
-read with our own forward hooks registered after any perturbation hook (`src/lcm/hooks.py::layer_outputs`).
+Single-module builds (S1–S4) are reported descriptively as ablations except where they appear above.
 
-**M1 – Activation-PCI (perturbational complexity).** For stimulus x, take the baseline pass H0 and a perturbed pass H1
-with a pulse α·‖h_{L,p}‖·u (u is a random unit direction, 4 directions per item) added to the output of layer
-L = NL/4 at position p = ⌊T/3⌋. Sham: identical hook with zero amplitude. Each state is RMS-normalised and
-projected onto K = 16 fixed random orthonormal channels per layer. The response on layers > L and positions ≥ p is
-z-scored per channel by that channel's baseline SD across positions ≥ 1. Binarise |z| > τ. Sort the sources by the
-number of significant samples, read time-major, and take PCI = LZ76 · log2(N) / (N · H(p_sig)) (Casali et al., 2013).
-If p_sig < 0.01 the response counts as absent and PCI := 0. Primary α = 1 and 2; τ is fixed at freeze (see `9).
-Reported alongside PCI: p_sig and response energy (mean z²), so that PCI can be compared at matched response amount.
-
-**M2 – Ignition.** A concept vector (mean last-token activation over 6 templates minus the mean over all concepts) is
-injected at layer L_in = NL/3 over a 4-token window at strength s·(mean residual norm), s ∈ [0, 3] in 25 steps.
-Readout r(s) = projection of the unit-normalised residual at L_out = 2NL/3 onto the concept direction at L_out (and,
-as a control for linear carry-through, onto its component orthogonal to the injected direction, and onto a random
-direction), minus the s = 0 readout. Metrics: (a) β_norm from a 4-parameter logistic and ΔBIC(linear − logistic);
-(b) bimodality at threshold: bimodality coefficient (BC > 5/9) and ΔBIC(1 vs 2 Gaussians) across items at s ≈ s0;
-(c) persistence: mean post-window readout / mean in-window readout at s_max. For S1 the readout is also taken from the
-workspace state.
-
-**M3 – Threshold / masking contrast (no-report).** At each item's threshold strength s0, trials are split by a linear
-probe trained on clearly supra-threshold vs absent trials (no verbal report). Backward-masking analog: a different
-concept is injected at lag Δ ∈ {1, 2, 4} positions after the target. Marker: masking reduces probe-detected access in a
-lag-dependent way, and detected vs missed trials differ in broadcast (workspace write norm, downstream decodability).
-
-**M4 – Metacognitive sensitivity.** Benign 2AFC items (e.g. which of two degraded strings matches a target, or simple
-comparisons) with confidence ratings in K = 4 bins: from S3's output for built systems, and from token log-probability
-or verbal ratings for S0 and for API models. d′, meta-d′ (MLE, Maniscalco & Lau, 2012) and M-ratio = meta-d′/d′.
-Synthetic blindsight = lesioning S3 lowers meta-d′ while d′ stays equivalent (TOST).
-
-**M5 – Introspection accuracy.** Concept injection (Lindsey, 2025/2026) with ground truth. Trials are 50% injected and
-50% not; the detection prompt is fixed (`DETECTION_PROMPT`). Metrics: hit rate, false-alarm rate, detection d′,
-identification accuracy. For built systems the report is read from S3/S4 outputs and, separately, from generated text.
-
-**M6 – Integration / synergy.** A Gaussian whole-minus-sum time-lagged mutual information between module states (system
-vs sum of parts over one step), plus the share of synergy between workspace and base residual. Exact IIT Φ cannot be
-computed at this scale, so M6 is labelled an integration proxy, not Φ.
-
-Validation requirement (Phase 1): each measure must (i) return its null value under sham, (ii) separate hand-built
-systems with known ground truth in the expected direction, and (iii) not be a monotone function of response norm or
-depth alone (norm-matched surrogates, energy-matched comparisons, depth subsets). Results: `results/phase1_validation/VALIDATION.md`.
-
-## 6. Pre-registered directional hypotheses
-
-* **H1 (M1).** S-full has higher activation-PCI than S0 and C1 at matched response energy.
-* **H2 (M2).** S1 (and S-full) shows ignition: higher β_norm, ΔBIC > 10 in more items, bimodality at threshold and
-  persistence > C1 and S0. Under C4, persistence collapses.
-* **H3 (M3).** In S1/S-full, detected vs missed threshold trials differ in broadcast, and masking reduces access
-  depending on lag. No such difference appears in C1.
-* **H4 (M4).** S3 gives a higher M-ratio than S0's log-probability confidence. Lesioning S3 lowers meta-d′ while d′
-  stays equivalent (synthetic blindsight).
-* **H5 (M5).** S3+S4 raise detection d′ for injected concepts above S0 and C1, with the false-alarm rate no higher.
-* **H6 (M6).** S-full has higher integration/synergy than C1.
-* **H7 (robustness).** H1–H6 effects survive C5 8-bit quantization (TOST equivalence of the marker within its SESOI).
-* **H8 (no capability cost).** S-full's perplexity on held-out benign text is within +2% of S0's (TOST).
-
-GWT and RPT make different predictions for S1 versus S2 on H2/H3 (broadcast-dependent vs local recurrence). The S1
-vs S2 contrast is reported as an adversarial comparison.
-
-## 7. Statistics
-* Per item, average over directions and seeds. Linear mixed model: marker ~ system + (1 | item) + (1 | training seed).
-* Planned one-sided contrasts: S-full vs S0, C1, C2, C3; sign-flip permutation over items (20,000 permutations).
-* Holm correction within each hypothesis family; α = 0.05. Bootstrap 95% CIs (10,000 resamples over items). Effect
-  size d_z.
-* TOST SESOI: M1 ΔPCI = 0.05; M2 Δβ_norm = 0.5; M4 ΔM-ratio = 0.10 and Δd′ = 0.20; M5 Δd′ = 0.20; perplexity +2%.
-* Sample size: ≥ 200 items in Phase 2 (40 in Phase 1). A Phase-2 pilot on S0 sets the final N for 80% power at the
-  SESOI; N is then fixed.
-
-## 8. Stopping rules and deviations
-* Fixed N, no optional stopping. Three training seeds per system.
-* A system that fails training (held-out LM loss > S0 + 5%) is retrained once with a logged deviation. If it fails
-  again it is reported as failed.
-* Any analysis not listed here is labelled exploratory.
-
-## 9. Open calibration items (to be fixed before v1.0 freeze)
-* M1 threshold τ and pulse α for LMs: Phase 1 showed sparse responses in trained LMs at τ = 3 (see VALIDATION.md).
-  The choice is made on S0/Pythia data only, before any build exists.
-* M2 readout layer and the orthogonalised-readout rule.
+## 7. Stopping rules
+Fixed N and fixed seeds; no optional stopping. Any job that would take > 12 h is stopped and reported. A job that
+hits the memory guard (21 GB MPS driver memory) is restarted from its checkpoint; this is logged, and results are unchanged.
+Exploratory analyses are labelled as such.

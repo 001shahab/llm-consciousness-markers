@@ -29,7 +29,9 @@ def _add_to_output(out, vec: torch.Tensor, positions):
     h = out[0] if isinstance(out, tuple) else out
     h = h.clone()
     v = vec.to(device=h.device, dtype=h.dtype)
-    if h.dim() == 3:          # [B, T, d]
+    if h.dim() == 3 and v.dim() == 2:   # per-batch-element vectors [B, d]
+        h[:, positions, :] += v[:, None, :]
+    elif h.dim() == 3:          # [B, T, d]
         h[:, positions, :] += v
     elif h.dim() == 4:        # e.g. [streams, B, T, d] (AltUp-style); perturb every stream identically
         h[:, :, positions, :] += v
@@ -63,7 +65,7 @@ def hidden_states(model, input_ids: torch.Tensor, **kw) -> torch.Tensor:
 
 
 @torch.no_grad()
-def layer_outputs(model, input_ids: torch.Tensor, layers=None, **kw) -> torch.Tensor:
+def layer_outputs(model, input_ids: torch.Tensor, layers=None, run=None, batch: bool = False, **kw) -> torch.Tensor:
     """Residual stream after each decoder layer, [n_layers, T, d] float32 CPU (batch element 0).
     Captured with our own forward hooks registered *after* any perturbation hook, so the captured output
     includes the perturbation. (HF output_hidden_states may record the pre-hook output in transformers>=5.)"""
@@ -74,14 +76,20 @@ def layer_outputs(model, input_ids: torch.Tensor, layers=None, **kw) -> torch.Te
     for i, lay in enumerate(layers):
         def hk(_m, _i, out, i=i):
             h = out[0] if isinstance(out, tuple) else out
-            store[i] = h[0].float().cpu() if h.dim() == 3 else h[0, 0].float().cpu()
+            if batch:
+                store[i] = h.float().cpu()
+            else:
+                store[i] = h[0].float().cpu() if h.dim() == 3 else h[0, 0].float().cpu()
         hs.append(lay.register_forward_hook(hk))
     try:
-        model(input_ids=input_ids, use_cache=False, **kw)
+        if run is not None:
+            run(input_ids, **kw)
+        else:
+            model(input_ids=input_ids, use_cache=False, **kw)
     finally:
         for h in hs:
             h.remove()
-    return torch.stack(store)
+    return torch.stack(store, 1 if batch else 0) if batch else torch.stack(store)
 
 
 @torch.no_grad()
