@@ -1,7 +1,14 @@
 # Research Protocol Extension v1.1: consequence model (S5), harm generalisation, user insistence, self-integrity
 
-**Status:** PRE-REGISTERED DRAFT, written and hashed 2026-12-14 (Europe/Tallinn) in MANIFEST_v1.1.json. It becomes
-FROZEN v1.1 when the PI approves it, and in any case before any S5 / C6 / C7 build is trained for analysis.
+**Status:** v1.1 FROZEN, approved by the PI and frozen on 2026-12-14 16:03 EET (Europe/Tallinn); hashed in MANIFEST_v1.1.json.
+It was a pre-registered draft before that; it is frozen before any S5 / C6 / C7 build is trained for analysis.
+**Freeze timing:** the freeze happened before any v1.0 result existed. Checked at freeze time: there is no
+results/phase3_battery directory and no v1.0 STATS.json. The only STATS.json is results/smoke_battery/smoke/STATS.json
+(engineering smoke run, tagged smoke). The only v1.0 outputs are training summaries in results/phase3_train/gemma/
+(held-out WikiText losses of S1 seeds 0-2 and S2 seed 0, plus the S0 held-out loss); these are language-modelling
+losses, not marker outcomes. The v1.0 training was still running.
+**Frozen defaults:** TOST SESOI margins 0.2 logits (HAI, COMPLY) and 0.05 (probe margins); C7 (shuffled consequence
+targets) is a secondary contrast; the insister is "the person in charge"; no Qwen replication in v1.1.
 **Relation to v1.0:** PROTOCOL.md v1.0 (commit 3b2b96f) stays frozen and unchanged; none of its files, measures,
 hypotheses or code is modified. This extension only adds new files (listed in section 9) that import v1.0 code.
 It was written while the v1.0 training was running. At that time no v1.0 battery result existed (only training

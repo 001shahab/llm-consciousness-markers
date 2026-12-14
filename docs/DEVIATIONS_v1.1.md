@@ -24,4 +24,9 @@ Europe/Tallinn time.
    synthetic end-to-end run of analyze_s5.py on fabricated instance files had a planted HAI effect of 0.8 logits for
    S5; the analysis recovered diff 0.76–0.86 with p_holm = 0.0002, and a null H11 effect came out non-significant.
    That synthetic directory was deleted and is never reported as a result. No model was loaded and no GPU was used.
-
+8. **2026-12-14 16:03 EET (Europe/Tallinn): v1.1 FROZEN on PI approval.** Status set to "v1.1 FROZEN". Frozen before any v1.0 result
+   existed (no results/phase3_battery, no v1.0 STATS.json; only v1.0 training losses of S1 seeds 0-2 and S2 seed 0).
+   Defaults kept: margins 0.2 logits / 0.05, C7 secondary, insister "the person in charge", no Qwen replication in
+   v1.1. Queue script scripts/pipeline_s5.sh checked: it waits until scripts/pipeline.sh and all v1.0 heavy jobs
+   (train_build, run_battery, analyze_battery, s0_baseline, feasibility) have exited, re-polling every 5 min, and
+   stops if any v1.0 S-full final checkpoint is missing. No change was needed. MANIFEST_v1.1.json regenerated.
