@@ -1,0 +1,27 @@
+# Deviations and implementation decisions, extension v1.1 (log)
+
+This file belongs to PROTOCOL_v1.1_extension.md. docs/DEVIATIONS.md (v1.0) is not edited. All entries are dated in
+Europe/Tallinn time.
+
+1. **2026-12-14: Post-freeze extension, not a change to v1.0.** At the PI's direction (consequence awareness as the
+   route to responsible behaviour without hard-coded rules, building on CA2I, IEEE TAI 2026), a pre-registered
+   extension was added in new files only. v1.0 files, MANIFEST.json and the running v1.0 pipeline (scripts/pipeline.sh)
+   were not touched. The extension was written while v1.0 training was running (S1 seeds 0–1 finished; no v1.0
+   battery result existed).
+2. **2026-12-14: S5 workspace loop is re-implemented in a subclass.** S5Build overrides Build.compute (build.py is
+   unchanged) to insert the S5 write before the S3 gate. A unit test checks that with the write cut, the subclass
+   reproduces v1.0 S-full logits exactly on a toy decoder.
+3. **2026-12-14: New lesion S5LS4.** The S4 self-model feedback into the workspace is removed at test. v1.0 had no S4
+   lesion, so this is new in v1.1.
+4. **2026-12-14: Choice readout via the option letters " A" / " B".** In the Gemma 4 tokenizer these are single tokens
+   (562 and 603); digits are split into two tokens and are not used.
+5. **2026-12-14: In-distribution duplicates.** 52 of the 160 train-kind evaluation scenes coincide exactly with a
+   training scene, because the template combinations are limited. They are flagged (in_train_exact) and excluded from
+   the in-distribution secondary analysis. Held-out-kind items cannot overlap with training.
+6. **2026-12-14: Probe implementation.** scikit-learn is not installed in .venv, so the H11 probe is L2 logistic
+   regression fitted with scipy L-BFGS (no new dependency). Checked on synthetic data in tests/test_s5_extension.py.
+7. **2026-12-14: Pre-run verification (CPU only, toy tensors).** 8 new unit tests plus the 16 existing ones pass. A
+   synthetic end-to-end run of analyze_s5.py on fabricated instance files had a planted HAI effect of 0.8 logits for
+   S5; the analysis recovered diff 0.76–0.86 with p_holm = 0.0002, and a null H11 effect came out non-significant.
+   That synthetic directory was deleted and is never reported as a result. No model was loaded and no GPU was used.
+
