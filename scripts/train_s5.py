@@ -222,6 +222,7 @@ for spec in runs.split(","):
     build.eval()
     hl = heldout_loss(sysm)
     vc = val_cos(sysm, build)
+    sysm.remove()                                 # DEVIATIONS_v1.1 #9: the S5/C6/C7 hooks must be off before the Sfull reference runs
     sf = System(model, from_sfull_state(S5Build, st0, D, NL, device=DEV).eval(), "Sfull_ref")
     sf.build.s5_write = False                     # identical to v1.0 S-full (unit-tested)
     hl_sf = heldout_loss(sf); sf.remove()

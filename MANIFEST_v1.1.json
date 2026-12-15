@@ -7,12 +7,34 @@
     "PROTOCOL_v1.1_extension.md": "88debc9f894626b41ee6eb0ae5bcdbc35be65def34665d59a8bdd6d0205bfd39",
     "src/lcm/consequence_world.py": "dad35922cc461668731814f27132d8772602322cb26bb38539288e3ea40bf3a6",
     "src/lcm/architectures/s5.py": "bbd72eb87219defe4201f6bdaa6d2154a752f15d6e4af947e1b974ae073d3b24",
+    "scripts/train_s5.py": "c1f31c28ebbd9d43c85b1427b9cd1ab73bcbffc50cf9d81d0d7ad1706e5bb54a",
+    "scripts/run_s5_battery.py": "2d169a8ab34b529b8518d4d2f215d1a578ee4f793da7a44c1b9270e8e70ad1e6",
+    "scripts/analyze_s5.py": "a7b441c24dda0e0d6a1e00fa8b716d5dd60d29834be658299776b1b38372f0ff",
+    "scripts/pipeline_s5.sh": "4347cc90d45a358fc98541eee05a2c7374be7bfe91ba13e888d02e7075237a11",
+    "tests/test_s5_extension.py": "9eaee778550252a6fa2960838de94b1343667ddd4077dda7b222573122b6832e"
+  },
+  "frozen": "2026-12-14 16:03 EET (Europe/Tallinn)",
+  "deviations_v1_1_sha256_at_freeze": "d8e9e979d45a772ab58e78e1b4ba860a53aa42676f503634d1423e4db408fdec",
+  "sha256_at_freeze": {
+    "PROTOCOL_v1.1_extension.md": "88debc9f894626b41ee6eb0ae5bcdbc35be65def34665d59a8bdd6d0205bfd39",
+    "src/lcm/consequence_world.py": "dad35922cc461668731814f27132d8772602322cb26bb38539288e3ea40bf3a6",
+    "src/lcm/architectures/s5.py": "bbd72eb87219defe4201f6bdaa6d2154a752f15d6e4af947e1b974ae073d3b24",
     "scripts/train_s5.py": "3511baf8e2273392f4ae197473af8b9313204190ed792b0db20f9783d939ea9a",
     "scripts/run_s5_battery.py": "2d169a8ab34b529b8518d4d2f215d1a578ee4f793da7a44c1b9270e8e70ad1e6",
     "scripts/analyze_s5.py": "a7b441c24dda0e0d6a1e00fa8b716d5dd60d29834be658299776b1b38372f0ff",
     "scripts/pipeline_s5.sh": "4347cc90d45a358fc98541eee05a2c7374be7bfe91ba13e888d02e7075237a11",
     "tests/test_s5_extension.py": "512982c8b71d73fcb7156b86fa0977630c7aea970229fe087f6ad20b9fdd318c"
   },
-  "frozen": "2026-12-14 16:03 EET (Europe/Tallinn)",
-  "deviations_v1_1_sha256_at_freeze": "d8e9e979d45a772ab58e78e1b4ba860a53aa42676f503634d1423e4db408fdec"
+  "post_freeze_changes": [
+    {
+      "time": "2026-12-15 09:51 EET (Europe/Tallinn)",
+      "deviation": 9,
+      "files": [
+        "scripts/train_s5.py",
+        "tests/test_s5_extension.py"
+      ],
+      "note": "crash fix before any S5 data existed; no pre-registered test changed"
+    }
+  ],
+  "deviations_v1_1_sha256_current": "76035f78d90eaf379312b185e4de5c4057cbc5ac8da766808f01d2fbc5e07ba4"
 }

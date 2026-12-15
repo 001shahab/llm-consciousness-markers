@@ -30,3 +30,21 @@ Europe/Tallinn time.
    v1.1. Queue script scripts/pipeline_s5.sh checked: it waits until scripts/pipeline.sh and all v1.0 heavy jobs
    (train_build, run_battery, analyze_battery, s0_baseline, feasibility) have exited, re-polling every 5 min, and
    stops if any v1.0 S-full final checkpoint is missing. No change was needed. MANIFEST_v1.1.json regenerated.
+9. **2026-12-15 09:51 EET (Europe/Tallinn): crash fix in scripts/train_s5.py (engineering bug, no S5 data existed).**
+   Symptom: the automatic engineering smoke run (scripts/pipeline_s5.sh, 09:41 EET) trained S5_s0 for 4 steps and then
+   crashed at 09:43 in the Sfull reference evaluation, with RuntimeError: size of tensor a (128) must match size of
+   tensor b (95) at dimension 1 (forward hook fb in src/lcm/architectures/build.py, line 241). Root cause: after
+   training, train_s5.py built the Sfull_ref System for the reference held-out loss while the S5/C6/C7 System (sysm)
+   still had its forward hooks installed on the shared frozen model. The S5 build still held the feedback/broadcast
+   tensors from its last validation batch (95 tokens), so its hooks fired during the Sfull_ref pass over 128-token
+   held-out chunks. Besides crashing, this would have contaminated Sfull_heldout_loss (the reference for the 5 percent
+   failure check) whenever lengths happened to match. Fix: one line, sysm.remove() before the Sfull_ref System is
+   created (scripts/train_s5.py, line 225). System.remove() is idempotent, so the existing later sysm.remove() is
+   harmless. build.py, s5.py and every other v1.0 or v1.1 file are unchanged, so v1.0 behaviour and results are
+   untouched, and the battery script already removes each System before building the next. Regression tests added to
+   tests/test_s5_extension.py (a toy-model reproduction of the length-mismatch crash and its removal, plus a guard on
+   the script order). This occurred before any S5, C6 or C7 result existed (only a 4-step engineering smoke run
+   under the separate tag gemma_s5smoke, never analysed). It changes no hypothesis (H9, H10, H11a, H11b), metric,
+   margin, control, lesion, data split, training budget, seed or decision rule. MANIFEST_v1.1.json: the freeze hashes
+   are kept under sha256_at_freeze; current hashes of the two changed files are under sha256 and the change is
+   listed under post_freeze_changes.

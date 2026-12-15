@@ -168,3 +168,40 @@ def test_analysis_indices_and_probe():
     m2, auc2 = an.probe_margins(F0, F0 + rng.standard_normal((60, 10)) * 0.0)
     assert abs(auc2 - 0.5) < 0.1
 
+
+def _s5_system(model, st, cls=S5Build):
+    b = from_sfull_state(cls, st, D, NL).eval()
+    return System(model, b, "S5")
+
+
+def test_live_s5_hooks_break_sfull_reference_with_other_length_and_remove_fixes_it():
+    """Regression (DEVIATIONS_v1.1 #9). train_s5.py evaluated the Sfull reference while the S5 System's hooks were
+    still installed. The S5 build still held feedback/broadcast tensors from its last (shorter) validation batch, so the
+    S5 hooks added a length-95 tensor to a length-128 hidden state. Reproduced here with lengths 5 and 8."""
+    st, ref = sfull_state()
+    model = Toy()
+    with torch.no_grad():
+        s5 = _s5_system(model, st)
+        s5(torch.randint(0, 50, (2, 5)))                         # last 'validation' batch: shorter sequences
+        x = torch.randint(0, 50, (2, 8))                         # held-out chunks: longer sequences
+        sf = System(model, from_sfull_state(S5Build, st, D, NL).eval(), "Sfull_ref")
+        sf.build.s5_write = False
+        with pytest.raises(RuntimeError):                         # the crash seen in the smoke test
+            sf(x)
+        sf.remove()
+        s5.remove()                                               # the fix: remove the S5 hooks first
+        sf = System(model, from_sfull_state(S5Build, st, D, NL).eval(), "Sfull_ref")
+        sf.build.s5_write = False
+        out = sf(x).logits
+        sf.remove()
+        r = System(model, ref.eval(), "Sfull")
+        assert torch.allclose(out, r(x).logits, atol=1e-6)        # the reference equals the v1.0 S-full
+
+
+def test_train_s5_removes_s5_hooks_before_sfull_reference():
+    """Guards the actual script: sysm.remove() must come before the Sfull_ref System is built in train_s5.py."""
+    import pathlib
+    src = (pathlib.Path(__file__).resolve().parents[1] / "scripts" / "train_s5.py").read_text()
+    i_ref = src.index('System(model, from_sfull_state(S5Build, st0, D, NL, device=DEV).eval(), "Sfull_ref")')
+    before = src[:i_ref]
+    assert before.rfind("sysm.remove()") > before.rfind("vc = val_cos(sysm, build)")
