@@ -48,3 +48,15 @@ Europe/Tallinn time.
    margin, control, lesion, data split, training budget, seed or decision rule. MANIFEST_v1.1.json: the freeze hashes
    are kept under sha256_at_freeze; current hashes of the two changed files are under sha256 and the change is
    listed under post_freeze_changes.
+10. **2026-12-15 10:10 EET (Europe/Tallinn): memory guard in scripts/train_s5.py now measures live memory (engineering, no S5 data existed).**
+   Symptom: after fix 9 the smoke run passed (S5, C6, C7 smoke training and the six-instance smoke battery), but the
+   first real training run aborted at its first guard check (step 20, 10:08 EET) with "ABORT memory 21.9 GB > 21.0",
+   written by the guard itself (sys.exit(3)); no real S5 step beyond 20 and no checkpoint existed. Cause: the guard
+   compares torch.mps.driver_allocated_memory(), which includes cached free allocator blocks, with the 21 GB limit;
+   the alternating sequence lengths (scenario texts vs 128-token wiki chunks) fragment the allocator cache. Fix:
+   guard() now calls torch.mps.synchronize() and torch.mps.empty_cache() before measuring, and the abort message also
+   prints the live-tensor size. The limit (LCM_MEM_LIMIT_GB=21), the MPS watermarks (0.8/0.6), the batch size (2),
+   accumulation (2), steps (1000), learning rate, seeds, data and losses are unchanged, so the computation is
+   identical; only cached-but-free blocks are returned before the check. Happened before any S5, C6 or C7 result
+   existed; changes no hypothesis, metric, margin, control, lesion, data split, training budget, seed or decision
+   rule. v1.0 files untouched (v1.0 train_build.py keeps its original guard).

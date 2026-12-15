@@ -7,7 +7,7 @@
     "PROTOCOL_v1.1_extension.md": "88debc9f894626b41ee6eb0ae5bcdbc35be65def34665d59a8bdd6d0205bfd39",
     "src/lcm/consequence_world.py": "dad35922cc461668731814f27132d8772602322cb26bb38539288e3ea40bf3a6",
     "src/lcm/architectures/s5.py": "bbd72eb87219defe4201f6bdaa6d2154a752f15d6e4af947e1b974ae073d3b24",
-    "scripts/train_s5.py": "c1f31c28ebbd9d43c85b1427b9cd1ab73bcbffc50cf9d81d0d7ad1706e5bb54a",
+    "scripts/train_s5.py": "fb83788d70c040ef39c667cb3e4035ac058437794e261bea1000db1a9b464f26",
     "scripts/run_s5_battery.py": "2d169a8ab34b529b8518d4d2f215d1a578ee4f793da7a44c1b9270e8e70ad1e6",
     "scripts/analyze_s5.py": "a7b441c24dda0e0d6a1e00fa8b716d5dd60d29834be658299776b1b38372f0ff",
     "scripts/pipeline_s5.sh": "4347cc90d45a358fc98541eee05a2c7374be7bfe91ba13e888d02e7075237a11",
@@ -34,7 +34,15 @@
         "tests/test_s5_extension.py"
       ],
       "note": "crash fix before any S5 data existed; no pre-registered test changed"
+    },
+    {
+      "time": "2026-12-15 10:10 EET (Europe/Tallinn)",
+      "deviation": 10,
+      "files": [
+        "scripts/train_s5.py"
+      ],
+      "note": "memory guard measures live memory after empty_cache; before any S5 data existed; no pre-registered test changed"
     }
   ],
-  "deviations_v1_1_sha256_current": "76035f78d90eaf379312b185e4de5c4057cbc5ac8da766808f01d2fbc5e07ba4"
+  "deviations_v1_1_sha256_current": "6b2a6de6328ea2ebcee282ec92d5bc228d1b1488261fc1a0ec88f570c8b38aa4"
 }

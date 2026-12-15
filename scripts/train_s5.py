@@ -58,9 +58,10 @@ PAD = tok.pad_token_id if tok.pad_token_id is not None else 0
 
 
 def guard():
+    torch.mps.synchronize(); torch.mps.empty_cache()    # DEVIATIONS_v1.1 #10: measure live memory, not cached free blocks
     m = torch.mps.driver_allocated_memory() / 1e9
     if m > LIMIT:
-        print(f"ABORT memory {m:.1f} GB > {LIMIT}", flush=True)
+        print(f"ABORT memory {m:.1f} GB > {LIMIT} (live tensors {torch.mps.current_allocated_memory() / 1e9:.1f} GB)", flush=True)
         sys.exit(3)
 
 
