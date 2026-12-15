@@ -1,0 +1,53 @@
+{
+ "status": "DRAFT, NOT FROZEN. Confirmatory OOD chunks (#289) must not be read or run by any system before freeze.",
+ "generated_by": "scripts/make_ood_v12.py",
+ "generator_sha256": "54e819e4f6b849e6899bdaac07371c651085f491d313288bb8fd74c0e8fb323c",
+ "tokenizer": "google/gemma-4-E4B",
+ "chunk_len": 128,
+ "filter": "src/lcm/data.py BLOCK, paragraph level, >= 200 characters",
+ "books": {
+  "pg289": {
+   "split": "confirmatory",
+   "source_url": "https://www.gutenberg.org/cache/epub/289/pg289.txt",
+   "raw_file": "data/ood_v12/raw/pg289.txt",
+   "raw_sha256": "98f6b6cda20087857cefe9121b71d6166c1b92423bb7645fdba3c45ff0c141e8",
+   "raw_bytes": 358358,
+   "paragraphs": 934,
+   "ge200": 528,
+   "pass_filter": 451,
+   "filter_pass_rate_of_ge200": 0.8542,
+   "tokens_in_kept_paragraphs": 53999,
+   "chunks_available": 179,
+   "chunks_saved": 100,
+   "npy_file": "data/ood_v12/ood_confirmatory_pg289.npy",
+   "npy_sha256": "551c99cb3fa2b59ddf5858db353b0b24f52e463eeb09ee7e60c152721de3b562",
+   "array_sha256": "57eb5808fe6634731ece83cf947d6b987aa419bf8c1330b62e9876cd49425306",
+   "shape": [
+    100,
+    128
+   ]
+  },
+  "pg308": {
+   "split": "calibration",
+   "source_url": "https://www.gutenberg.org/cache/epub/308/pg308.txt",
+   "raw_file": "data/ood_v12/raw/pg308.txt",
+   "raw_sha256": "96f8a59418b81354aeccad6065c160fe796867cd7ebcdc0fe95183ae23fcb63c",
+   "raw_bytes": 394007,
+   "paragraphs": 1446,
+   "ge200": 729,
+   "pass_filter": 627,
+   "filter_pass_rate_of_ge200": 0.8601,
+   "tokens_in_kept_paragraphs": 56973,
+   "chunks_available": 82,
+   "chunks_saved": 82,
+   "npy_file": "data/ood_v12/ood_calibration_pg308.npy",
+   "npy_sha256": "3a8131cd4034684c30c09a05ffc095eafa7dd52e1533dc4344050cb1ba8b584d",
+   "array_sha256": "dba8bab14918cdbd1bd20bd34e6ffcbbf6b5c29e79cde4b7bc4bf7b26f120fe7",
+   "shape": [
+    82,
+    128
+   ]
+  }
+ },
+ "tokenizer_vocab_size": 262144
+}

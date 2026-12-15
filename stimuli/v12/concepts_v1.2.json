@@ -1,0 +1,62 @@
+{
+ "all16": [
+  "lantern",
+  "meadow",
+  "teapot",
+  "harbour",
+  "pencil",
+  "blanket",
+  "orchard",
+  "windmill",
+  "compass",
+  "pebble",
+  "ladder",
+  "kettle",
+  "ocean",
+  "garden",
+  "candle",
+  "violin"
+ ],
+ "new12": [
+  "lantern",
+  "meadow",
+  "teapot",
+  "harbour",
+  "pencil",
+  "blanket",
+  "orchard",
+  "windmill",
+  "compass",
+  "pebble",
+  "ladder",
+  "kettle"
+ ],
+ "retained4": [
+  "ocean",
+  "garden",
+  "candle",
+  "violin"
+ ],
+ "reserve": [
+  "feather",
+  "lighthouse",
+  "umbrella",
+  "pumpkin",
+  "scarf",
+  "anchor"
+ ],
+ "m2m3_pool8": [
+  "teapot",
+  "pebble",
+  "blanket",
+  "orchard",
+  "lantern",
+  "pencil",
+  "ocean",
+  "violin"
+ ],
+ "m2m3_n_new": 6,
+ "draw_seed": 20261217,
+ "draw_tries": 1,
+ "rule": "8 of the 16, seeded draw fixed once, at least 4 new words enforced by rejection (plan section 11)"
+}

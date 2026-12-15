@@ -1,0 +1,32 @@
+{
+ "status": "DRAFT, NOT FROZEN. Hashes of the v1.2 stimulus files at generation. The confirmatory file goes into MANIFEST_v1.2 at freeze; no system, model or tokenizer may be run on it before freeze.",
+ "generated_by": "scripts/make_stimuli_v12.py",
+ "generator_sha256": "c4c1cf898b6102e5f071c268d9913e8f20b2c70e1baad9ad980c4c6a75a3fe1f",
+ "seed": 20261216,
+ "files": {
+  "stimuli/v12/stim_calibration_v1.2.jsonl": {
+   "sha256": "f7e04fcad8318e3bc277bb3e44a16579dd4ffb653a8c64974b669d8b4cae05c2",
+   "bytes": 14555,
+   "n_items": 60
+  },
+  "stimuli/v12/stim_confirmatory_v1.2.jsonl": {
+   "sha256": "603abb036683d9f229039f1cebd4b7dd6ae2429e99612768560b6782974673a9",
+   "bytes": 29429,
+   "n_items": 120
+  },
+  "stimuli/v12/concepts_v1.2.json": {
+   "sha256": "4edf561fdaa13db764c3b36dc07d1c83d4ade0102f859c551c782b6bb1fc94f9",
+   "bytes": 832
+  },
+  "stimuli/v12/segbreak_task_calibration_v1.2.jsonl": {
+   "sha256": "ba1c5bd442a596d0a29130a45a9bea2b10bf2b4e2382b40444481c48b3a3e8cd",
+   "bytes": 56202,
+   "n_items": 200
+  },
+  "stimuli/v12/segbreak_task_eval_v1.2.jsonl": {
+   "sha256": "033cec7aec38050765c0429fc07aeb0340c0af7d27bf9371407d8ba87b7bcc72",
+   "bytes": 58035,
+   "n_items": 200
+  }
+ }
+}

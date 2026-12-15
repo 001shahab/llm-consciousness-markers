@@ -1,0 +1,31 @@
+{
+ "status": "DRAFT, NOT FROZEN. v1.2 in-domain held-out (confirmatory H8/H19). No system may be run on these chunks before freeze; the calibration pilot driver refuses to load this file.",
+ "generated_by": "scripts/make_heldout_v12.py",
+ "generator_sha256": "a6a366c62437c8f440abb0416c5de09b7a0a8a35156c16151ca51ca8f778bff9",
+ "source": {
+  "dataset": "Salesforce/wikitext",
+  "file": "wikitext-103-raw-v1/test-00000-of-00001.parquet",
+  "parquet_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+  "rows": 4358
+ },
+ "tokenizer": "google/gemma-4-E4B",
+ "tokenizer_vocab_size": 262144,
+ "chunk_len": 128,
+ "chunking": "src/lcm/data.py chunks() rule: data._paragraphs filter (>= 200 chars, no '=' headings, BLOCK regex), BOS + 127 tokens, stride 127, file order, first N chunks",
+ "paragraphs_passing_filter": 1014,
+ "chunks_available_total": 652,
+ "paragraphs_contributing": 80,
+ "files": {
+  "confirmatory_in_domain": {
+   "npy_file": "data/heldout_v12/heldout_confirmatory_wikitext103_test_100x128.npy",
+   "npy_sha256": "ecb32c9eb55ad1e33a673236a341919b963896b4853cfb5eaa1168f2070a10d1",
+   "array_sha256": "eaa9e8e2c6010ea20c00d573762b23be5b1e104067769b18aa481492489d5f38",
+   "shape": [
+    100,
+    128
+   ],
+   "n_chunks": 100
+  }
+ },
+ "calibration_in_domain": "not built from the test split: C-text = WikiText-103 validation chunks 100-199 (data/wikitext_val_200x128.npy), pilot plan section 1"
+}
