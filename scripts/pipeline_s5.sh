@@ -20,6 +20,15 @@ echo "[pipeline_s5] $(date) smoke start" >> $LOG
 .venv/bin/python scripts/run_s5_battery.py --tag $TAG --smoke --instances S0,Sfull_s0,S5_s0,C6_s0,C7_s0,S5LS4_s0 >> logs/s5_smoke_$TAG.log 2>&1 || { echo "[pipeline_s5] $(date) smoke battery FAILED" >> $LOG; exit 5; }
 echo "[pipeline_s5] $(date) smoke ok; train start" >> $LOG
 .venv/bin/python scripts/train_s5.py --tag $TAG >> logs/train_s5_$TAG.log 2>&1; echo "[pipeline_s5] $(date) train exit $?" >> $LOG
-.venv/bin/python scripts/run_s5_battery.py --tag $TAG >> logs/battery_s5_$TAG.log 2>&1; echo "[pipeline_s5] $(date) battery exit $?" >> $LOG
+.venv/bin/python scripts/run_s5_battery.py --tag $TAG >> logs/battery_s5_$TAG.log 2>&1; BATT_RC=$?; echo "[pipeline_s5] $(date) battery exit $BATT_RC" >> $LOG
+# DEVIATIONS_v1.1 #11: never analyse an unfinished battery. Require exit 0 and all 25 instances (json + integrity npz).
+MISSING=0
+for inst in S0 $(for k in Sfull C1 S5 C6 C7 S5LS4 S5LS3 S5NW; do for s in 0 1 2; do echo $k"_s"$s; done; done); do
+  if [ ! -f "results/phase5_battery/$TAG/instances/$inst.json" ] || [ ! -f "results/phase5_battery/$TAG/instances/$inst""_integrity.npz" ]; then MISSING=$((MISSING+1)); fi
+done
+if [ "$BATT_RC" -ne 0 ] || [ "$MISSING" -ne 0 ]; then
+  echo "[pipeline_s5] $(date) battery incomplete; analysis skipped (battery exit $BATT_RC, $MISSING of 25 instances missing)" >> $LOG
+  exit 6
+fi
 .venv/bin/python scripts/analyze_s5.py --tag $TAG >> logs/analyze_s5_$TAG.log 2>&1; echo "[pipeline_s5] $(date) analyze exit $?" >> $LOG
 

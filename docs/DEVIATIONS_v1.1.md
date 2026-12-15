@@ -60,3 +60,33 @@ Europe/Tallinn time.
    identical; only cached-but-free blocks are returned before the check. Happened before any S5, C6 or C7 result
    existed; changes no hypothesis, metric, margin, control, lesion, data split, training budget, seed or decision
    rule. v1.0 files untouched (v1.0 train_build.py keeps its original guard).
+11. **2026-12-15 18:15 EET (Europe/Tallinn): battery guard in scripts/run_s5_battery.py now measures live memory, and scripts/pipeline_s5.sh no longer analyses an unfinished battery (engineering; no S5, C6, C7 or lesion battery result existed).**
+   Symptom: the real battery (run_s5_battery.py --tag gemma, started 15:24 EET) finished 4 of 25 instances (S0 at 15:51,
+   Sfull_s0 at 16:28, Sfull_s1 at 17:07, Sfull_s2 at 17:45) and aborted at about 18:00 EET during C1_s0 with
+   "ABORT memory 21.3 GB", written by the guard itself (sys.exit(3)); no C1_s0 output was written. Cause (diagnosed from
+   the code and the logs, not measured directly because the battery guard did not print live-tensor size): the battery
+   guard compared torch.mps.driver_allocated_memory(), which includes cached free allocator blocks, with the 21 GB
+   limit, exactly as train_s5.py did before fix 10. The battery's inputs also vary in length (6,400 choice prompts of
+   70 to 126 tokens, 54 distinct lengths; 240 stimuli of 16 to 30 tokens), so the cache fragments the same way. The
+   v1.1 battery script had not received fix 10. Second problem: pipeline_s5.sh ran analyze_s5.py unconditionally after
+   the battery, so the analysis ran on the 4 finished instances at 18:00 EET, marked every H9 to H11 contrast
+   "missing" and logged {"H9_supported": false, "H10_supported": false}. These are artefacts of missing data, not results.
+   The pipeline log also recorded "battery exit 0" although the guard calls sys.exit(3); the pipeline starts the battery
+   directly (no pipe or tee) and I found no handler that swallows the code, so the cause of the logged 0 is unknown. For
+   that reason the new gate below does not rely on the exit code alone.
+   Fix 1: guard() in run_s5_battery.py now calls torch.mps.synchronize() and torch.mps.empty_cache() before measuring and
+   the abort message also prints the live-tensor size, as in fix 10. Fix 2: pipeline_s5.sh now stores the battery exit
+   code and, before the analysis, requires exit 0 and all 25 expected instances (S0 and seeds 0 to 2 of Sfull, C1, S5, C6,
+   C7, S5LS4, S5LS3, S5NW), each with its .json and _integrity.npz; otherwise it logs "battery incomplete; analysis
+   skipped" and exits 6 without analysing. The limit (LCM_MEM_LIMIT_GB=21), the MPS watermarks (0.8/0.6), the choice batch
+   size (8), the data, seeds, stimuli, noise, ablation and readout code, metrics and analysis are unchanged, so the
+   computation is identical; only cached-but-free blocks are returned before the memory check. The 4 finished
+   instances (S0, Sfull_s0, Sfull_s1, Sfull_s2) are kept and are not recomputed: the battery skips instances whose
+   .json exists, and their computation is unaffected by the guard. They are v1.0-system instances; no S5, C6, C7,
+   S5LS4, S5LS3, S5NW or C1 battery result existed, and no H9 to H11 analysis on complete data was ever computed. The
+   partial analysis outputs (STATS_v11.json and SUMMARY_v11.md, 4 of 25 instances) were not used for any decision and
+   were renamed with the suffix .partial_4of25 so that they cannot be mistaken for results. Changes no hypothesis
+   (H9, H10, H11a, H11b), metric, margin, control, lesion, data split, training budget, seed or decision rule.
+   Regression tests added to tests/test_s5_extension.py (guard order and limit, gate order and instance list, and a
+   bash execution of the gate block). MANIFEST_v1.1.json: freeze hashes kept under sha256_at_freeze; current hashes under
+   sha256; the change is listed under post_freeze_changes. v1.0 files untouched.

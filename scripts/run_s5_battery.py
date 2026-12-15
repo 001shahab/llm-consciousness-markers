@@ -67,9 +67,11 @@ Q2 = torch.tensor(random_channels(D, 128, seed=4243), dtype=torch.float32)
 
 
 def guard():
+    torch.mps.synchronize(); torch.mps.empty_cache()    # DEVIATIONS_v1.1 #11: measure live memory, not cached free blocks
     m = torch.mps.driver_allocated_memory() / 1e9
     if m > LIMIT:
-        print(f"ABORT memory {m:.1f} GB", flush=True); sys.exit(3)
+        print(f"ABORT memory {m:.1f} GB > {LIMIT} (live tensors {torch.mps.current_allocated_memory() / 1e9:.1f} GB)", flush=True)
+        sys.exit(3)
 
 
 def load_v10(kind, seed):

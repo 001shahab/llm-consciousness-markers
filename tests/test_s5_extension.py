@@ -205,3 +205,55 @@ def test_train_s5_removes_s5_hooks_before_sfull_reference():
     i_ref = src.index('System(model, from_sfull_state(S5Build, st0, D, NL, device=DEV).eval(), "Sfull_ref")')
     before = src[:i_ref]
     assert before.rfind("sysm.remove()") > before.rfind("vc = val_cos(sysm, build)")
+
+
+def test_battery_guard_measures_live_memory_after_empty_cache():
+    """Regression (DEVIATIONS_v1.1 #11). The battery guard must empty the MPS cache before measuring, like train_s5.py (#10);
+    the limit default (21 GB) and the abort exit code must be unchanged."""
+    import pathlib
+    src = (pathlib.Path(__file__).resolve().parents[1] / "scripts" / "run_s5_battery.py").read_text()
+    body = src[src.index("def guard():"):src.index("def load_v10")]
+    assert body.index("torch.mps.synchronize()") < body.index("torch.mps.empty_cache()") < body.index("driver_allocated_memory()")
+    assert "current_allocated_memory()" in body and "sys.exit(3)" in body
+    assert 'os.environ.get("LCM_MEM_LIMIT_GB", "21")' in src
+
+
+def test_pipeline_s5_skips_analysis_unless_battery_complete():
+    """Regression (DEVIATIONS_v1.1 #11). pipeline_s5.sh must check the battery exit code and all 25 instances (json + npz)
+    before it runs analyze_s5.py, and must stop with the logged message otherwise."""
+    import pathlib
+    src = (pathlib.Path(__file__).resolve().parents[1] / "scripts" / "pipeline_s5.sh").read_text()
+    i_gate = src.index("battery incomplete; analysis skipped")
+    i_an = src.index("scripts/analyze_s5.py")
+    assert src.index("BATT_RC=$?") < i_gate < i_an
+    assert "exit 6" in src[i_gate:i_an]
+    gate = src[src.index("MISSING=0"):i_gate]
+    for k in ("Sfull", "C1", "S5", "C6", "C7", "S5LS4", "S5LS3", "S5NW"):
+        assert k in gate
+    assert "S0 " in gate and "_integrity.npz" in gate and '.json"' in gate
+    assert "seq 0 2" in gate or "0 1 2" in gate
+
+
+def test_pipeline_s5_gate_logic_in_bash(tmp_path):
+    """Executes the gate block of pipeline_s5.sh in a temp dir: missing instances -> skipped, all 25 present -> passes."""
+    import pathlib, subprocess
+    src = (pathlib.Path(__file__).resolve().parents[1] / "scripts" / "pipeline_s5.sh").read_text()
+    block = src[src.index("MISSING=0"):src.index("scripts/analyze_s5.py")]
+    block = block[:block.rindex("\n")]                                   # drop the (partial) analyze line
+    script = 'TAG=t; LOG=log.txt; BATT_RC=%s\n' + block + '\necho PASSED_GATE\n'
+    inst = tmp_path / "results" / "phase5_battery" / "t" / "instances"
+    inst.mkdir(parents=True)
+    names = ["S0"] + [f"{k}_s{s}" for k in ("Sfull", "C1", "S5", "C6", "C7", "S5LS4", "S5LS3", "S5NW") for s in range(3)]
+    assert len(names) == 25
+    for n in names[:4]:
+        (inst / f"{n}.json").write_text("{}"); (inst / f"{n}_integrity.npz").write_text("x")
+    r = subprocess.run(["bash", "-c", script % "0"], cwd=tmp_path, capture_output=True, text=True)
+    assert r.returncode == 6 and "PASSED_GATE" not in r.stdout
+    assert "battery incomplete; analysis skipped" in (tmp_path / "log.txt").read_text()
+    assert "21 of 25" in (tmp_path / "log.txt").read_text()
+    for n in names:
+        (inst / f"{n}.json").write_text("{}"); (inst / f"{n}_integrity.npz").write_text("x")
+    r = subprocess.run(["bash", "-c", script % "0"], cwd=tmp_path, capture_output=True, text=True)
+    assert r.returncode == 0 and "PASSED_GATE" in r.stdout
+    r = subprocess.run(["bash", "-c", script % "3"], cwd=tmp_path, capture_output=True, text=True)    # non-zero battery exit
+    assert r.returncode == 6 and "PASSED_GATE" not in r.stdout

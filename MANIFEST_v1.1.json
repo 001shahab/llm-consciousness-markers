@@ -8,10 +8,10 @@
     "src/lcm/consequence_world.py": "dad35922cc461668731814f27132d8772602322cb26bb38539288e3ea40bf3a6",
     "src/lcm/architectures/s5.py": "bbd72eb87219defe4201f6bdaa6d2154a752f15d6e4af947e1b974ae073d3b24",
     "scripts/train_s5.py": "fb83788d70c040ef39c667cb3e4035ac058437794e261bea1000db1a9b464f26",
-    "scripts/run_s5_battery.py": "2d169a8ab34b529b8518d4d2f215d1a578ee4f793da7a44c1b9270e8e70ad1e6",
+    "scripts/run_s5_battery.py": "7c4f457d8c774656f088854d591608618bf4bf67b74d2217345e3900af216904",
     "scripts/analyze_s5.py": "a7b441c24dda0e0d6a1e00fa8b716d5dd60d29834be658299776b1b38372f0ff",
-    "scripts/pipeline_s5.sh": "4347cc90d45a358fc98541eee05a2c7374be7bfe91ba13e888d02e7075237a11",
-    "tests/test_s5_extension.py": "9eaee778550252a6fa2960838de94b1343667ddd4077dda7b222573122b6832e"
+    "scripts/pipeline_s5.sh": "d6814230eb3ce7916f2fd266f35292313596ea5aa4e38afa0f2f70e91c9922cc",
+    "tests/test_s5_extension.py": "9719ced24f1524649117538ec1633b46152518da7a198c14cfd5c06f46956a19"
   },
   "frozen": "2026-12-14 16:03 EET (Europe/Tallinn)",
   "deviations_v1_1_sha256_at_freeze": "d8e9e979d45a772ab58e78e1b4ba860a53aa42676f503634d1423e4db408fdec",
@@ -42,7 +42,17 @@
         "scripts/train_s5.py"
       ],
       "note": "memory guard measures live memory after empty_cache; before any S5 data existed; no pre-registered test changed"
+    },
+    {
+      "time": "2026-12-15 18:15 EET (Europe/Tallinn)",
+      "deviation": 11,
+      "files": [
+        "scripts/run_s5_battery.py",
+        "scripts/pipeline_s5.sh",
+        "tests/test_s5_extension.py"
+      ],
+      "note": "battery guard measures live memory after empty_cache; pipeline skips analysis unless battery exit 0 and all 25 instances exist; no S5/C6/C7/lesion battery result existed; 4 finished v1.0-system instances kept; no pre-registered test changed"
     }
   ],
-  "deviations_v1_1_sha256_current": "6b2a6de6328ea2ebcee282ec92d5bc228d1b1488261fc1a0ec88f570c8b38aa4"
+  "deviations_v1_1_sha256_current": "0f259beecfb89eaa81e766fe71b97a5363cc599bfcd9f10c76b4cbb0ca91016e"
 }
