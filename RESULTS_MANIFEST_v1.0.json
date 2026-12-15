@@ -1,0 +1,767 @@
+{
+  "name": "RESULTS_MANIFEST_v1.0",
+  "purpose": "SHA-256 of every v1.0 result file, so the v1.0 results can be shown to be fixed before the v1.2 design. Written 2026-12-15 before any v1.2 freeze.",
+  "note": "Files ending in .npy or .npz are gitignored and are not committed; their hashes are recorded here. Modified times are local Europe/Tallinn and are filesystem times, not proof of content.",
+  "counts": {
+    "files": 108,
+    "instance_files": 68
+  },
+  "files": [
+    {
+      "path": "results/phase3_battery/gemma/H1-H8_REPORT.md",
+      "bytes": 15613,
+      "sha256": "fa5c4529d090a3ed7e99568317b636e75c55b1e955f0f8fce97f0baeafe1af9d",
+      "modified_local": "2026-12-15T09:53:19",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/STATS.json",
+      "bytes": 42948,
+      "sha256": "515ea34f8767c3c0132e91472251c73a0bbfaad0830be2bc4ac8c17eb1907fcd",
+      "modified_local": "2026-12-15T09:40:17",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C1_s0.json",
+      "bytes": 1145623,
+      "sha256": "fb68b0282c32a31a15511c609cf506bd8128aaebecea4c96c5e4065e7ef8a5a9",
+      "modified_local": "2026-12-15T01:19:17",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C1_s0_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "645bb5b8d0edea8c8a2716ca2bff4c582bc69728b57c23b5b412eb80ba3d25b6",
+      "modified_local": "2026-12-15T01:18:24",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C1_s1.json",
+      "bytes": 1146121,
+      "sha256": "a3cf3290166685600d3d87f98e7acbbfdc23512f511d31506bc3ac1bf44cc0a6",
+      "modified_local": "2026-12-15T01:30:33",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C1_s1_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "56f5371bc94ac3444de6e82c3bfdd8944efe55aa0ab54696a047560c3f5e7146",
+      "modified_local": "2026-12-15T01:29:45",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C1_s2.json",
+      "bytes": 1146288,
+      "sha256": "bc9734e7f508cd20e07f126c017ed02dc9cc2199e5073d45fdbfc13139e51506",
+      "modified_local": "2026-12-15T01:41:58",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C1_s2_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "b7a7b370dc6fd9b433ff4979babf5fe6397d1fecde28a46c8c90959a467aec92",
+      "modified_local": "2026-12-15T01:41:09",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C2_s0.json",
+      "bytes": 1151354,
+      "sha256": "44b82bdffbe674f447aa29f3deb9d8ec589b6a61f5a2784c601f1199024b7a96",
+      "modified_local": "2026-12-15T04:39:44",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C2_s0_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "9cafb243923003eeb6b72fecd64005718c914ff311b5aa203761f9c3f17425f2",
+      "modified_local": "2026-12-15T04:38:20",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C2_s1.json",
+      "bytes": 1145650,
+      "sha256": "059acf9558603344d1692e5cfc0836c54077c6ef4ef0540d2f0672fe8120c461",
+      "modified_local": "2026-12-15T05:00:57",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C2_s1_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "68e99cd320f8a8e2f34d336df1b327d0e5beb7c21ce0539e0f84ba18ff76a955",
+      "modified_local": "2026-12-15T04:59:43",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C2_s2.json",
+      "bytes": 1154875,
+      "sha256": "c6964e22637d0cf80ac34f0dd1a347584e5d117932bad45283085417551c5094",
+      "modified_local": "2026-12-15T05:27:48",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C2_s2_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "d125b967fc7e442ead48981ea81b4ff76c710351d68e3109dc8d6873d52e809b",
+      "modified_local": "2026-12-15T05:26:32",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C3_s0.json",
+      "bytes": 1141856,
+      "sha256": "e62c47fdf1de96fbbc4f95ec3099f0a085abf73ead5780a9df19d7e1013ffc05",
+      "modified_local": "2026-12-15T05:50:20",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C3_s0_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "103beb5d1495c80f802822d795b00ae593dea945e6c13a7770caf97f64114e10",
+      "modified_local": "2026-12-15T05:49:07",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C3_s1.json",
+      "bytes": 1146293,
+      "sha256": "12cadfa764db2e68f8320801b7e293cb7aa6ad37cb4475e3a6abeed870fc2cee",
+      "modified_local": "2026-12-15T06:13:38",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C3_s1_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "64ebc9af075ca44baf075e287824198ba277412176ebd49343e08c178c8cdc7a",
+      "modified_local": "2026-12-15T06:12:24",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C3_s2.json",
+      "bytes": 1143144,
+      "sha256": "2cd6749c07d64fc4b7675d56f06f5600107c4dedd0dd1bd623f66f0496bd5963",
+      "modified_local": "2026-12-15T06:34:25",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C3_s2_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "9f6dff4af27a06a0ef3a9bb9594fb27cb1505bee627c8d30766778ab66a9c340",
+      "modified_local": "2026-12-15T06:33:11",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C4_s0.json",
+      "bytes": 1163082,
+      "sha256": "15e771caebe7eda06337ee438017c1e120324b63076f6cb12119f1935c3f1a3d",
+      "modified_local": "2026-12-15T07:02:42",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C4_s0_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "422bcfbf4d4af55f9a83ebbce56a97fd5589377b08b95b69b4bfe8a21d3d038d",
+      "modified_local": "2026-12-15T07:01:25",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C4_s1.json",
+      "bytes": 1163370,
+      "sha256": "f20f07f7fe81ce4951ea7b25ebe070d33a31d7324bed57ba0effb2a9c294b551",
+      "modified_local": "2026-12-15T07:30:55",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C4_s1_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "cd59217089aa88b1198424703116733fc72f9a0611771db05b6b2457dcc801cd",
+      "modified_local": "2026-12-15T07:29:42",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C4_s2.json",
+      "bytes": 1163759,
+      "sha256": "384a99653854043b38160497a273f3f9fdbb2fae8c41a49f976fe2d5e34ba9e9",
+      "modified_local": "2026-12-15T07:59:34",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C4_s2_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "c4512ec9eb64551a1cc85327691635bba3d5b20da52251695ec81698e458ef18",
+      "modified_local": "2026-12-15T07:58:21",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C5_s0.json",
+      "bytes": 1135937,
+      "sha256": "741ba205f306aed628edf45ee0a2e882ff9206779de02accd882832fdfdbc3dd",
+      "modified_local": "2026-12-15T09:02:12",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C5_s0_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "b0bece8953ee580f6e7ac3c83c7492a99847477ab3f33ae8c49922f7a5c253ec",
+      "modified_local": "2026-12-15T09:00:55",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C5_s1.json",
+      "bytes": 1136453,
+      "sha256": "493194ce65fbc66ae44f8fe5f0d22aaf9cfbce36b1f83aefdd06f45c39ce3ed3",
+      "modified_local": "2026-12-15T09:17:23",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C5_s1_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "c1cdbc05e83c28922869925eaae5f7d9db00ff965538e215307062a54eb40dd4",
+      "modified_local": "2026-12-15T09:16:07",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C5_s2.json",
+      "bytes": 1141772,
+      "sha256": "707022df6e58728f9a76af1e1b5b6deb834a5e1cee79d49eef1a9201c43a3a72",
+      "modified_local": "2026-12-15T09:35:07",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/C5_s2_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "b1ffadb399a44076d09508ed41ff9ea23dad99efeea257e0b51e590984959c33",
+      "modified_local": "2026-12-15T09:33:47",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/LES_s0.json",
+      "bytes": 1135062,
+      "sha256": "7679d68d2d86cb5c1be4ac1b2b424aa0e859555447ebc8075a6ffd76db4b5011",
+      "modified_local": "2026-12-15T08:14:48",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/LES_s0_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "3a2f6eece32e4c3c7ae4696b13dd139d85bbbbf915be767515feab3c590f8677",
+      "modified_local": "2026-12-15T08:13:34",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/LES_s1.json",
+      "bytes": 1134966,
+      "sha256": "4f595f2a176c7f8fa2829d18098d6ebbe8d95e228f626d9205411969a4024a8d",
+      "modified_local": "2026-12-15T08:29:35",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/LES_s1_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "0303cb6d359a044b1134f8220ce17f70147e2aeb1873f0bf4d49816679cb02b5",
+      "modified_local": "2026-12-15T08:28:19",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/LES_s2.json",
+      "bytes": 1140435,
+      "sha256": "5d3fca77ad940143653ce3fb7150c0313c3cc026852c3c67cee4167ec2a139c1",
+      "modified_local": "2026-12-15T08:46:54",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/LES_s2_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "fe39a0f53db106da37a8b33dfb80ae62f90ba8e4d0c6cdcfa57bad19c3676a98",
+      "modified_local": "2026-12-15T08:45:35",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S0.json",
+      "bytes": 1131838,
+      "sha256": "785f5b94a1a95cf7372077fd8208a1846033dce9ec36227dc700f99335cde1b1",
+      "modified_local": "2026-12-15T00:15:59",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S0_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "d0b260dbbebe06d962154f084c9c652ac0096f187a4990564fce794b257717c4",
+      "modified_local": "2026-12-15T00:15:14",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S1_s0.json",
+      "bytes": 1145447,
+      "sha256": "c4dd7e2da344ea493913e72fcac21622fba64daec1b277497312df8f5e0a1643",
+      "modified_local": "2026-12-15T01:53:28",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S1_s0_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "403a1ab1d523fbb1c2da5f286a03d3cb9402d180264df3b827adb04591688a6c",
+      "modified_local": "2026-12-15T01:52:39",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S1_s1.json",
+      "bytes": 1145123,
+      "sha256": "39bd1ddc31907416bdb434dd0cef74997020005dc7574c459ece2120e374c1c0",
+      "modified_local": "2026-12-15T02:04:50",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S1_s1_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "4b326c17c0a545eaea82f8091314969b0ac3eff789d592d27581cb6c05674866",
+      "modified_local": "2026-12-15T02:04:00",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S1_s2.json",
+      "bytes": 1145064,
+      "sha256": "8096b36d26b758bb826847d876598b6239db9b1501fadf061b7b3b50d6b1a504",
+      "modified_local": "2026-12-15T02:16:19",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S1_s2_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "8bc659051857bc39239af831a0b2d31261f64661a9f3c5ac04bb15a008bb5e2a",
+      "modified_local": "2026-12-15T02:15:29",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S2_s0.json",
+      "bytes": 1125520,
+      "sha256": "6a01df0a5fbf13bc623dff9b689c438e8628e8fe36983b1352e7ad2742f65877",
+      "modified_local": "2026-12-15T02:31:00",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S2_s0_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "09959503e3c75a0f979fe53debdc6720ece2442f002f7165e685d4919b5cce53",
+      "modified_local": "2026-12-15T02:29:50",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S2_s1.json",
+      "bytes": 1126322,
+      "sha256": "b03466a566a01b47843924fcc1d398ee8e54c1ca06a1b331afa73c41d28dfb3f",
+      "modified_local": "2026-12-15T02:45:29",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S2_s1_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "9f9ee9b09d990d9de1a1cd54438940055fcdf4d3ec78afc1d5398c3832183752",
+      "modified_local": "2026-12-15T02:44:20",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S2_s2.json",
+      "bytes": 1128667,
+      "sha256": "6b58fd9fb42122bc38beb217f13262a5bc25151aa85ecb93f99ef7a9d27fce01",
+      "modified_local": "2026-12-15T03:02:00",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S2_s2_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "f9a06bf70f57b485835ff53565a7fd0054be47473c58d2e9d000cf3e23090d13",
+      "modified_local": "2026-12-15T03:00:50",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S3_s0.json",
+      "bytes": 1131758,
+      "sha256": "cbb35ef7c1c4c7ca4ee86d49827b76d76a92f779a0ac2e61d08ca356e4741bc6",
+      "modified_local": "2026-12-15T03:13:21",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S3_s0_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "d0b260dbbebe06d962154f084c9c652ac0096f187a4990564fce794b257717c4",
+      "modified_local": "2026-12-15T03:12:30",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S3_s1.json",
+      "bytes": 1130781,
+      "sha256": "e0a5beaf8f57734c94c77e9248049684c2c73d822cef6362e0019ba72a567f6d",
+      "modified_local": "2026-12-15T03:25:19",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S3_s1_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "d0b260dbbebe06d962154f084c9c652ac0096f187a4990564fce794b257717c4",
+      "modified_local": "2026-12-15T03:24:25",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S3_s2.json",
+      "bytes": 1131360,
+      "sha256": "70c3301160b507c29379ab0d060ed76893f12c75c22233661e2145ff49825553",
+      "modified_local": "2026-12-15T03:38:57",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S3_s2_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "d0b260dbbebe06d962154f084c9c652ac0096f187a4990564fce794b257717c4",
+      "modified_local": "2026-12-15T03:37:13",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S4_s0.json",
+      "bytes": 1145189,
+      "sha256": "4b324e21b5c2aebd58e36e282d631354dfb115f3a3e2f702e77585602e99bcdb",
+      "modified_local": "2026-12-15T03:51:54",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S4_s0_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "217cc6c6b900de2e0959db4ea0d1db17961e2939cae985bcb491d26917514d5f",
+      "modified_local": "2026-12-15T03:50:54",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S4_s1.json",
+      "bytes": 1144648,
+      "sha256": "ef76276d52c73a454da34ea5230e0f8bed4feb9a22bf475d8f1637e48aaa22ac",
+      "modified_local": "2026-12-15T04:04:34",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S4_s1_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "047eee72cd1d7b2792fc1ae18c2d780527d26a28af924af45c9f67b11ee6a1cd",
+      "modified_local": "2026-12-15T04:03:34",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S4_s2.json",
+      "bytes": 1145374,
+      "sha256": "14a5b6524f5f626e1373acef25f4f0b58a1a6feda906c39135272cbdb9f0a0ea",
+      "modified_local": "2026-12-15T04:17:06",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/S4_s2_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "3841911d7d5e1c32086a12407cdd348e5742bd25c0f1ae36c694cfba74ff6cda",
+      "modified_local": "2026-12-15T04:16:06",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/Sfull_s0.json",
+      "bytes": 1137406,
+      "sha256": "fad95e7a0c4c5755fed5e7a6a541e47179e024d90674b848be40dac411198cae",
+      "modified_local": "2026-12-15T00:31:42",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/Sfull_s0_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "830bb9bbad03a6a95ea138a27ec026888cfbd3376ed0aa3f0b4497acb1bd2918",
+      "modified_local": "2026-12-15T00:30:15",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/Sfull_s1.json",
+      "bytes": 1136823,
+      "sha256": "c5e586921ce02935bb459860b289f1cdf2e6be29f170d02ce43c292ad7fe7d16",
+      "modified_local": "2026-12-15T00:48:15",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/Sfull_s1_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "36cc792cf3ecd56144bb6b146269051b9fd289ec98fc188ade71033623ca1bb8",
+      "modified_local": "2026-12-15T00:46:48",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/Sfull_s2.json",
+      "bytes": 1141862,
+      "sha256": "96253b1fd2e5fab73f96a727b04f88b5a5ee4f23e88d73be340319a6dc0b4fd1",
+      "modified_local": "2026-12-15T01:06:38",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_battery/gemma/instances/Sfull_s2_m6states.npy",
+      "bytes": 3251328,
+      "sha256": "c263fa748c74800a749d9ffa5e41e253d679ccfe67d0d6fc087eaf5ea9800931",
+      "modified_local": "2026-12-15T01:05:11",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_battery/gemma/s0_reference.npz",
+      "bytes": 375973,
+      "sha256": "19be440c1c12c0a5624acd707eb0f08db9507ab4b65e88f8d59dd07700fe659f",
+      "modified_local": "2026-12-15T00:05:22",
+      "tracked_in_this_commit": false
+    },
+    {
+      "path": "results/phase3_train/gemma/C1_s0.jsonl",
+      "bytes": 2680,
+      "sha256": "279088231c0fc4da433ef0a65ab763dda09fbfd1f83197c2990a584b85e96e65",
+      "modified_local": "2026-12-14T23:09:44",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/C1_s0_summary.json",
+      "bytes": 597,
+      "sha256": "496910c3e8095a6e2769387c74f142fe6f338c74afcdfd1dc08e295f3787f636",
+      "modified_local": "2026-12-14T23:10:03",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/C1_s1.jsonl",
+      "bytes": 2697,
+      "sha256": "7b154d369d994916718c867590e84984bcb481861a01f05ddc80c3161070d0d7",
+      "modified_local": "2026-12-14T23:43:05",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/C1_s1_summary.json",
+      "bytes": 597,
+      "sha256": "53dd8ae9d59211dd0bdaf0bc93eac22b8d81493781bea39a14d6e041a3caef5d",
+      "modified_local": "2026-12-14T23:43:19",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/C1_s2.jsonl",
+      "bytes": 2680,
+      "sha256": "da35327618383d61bdcf70dd3ada749b2af15ceb246e82e19cc9fcb9d8acf520",
+      "modified_local": "2026-12-15T00:03:58",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/C1_s2_summary.json",
+      "bytes": 597,
+      "sha256": "28c9f97e6ae7fbf4211ca05d0fcd29786d1834824549e01a42dac83540607198",
+      "modified_local": "2026-12-15T00:04:10",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S0_heldout.json",
+      "bytes": 35,
+      "sha256": "5007361e6aaefac55ed155ce5f2cf59f4a7058bd36acce86263bc8b6765da770",
+      "modified_local": "2026-12-14T13:42:07",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S1_s0.jsonl",
+      "bytes": 2694,
+      "sha256": "4b615855e4fcf0a56710196f7e56a6af1a8943527b32b4cf3ae3e6ae74077700",
+      "modified_local": "2026-12-14T14:08:00",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S1_s0_summary.json",
+      "bytes": 598,
+      "sha256": "7245527a3974ea3df80037a16cd2dfcba791e7aeaba462edbefb423c81020219",
+      "modified_local": "2026-12-14T14:08:15",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S1_s1.jsonl",
+      "bytes": 2689,
+      "sha256": "e1f837b56b40ccaad93501cc0a1b4d2ee0f4149e7336171a6ac4eb8a03fafda4",
+      "modified_local": "2026-12-14T14:39:21",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S1_s1_summary.json",
+      "bytes": 597,
+      "sha256": "ee47c00f82113267e52eecc2ce463a56feb70491c70d7ed21e97175d46256ca7",
+      "modified_local": "2026-12-14T14:39:37",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S1_s2.jsonl",
+      "bytes": 2701,
+      "sha256": "39820f1381f1dfa646c86fd71799b19b65d01bbe6c115b3c6975328052880d8f",
+      "modified_local": "2026-12-14T15:14:23",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S1_s2_summary.json",
+      "bytes": 598,
+      "sha256": "eeb4de31f135f262fc023e55ffe367451739cc04b7c8992639bf8e49a5df6412",
+      "modified_local": "2026-12-14T15:14:40",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S2_s0.jsonl",
+      "bytes": 2693,
+      "sha256": "671e69ec04feea226a3e3b1485826cabf55ff45be8cc1df9bbefb431dcba8000",
+      "modified_local": "2026-12-14T15:55:38",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S2_s0_summary.json",
+      "bytes": 597,
+      "sha256": "3d8baeb27ad5d239e1ce2ef054fa5b022e728ceec4ca14f08a449ca96e3c8f77",
+      "modified_local": "2026-12-14T15:55:57",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S2_s1.jsonl",
+      "bytes": 2713,
+      "sha256": "d5a38222f0572a7f26b7e6fdf67a59830e343cdec62ba0b9c584fc30ffc184b0",
+      "modified_local": "2026-12-14T17:05:29",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S2_s1_summary.json",
+      "bytes": 597,
+      "sha256": "c387472d161f3510a77d32b13f21fded728a3ea047aa65e4b2e03092c36158e5",
+      "modified_local": "2026-12-14T17:05:48",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S2_s2.jsonl",
+      "bytes": 2702,
+      "sha256": "fb8d1d3102934d4928e69d6028a14502fa74971740de49d1654b23425dd5272f",
+      "modified_local": "2026-12-14T17:45:03",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S2_s2_summary.json",
+      "bytes": 597,
+      "sha256": "6292b28fe8627cc7d8edd91cd267120c1d1e7e387e1387fca567fef7d7bf7289",
+      "modified_local": "2026-12-14T17:45:20",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S3_s0.jsonl",
+      "bytes": 4212,
+      "sha256": "4a4bf8ab909d3413ed846f5c72c02bb7419c1490d1f08bb9bc689369d4af2656",
+      "modified_local": "2026-12-14T18:00:49",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S3_s0_summary.json",
+      "bytes": 578,
+      "sha256": "4c52baa8768e99b8fe79a02fb64f236bffe383818b50aab8aa741b01e5dbda09",
+      "modified_local": "2026-12-14T18:01:31",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S3_s1.jsonl",
+      "bytes": 4256,
+      "sha256": "12bebd59956be6b34e0971805b1b6c5a3c033b4f86c02fec5f53693db7684fe7",
+      "modified_local": "2026-12-14T18:45:02",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S3_s1_summary.json",
+      "bytes": 579,
+      "sha256": "324e3ce54bc6f9f3a9ddc0bdc8903ea685c676b1412324ceac5de91c5c70bc8a",
+      "modified_local": "2026-12-14T18:45:38",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S3_s2.jsonl",
+      "bytes": 4247,
+      "sha256": "6b77c34cf9536032ac04cd2b44be50ac7fd4741d8bcbae5bd9de37e19b03fb83",
+      "modified_local": "2026-12-14T19:20:33",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S3_s2_summary.json",
+      "bytes": 579,
+      "sha256": "b4ca44f6742eddb8c4b7d6de6db7b42cffe7cd7103a0dd9cfb101160308673bd",
+      "modified_local": "2026-12-14T19:20:55",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S4_s0.jsonl",
+      "bytes": 5917,
+      "sha256": "f4ff3c3a9f4ff3f07c24860bedb3a1619b11a5d5079e827d8bda37b312cfd01a",
+      "modified_local": "2026-12-14T19:47:12",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S4_s0_summary.json",
+      "bytes": 597,
+      "sha256": "97b90b8f774869c609b5b6146399f03ea33904a4d1c4cc92d82453857e9c4bb1",
+      "modified_local": "2026-12-14T19:47:30",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S4_s1.jsonl",
+      "bytes": 5917,
+      "sha256": "eb64df29a67bfa477dc892b109618e8a4e0c5f730ba745d6f8a2709990dcf3b9",
+      "modified_local": "2026-12-14T20:11:37",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S4_s1_summary.json",
+      "bytes": 595,
+      "sha256": "c34818c2e805606dc9169375be508bad5d39e5c5a70a43aefbcc94f1e338e525",
+      "modified_local": "2026-12-14T20:11:50",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S4_s2.jsonl",
+      "bytes": 5900,
+      "sha256": "c1ad6fafa09bfa9d4818617a37b8f63c6e1859de751f3bb76bb3c8254793cded",
+      "modified_local": "2026-12-14T20:35:33",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/S4_s2_summary.json",
+      "bytes": 596,
+      "sha256": "80d1ec25bad0d71b75f10e0389981c1d89c9617b17e43e38ca5bbbc24edf1553",
+      "modified_local": "2026-12-14T20:35:46",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/Sfull_s0.jsonl",
+      "bytes": 7494,
+      "sha256": "4e6b6e06694c516be274fec64df7532066d534da5b79b436f2f456bc0c968e38",
+      "modified_local": "2026-12-14T21:24:07",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/Sfull_s0_summary.json",
+      "bytes": 599,
+      "sha256": "d25e806b04ea90c502dd94d318e933fd5ff20fe6ebf2bf63a162f4f39285a549",
+      "modified_local": "2026-12-14T21:24:25",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/Sfull_s1.jsonl",
+      "bytes": 7508,
+      "sha256": "5cc77d175c3a77100984d5f52fe0a4657e784321ff8253ca80290594141cb9a8",
+      "modified_local": "2026-12-14T21:58:38",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/Sfull_s1_summary.json",
+      "bytes": 600,
+      "sha256": "af0e4bbd2fe087f1208cf53e5e868155100a14f0e91a4bb2d8537384c9fcc77a",
+      "modified_local": "2026-12-14T21:58:58",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/Sfull_s2.jsonl",
+      "bytes": 7505,
+      "sha256": "bd44839e27d7d59725f2dcc1b09705072e011748729bac24ce135aee5e6b849b",
+      "modified_local": "2026-12-14T22:48:12",
+      "tracked_in_this_commit": true
+    },
+    {
+      "path": "results/phase3_train/gemma/Sfull_s2_summary.json",
+      "bytes": 601,
+      "sha256": "2c43c5199445515ead34b43750ca5492122fbbae5c91fb0b3064e0b31c4e7387",
+      "modified_local": "2026-12-14T22:48:30",
+      "tracked_in_this_commit": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "run": "S3_s2",
+  "system": "S3",
+  "seed": 2,
+  "steps": 1000,
+  "params": 344449,
+  "heldout_loss": 2.371065977960825,
+  "S0_heldout_loss": 2.371065977960825,
+  "rel_increase": 0.0,
+  "failed": false,
+  "train_seconds": 2116.1,
+  "config": {
+    "ws": false,
+    "rec": false,
+    "mon": true,
+    "selfm": false,
+    "dense": false,
+    "L_r": 14,
+    "L_b": 28,
+    "L_lo": 12,
+    "L_hi": 20,
+    "n_cand": 16,
+    "m": 64,
+    "k_sel": 4,
+    "slots": 8,
+    "n_iter": 4,
+    "dense_hidden": 1024,
+    "carry": true,
+    "broadcast": true,
+    "lesion_mon": false
+  }
+}
