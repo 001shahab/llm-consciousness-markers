@@ -90,3 +90,49 @@ Europe/Tallinn time.
    Regression tests added to tests/test_s5_extension.py (guard order and limit, gate order and instance list, and a
    bash execution of the gate block). MANIFEST_v1.1.json: freeze hashes kept under sha256_at_freeze; current hashes under
    sha256; the change is listed under post_freeze_changes. v1.0 files untouched.
+12. **2026-12-17 05:15 EET (Europe/Tallinn): user-requested pause and resume of the battery, wall-time pattern, blind metadata integrity check and reproducibility spot-check (engineering; no S5 result examined).**
+   (a) Pause and resume: at the user's request the battery (run_s5_battery.py --tag gemma) was stopped with SIGTERM at
+   03:50 EET on 16 Dec 2026, with 19 of 25 instances finished (newest S5LS4_s2, 03:28 EET 16 Dec). The instance in
+   progress at the stop was discarded; no output file is written until an instance is complete. The battery was
+   relaunched at 03:04 EET on 17 Dec 2026 as a new process, with the same code, the same command (--tag gemma) and the
+   same environment (PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.8, PYTORCH_MPS_LOW_WATERMARK_RATIO=0.6, LCM_MEM_LIMIT_GB=21).
+   The relaunch logged "[resume Thu Dec 17 03:04:12 EET 2026] battery relaunch after user pause 03:50 Dec 16 (19 of 25
+   done)", skipped the 19 instances whose .json existed, and redid the interrupted instance from scratch. The battery
+   reached 25 of 25 at about 04:49 EET on 17 Dec (last instance S5NW_s2), and the log ends with ALL DONE.
+   (b) Wall-time pattern (per-instance seconds stored in each instance .json; metadata only): the instances run before
+   the pause took 1107 to 2644 s (S0 1619; Sfull_s0-s2 2257/2310/2285; C1_s0-s2 1107/1702/1862; S5_s0-s2 2418/2235/2381;
+   C6_s0-s2 2257/2614/2644; C7_s0-s2 2582/2473/2274; S5LS4_s0-s2 2249/2179/2153), drifting upward over the roughly
+   9.5-hour process. After the relaunch: S5LS3_s0-s2 591/646/654 s, S5NW_s0 675 s, then S5NW_s1 2339 s and S5NW_s2
+   1370 s, with the process footprint growing to about 18 GB. Interpretation: the speed-up is not a code-path
+   difference. The S3 lesion still computes the monitor and then replaces its output with the training (EMA) mean, so no
+   compute is skipped, and S5NW_s0, which uses a different lesion, was also fast (675 s) right after the relaunch. The
+   pattern is consistent with memory growth and slowdown in a long-lived MPS process; the restart did not remove it
+   permanently, since the pace slowed again within the same new process (S5NW_s1).
+   (c) Blind metadata integrity check (file metadata, lengths, shapes and NaN flags only; no outcome value read): all 25
+   expected instances (S0 and seeds 0 to 2 of Sfull, C1, S5, C6, C7, S5LS4, S5LS3, S5NW) exist, each with its .json and
+   _integrity.npz (50 files, no missing or extra file). Every instance has len(choice) = 6400 (400 evaluation items x 16
+   prompts; each row has 6 fields), len(integrity_conds) = 9, and feats of shape (240, 9, 256) with 0 NaN. The choice
+   values contain no non-finite entry. In the scalars array (240, 9, 3), columns 0 and 1 (mean NLL, confidence) have no
+   NaN; column 2 (S4 self-prediction error) is NaN in all 2160 entries for S0 and C1_s0-s2 and has no NaN for the other
+   21 instances. This is expected from the code: run_s5_battery.py writes NaN for the self-prediction error when the
+   build has no self-model (S0 and C1 have none). The .json files are 370,246 to 377,300 bytes and the .npz files
+   2,025,071 to 2,035,656 bytes. The log since the 03:04 EET relaunch has no warning, error, traceback or abort; the only
+   warnings in the whole log are two harmless "leaked semaphore" messages at process shutdown before the pause, and the
+   18:00 EET 15 Dec memory abort already recorded in entry 11. The battery trains nothing; it loads frozen checkpoints
+   and runs the same evaluation for every instance.
+   (d) Reproducibility spot-check (self vs self): in a fresh process, C1_s0 (a pre-pause instance) was rebuilt exactly as
+   run_s5_battery.py does (same model load in bfloat16 on MPS, same make_instance, same PROMPTS ordering, tokenizer,
+   padding, device and dtype, same run_choice with bs=8), using a scratch script (scripts/repro_spotcheck_s5.py,
+   untracked) that copies the setup verbatim, because run_s5_battery.py runs its main loop at import. Only the first 320
+   prompts (first 20 evaluation items x 16 prompts) were scored. The stored logit(" A") - logit(" B") values were
+   compared with the rerun values: max absolute difference 0, mean absolute difference 0, 320 of 320 exactly equal,
+   sign flips 0. The five metadata columns of all 320 rows matched, and the batch composition matched (same first 320
+   prompts in the same order, batches of 8). The rerun took 17 s including model load. Tolerance: the check is passed if
+   the max absolute difference is at most 1e-3 logits and no sign flips; it passed with exact equality. So the pause and
+   relaunch did not change the numerics between the pre-pause and post-relaunch instances on this slice.
+   (e) Possible confound noted: the run order is fixed (S0, Sfull, C1, S5, C6, C7, S5LS4, S5LS3, S5NW), so late slots ran
+   under different memory and speed conditions from early slots, and the pause fell between S5LS4 and S5LS3. The
+   numerics across the pause are checked by (d). This note records the pattern only; it does not adjust any result.
+   (f) This entry changes no hypothesis (H9, H10, H11a, H11b), metric, margin, control, lesion, data split, training
+   budget, seed or decision rule. No S5 outcome was examined before this entry. Frozen protocol files and frozen code
+   untouched.
