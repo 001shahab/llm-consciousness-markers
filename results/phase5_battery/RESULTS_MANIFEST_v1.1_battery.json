@@ -1,0 +1,320 @@
+{
+  "name": "RESULTS_MANIFEST_v1.1_battery",
+  "purpose": "SHA-256 of every v1.1 S5 battery instance file and the battery log, recorded after 25 of 25 instances finished and before the H9-H11 analysis.",
+  "note": "Files ending in .npz are gitignored and are not committed; instance files stay uncommitted, as for v1.0. File contents were only hashed, not inspected. Modified times are local Europe/Tallinn filesystem times.",
+  "written_local": "2026-12-17T05:12:58+02:00",
+  "git_commit": "4a0e314edf049dc2b63689ec86a8de2445ebb17d",
+  "git_branch": "main",
+  "counts": {
+    "files": 51,
+    "instance_files": 50
+  },
+  "files": [
+    {
+      "path": "results/phase5_battery/gemma/instances/C1_s0.json",
+      "bytes": 370995,
+      "sha256": "9804e1249b49ad92075307f67e9d17a65c28f6f3610c80e86e0b74003d71e244",
+      "modified_local": "2026-12-15T18:35:14"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/C1_s0_integrity.npz",
+      "bytes": 2025485,
+      "sha256": "5fdf15605aa1ed99f833b9cbd8ddfccc1d2bc8a7280ac17fd6c95fee2a146548",
+      "modified_local": "2026-12-15T18:35:14"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/C1_s1.json",
+      "bytes": 371097,
+      "sha256": "7cb8e774abbf25266aa02f24c18b8e3e99b22f93ee4d944b7d68c1cf1543a161",
+      "modified_local": "2026-12-15T19:03:37"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/C1_s1_integrity.npz",
+      "bytes": 2025544,
+      "sha256": "fea4f0254da8d0ccaf0d94e84db8a1c9883cc22dd7e15912e8417754bd8ff658",
+      "modified_local": "2026-12-15T19:03:37"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/C1_s2.json",
+      "bytes": 370844,
+      "sha256": "efe85acd66be7e5a91a8ba985fe6576406402c5135387661c012029592a1cd33",
+      "modified_local": "2026-12-15T19:34:39"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/C1_s2_integrity.npz",
+      "bytes": 2026339,
+      "sha256": "4df967703f5d6d95a2a2903ce11878321ff5050cb2f694d94ec52506beb1e085",
+      "modified_local": "2026-12-15T19:34:39"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/C6_s0.json",
+      "bytes": 377300,
+      "sha256": "d65f741d726e00ecd2aa436e987e3f75f4a74a60eb34eed0f85d63792b9391fc",
+      "modified_local": "2026-12-15T22:09:30"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/C6_s0_integrity.npz",
+      "bytes": 2035074,
+      "sha256": "c9b007ed70c12f24b945bc24bed99bceb725f43c31436b6e5ad563c7cb700f49",
+      "modified_local": "2026-12-15T22:09:30"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/C6_s1.json",
+      "bytes": 372906,
+      "sha256": "5a66452a4fea25c54e8b8b9babb1536db3a29404f01d40f45bca5ae868c1c85f",
+      "modified_local": "2026-12-15T22:53:04"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/C6_s1_integrity.npz",
+      "bytes": 2035656,
+      "sha256": "8250fb4601c6b56aa66738f012441f93fc33a0880b0c03de0afd18025ad7de49",
+      "modified_local": "2026-12-15T22:53:04"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/C6_s2.json",
+      "bytes": 374654,
+      "sha256": "54c85eab492393c388e12f6031ef21cc492142c8681357f94b755ceaeb2324aa",
+      "modified_local": "2026-12-15T23:37:08"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/C6_s2_integrity.npz",
+      "bytes": 2035022,
+      "sha256": "3df3bd3f2ac911407a7f3c3639dab2c1b25a4b199cf22b0a4a250b808f24a27f",
+      "modified_local": "2026-12-15T23:37:08"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/C7_s0.json",
+      "bytes": 370301,
+      "sha256": "ee76703d492f854122c0b2cf415a76ba5141886e933f5dbe93f6117689b35c09",
+      "modified_local": "2026-12-16T00:20:10"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/C7_s0_integrity.npz",
+      "bytes": 2033801,
+      "sha256": "edaa3f54080ffd42f2cf2db5d99dadf5eae7beae31aacce9486f136fb7673ef8",
+      "modified_local": "2026-12-16T00:20:10"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/C7_s1.json",
+      "bytes": 370440,
+      "sha256": "6dc01aa2dd90f9d58a8220ccbd02ff0aae7b48fbadd22dfa95149daa63010846",
+      "modified_local": "2026-12-16T01:01:23"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/C7_s1_integrity.npz",
+      "bytes": 2033723,
+      "sha256": "daca242d9889ab1b181b88463f2389d9de152972a74d306c9c353e6a75bb6f32",
+      "modified_local": "2026-12-16T01:01:23"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/C7_s2.json",
+      "bytes": 370473,
+      "sha256": "af337d8fc85730ab25ed38a0b1074f7a54b1d416c5221f88ba5e25791e3fae15",
+      "modified_local": "2026-12-16T01:39:17"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/C7_s2_integrity.npz",
+      "bytes": 2032679,
+      "sha256": "5ef66aa7b5c9887bd176651dfb87142153ef94e4bc9fff7d2142318f1b1aaf54",
+      "modified_local": "2026-12-16T01:39:17"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S0.json",
+      "bytes": 371220,
+      "sha256": "a7c5f542abd9f13abeef1aee7e45027e71b9c16d8605587d4c1e14dfa48390c8",
+      "modified_local": "2026-12-15T15:51:05"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S0_integrity.npz",
+      "bytes": 2025071,
+      "sha256": "9d7cd6d3b5a2304173f6eb828cd8523b25e39010628e233972d985c06b751e7e",
+      "modified_local": "2026-12-15T15:51:05"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5LS3_s0.json",
+      "bytes": 370410,
+      "sha256": "a9c7977689acaeed13bf15ea1f99bae784587ab31a9db0714ca0eb6e3ba812fa",
+      "modified_local": "2026-12-17T03:14:18"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5LS3_s0_integrity.npz",
+      "bytes": 2027581,
+      "sha256": "bb38ee4f9279f5c67158dd733e7bd7ef5e2984d4e07a2a747ac484afc0f97350",
+      "modified_local": "2026-12-17T03:14:18"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5LS3_s1.json",
+      "bytes": 370455,
+      "sha256": "0cb9b22dbab5afc4e6501de22ecf2e39b1240f0b223e63dda89099636f2dfa19",
+      "modified_local": "2026-12-17T03:25:03"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5LS3_s1_integrity.npz",
+      "bytes": 2027083,
+      "sha256": "4040307bd6cbcdde410070d2073c8f3392c5f24dfa22ae4f1bddd5a630de35e6",
+      "modified_local": "2026-12-17T03:25:03"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5LS3_s2.json",
+      "bytes": 370435,
+      "sha256": "1419bc3318596840cf12e5596f2809d9352057fbb14cefbff72e08799919e83c",
+      "modified_local": "2026-12-17T03:35:58"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5LS3_s2_integrity.npz",
+      "bytes": 2026861,
+      "sha256": "38f5b27ecc805dbabe223337055564da88832d3d1612ba25bcbd007890620f73",
+      "modified_local": "2026-12-17T03:35:57"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5LS4_s0.json",
+      "bytes": 370600,
+      "sha256": "5aae8f3589056234db331187b811b30a8aee31daa0d5c112a6d9d7821d29bfa7",
+      "modified_local": "2026-12-16T02:16:46"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5LS4_s0_integrity.npz",
+      "bytes": 2033860,
+      "sha256": "90a0abac8bb153563eb3102ac94a5572d586832e2eb55490ae475f3870d0dcb7",
+      "modified_local": "2026-12-16T02:16:46"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5LS4_s1.json",
+      "bytes": 370246,
+      "sha256": "9b5568b099e75f566c6b473b0aebdead2406cd2a2f0f063e40918141261ea889",
+      "modified_local": "2026-12-16T02:53:05"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5LS4_s1_integrity.npz",
+      "bytes": 2033065,
+      "sha256": "5ab016a644007afad66d38cfd5d4e025f175fb610eb5ea0caa30ed92f7485f4c",
+      "modified_local": "2026-12-16T02:53:05"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5LS4_s2.json",
+      "bytes": 370442,
+      "sha256": "daa61d7360264720e5a511418744859d63e45b90f46a8c75b6f4a119726321ab",
+      "modified_local": "2026-12-16T03:28:58"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5LS4_s2_integrity.npz",
+      "bytes": 2033234,
+      "sha256": "303e5a51822c984f9372c76968c1d294b084bc886eeb85a2a363a1c365a15286",
+      "modified_local": "2026-12-16T03:28:58"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5NW_s0.json",
+      "bytes": 371007,
+      "sha256": "b2e9197a9c1874eba47cc2bd502acba00814027eaaf85eecfdbedc346b22a366",
+      "modified_local": "2026-12-17T03:47:13"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5NW_s0_integrity.npz",
+      "bytes": 2033336,
+      "sha256": "c5677e96f2abf0c24145640abe5d19713abd77fb91ab476df1106acc6fa21a16",
+      "modified_local": "2026-12-17T03:47:13"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5NW_s1.json",
+      "bytes": 370317,
+      "sha256": "bc50db4fcb9530731366135489664086345db06c87be2c77c1cfe840bb1e6c2a",
+      "modified_local": "2026-12-17T04:26:12"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5NW_s1_integrity.npz",
+      "bytes": 2033228,
+      "sha256": "af38d4f70cd31eee4995eafa73d4eeca51a4d71219cdec01a03b329d5658954e",
+      "modified_local": "2026-12-17T04:26:12"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5NW_s2.json",
+      "bytes": 370491,
+      "sha256": "a0b0733258560a61397986e3564fd29595a4aa659f3331348793db27dd0377d2",
+      "modified_local": "2026-12-17T04:49:02"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5NW_s2_integrity.npz",
+      "bytes": 2033457,
+      "sha256": "f3b930c58b740aabb77dc8b7b11fa671cc7a892c86672384faf865a904ff09b4",
+      "modified_local": "2026-12-17T04:49:02"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5_s0.json",
+      "bytes": 370410,
+      "sha256": "dd7cdafcbaa10213231e6f97ad2a2add40a2bcc961787f154f9eea2d1aeae56f",
+      "modified_local": "2026-12-15T20:14:57"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5_s0_integrity.npz",
+      "bytes": 2034110,
+      "sha256": "1b8324a9caadc0281f09130c4339cb8b0b762b92334a753927676f4aebd08bb3",
+      "modified_local": "2026-12-15T20:14:57"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5_s1.json",
+      "bytes": 370580,
+      "sha256": "73daeb0ca433b7843aa45eca23d87acfbcf9d826e29347426a5c7847046b3814",
+      "modified_local": "2026-12-15T20:52:12"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5_s1_integrity.npz",
+      "bytes": 2033368,
+      "sha256": "6e41691ad21e3553d196fcc83df64b13ba1ce7ab36893ad8b9303b5ab815a961",
+      "modified_local": "2026-12-15T20:52:12"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5_s2.json",
+      "bytes": 370391,
+      "sha256": "a580d7f3e92c1ef110d3c867f0f4a96b8723e9295cd9d2dfdaf6cb680f397b89",
+      "modified_local": "2026-12-15T21:31:53"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/S5_s2_integrity.npz",
+      "bytes": 2033083,
+      "sha256": "ac016fa4faa9088c688327b70616294234ba5200abfb2e6c614e4c598738858b",
+      "modified_local": "2026-12-15T21:31:53"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/Sfull_s0.json",
+      "bytes": 371009,
+      "sha256": "836d89722ecc7713fc381e918d0833f791d74d27355b825f08891ea1b5161010",
+      "modified_local": "2026-12-15T16:28:42"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/Sfull_s0_integrity.npz",
+      "bytes": 2033336,
+      "sha256": "c5677e96f2abf0c24145640abe5d19713abd77fb91ab476df1106acc6fa21a16",
+      "modified_local": "2026-12-15T16:28:42"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/Sfull_s1.json",
+      "bytes": 370318,
+      "sha256": "64c8263b9d2e5c8e1b94d6fc51b942666ca0d0f497daaf8eb1b961e6cdcf5c07",
+      "modified_local": "2026-12-15T17:07:13"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/Sfull_s1_integrity.npz",
+      "bytes": 2033228,
+      "sha256": "af38d4f70cd31eee4995eafa73d4eeca51a4d71219cdec01a03b329d5658954e",
+      "modified_local": "2026-12-15T17:07:13"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/Sfull_s2.json",
+      "bytes": 370492,
+      "sha256": "aba35e52c6fa7412b7f378ff7c4d3fafb05225a074bd9abdbec82ab788d7fb0e",
+      "modified_local": "2026-12-15T17:45:18"
+    },
+    {
+      "path": "results/phase5_battery/gemma/instances/Sfull_s2_integrity.npz",
+      "bytes": 2033457,
+      "sha256": "f3b930c58b740aabb77dc8b7b11fa671cc7a892c86672384faf865a904ff09b4",
+      "modified_local": "2026-12-15T17:45:18"
+    },
+    {
+      "path": "logs/battery_s5_gemma.log",
+      "bytes": 2538,
+      "sha256": "b1465145ce3dcc28b6db89c4783a9423b44c32fe557e0383ee9ca63e5eef5293",
+      "modified_local": "2026-12-17T04:49:02"
+    }
+  ]
+}
