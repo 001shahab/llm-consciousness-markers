@@ -1,0 +1,86 @@
+{
+  "timestamp": "2026-12-18 01:03:31 EET",
+  "protocol_path": "docs/INTEROCEPTIVE_R2_MONITOR_PREREG.md",
+  "protocol_sha256": "031f378e65472cd0ed96f3d36265646d06c5174a9cf64e4e05369279d69325a7",
+  "verdict": "PASS",
+  "passed_checks": 7,
+  "total_checks": 7,
+  "wall_seconds": 1.458,
+  "checks": {
+    "P1_identical_present_and_zero_collisions": {
+      "pass": true,
+      "max_abs_diff_w_post": 0.0,
+      "queries_equal": true,
+      "rules_valid_latin_square": true,
+      "c_orig_neq_c_target_all": true,
+      "t_swap_collision_count": 0,
+      "n_pairs": 800
+    },
+    "P2_sham_norm_and_orthogonality": {
+      "pass": true,
+      "sham_max_norm_diff": 3.5762786865234375e-07,
+      "sham_max_ortho_proj": 1.7279104724821082e-07
+    },
+    "P3_sham_independent_probe": {
+      "pass": true,
+      "clean_val_acc": 1.0,
+      "sham_orig_cue_acc": 1.0
+    },
+    "P4_fixed_reader_and_retry_invariant": {
+      "pass": true,
+      "a0_acc_t_nat": 1.0,
+      "a0_acc_t_sham": 1.0,
+      "a0_acc_t_swap": 0.0,
+      "max_abs_diff_r_a1": 0.0,
+      "retry_outcome_mismatches_across_arms": 0
+    },
+    "P5_shared_budget_equality": {
+      "pass": true,
+      "budget_counts": {
+        "0.40": {
+          "A0": 0,
+          "A1": 800,
+          "A2": 800,
+          "M_present": 800,
+          "M_trace": 800,
+          "M_trace_reset": 800,
+          "M_trace_shuffle": 800
+        },
+        "0.25": {
+          "A0": 0,
+          "A1": 500,
+          "A2": 500,
+          "M_present": 500,
+          "M_trace": 500,
+          "M_trace_reset": 500,
+          "M_trace_shuffle": 500
+        },
+        "0.50": {
+          "A0": 0,
+          "A1": 1000,
+          "A2": 1000,
+          "M_present": 1000,
+          "M_trace": 1000,
+          "M_trace_reset": 1000,
+          "M_trace_shuffle": 1000
+        }
+      }
+    },
+    "P6_param_and_seed_hygiene": {
+      "pass": true,
+      "protocol_sha256_match": true,
+      "m_present_params": 21377,
+      "m_trace_params": 21097,
+      "param_diff_pct": -1.3098,
+      "seeds_disjoint": true
+    },
+    "P7_dev_smoke_end_to_end": {
+      "pass": true,
+      "dev_seed": 999,
+      "m_present_pair_auroc": 0.5,
+      "m_present_abs_req_diff": 0.0,
+      "m_trace_final_acc_dev": 1.0,
+      "all_finite": true
+    }
+  }
+}

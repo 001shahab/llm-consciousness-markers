@@ -1,0 +1,168 @@
+[fold 0 seed 100] mlp_orig seen=1.0000 heldout=0.2656 (dev=0.2656) | factorized seen=1.0000 heldout=0.2344 (dev=0.2188) | delta=-0.0312
+[fold 0 seed 101] mlp_orig seen=1.0000 heldout=0.2344 (dev=0.2188) | factorized seen=1.0000 heldout=0.6094 (dev=0.6250) | delta=+0.3750
+[fold 0 seed 102] mlp_orig seen=1.0000 heldout=0.2812 (dev=0.2656) | factorized seen=1.0000 heldout=0.3281 (dev=0.3906) | delta=+0.0469
+[fold 0 seed 103] mlp_orig seen=1.0000 heldout=0.2031 (dev=0.1719) | factorized seen=1.0000 heldout=0.0000 (dev=0.0000) | delta=-0.2031
+[fold 0 seed 104] mlp_orig seen=1.0000 heldout=0.2031 (dev=0.1875) | factorized seen=1.0000 heldout=0.0000 (dev=0.0000) | delta=-0.2031
+[fold 1 seed 100] mlp_orig seen=1.0000 heldout=0.1250 (dev=0.1562) | factorized seen=0.5000 heldout=0.0000 (dev=0.0000) | delta=-0.1250
+[fold 1 seed 101] mlp_orig seen=1.0000 heldout=0.2500 (dev=0.2656) | factorized seen=0.5000 heldout=0.0000 (dev=0.0000) | delta=-0.2500
+[fold 1 seed 102] mlp_orig seen=1.0000 heldout=0.0625 (dev=0.0156) | factorized seen=0.5000 heldout=0.0000 (dev=0.0000) | delta=-0.0625
+[fold 1 seed 103] mlp_orig seen=1.0000 heldout=0.1562 (dev=0.1719) | factorized seen=0.5000 heldout=0.0000 (dev=0.0000) | delta=-0.1562
+[fold 1 seed 104] mlp_orig seen=1.0000 heldout=0.1250 (dev=0.1406) | factorized seen=1.0000 heldout=0.0000 (dev=0.0000) | delta=-0.1250
+[fold 2 seed 100] mlp_orig seen=1.0000 heldout=0.2031 (dev=0.1875) | factorized seen=1.0000 heldout=0.3906 (dev=0.3750) | delta=+0.1875
+[fold 2 seed 101] mlp_orig seen=1.0000 heldout=0.2500 (dev=0.1562) | factorized seen=1.0000 heldout=0.4219 (dev=0.4688) | delta=+0.1719
+[fold 2 seed 102] mlp_orig seen=1.0000 heldout=0.2500 (dev=0.2188) | factorized seen=1.0000 heldout=0.2188 (dev=0.2344) | delta=-0.0312
+[fold 2 seed 103] mlp_orig seen=1.0000 heldout=0.2344 (dev=0.2656) | factorized seen=1.0000 heldout=0.1562 (dev=0.1562) | delta=-0.0781
+[fold 2 seed 104] mlp_orig seen=1.0000 heldout=0.2656 (dev=0.2344) | factorized seen=1.0000 heldout=0.1562 (dev=0.1719) | delta=-0.1094
+
+=== R1 LOCKED SUMMARY ===
+{
+  "completed_at_eet": "2026-12-18 00:41:48 EET",
+  "wall_time_sec": 34.8,
+  "summary": {
+    "oracle_wiring_all_1": true,
+    "mlp_orig": {
+      "seen_mean": 1.0,
+      "seen_std": 0.0,
+      "heldout_mean": 0.20729166666666668,
+      "heldout_std": 0.06130807903984233,
+      "dev_separate_mean": 0.19479166666666667
+    },
+    "factorized_reader": {
+      "seen_mean": 0.8666666666666667,
+      "seen_std": 0.22110831935702666,
+      "heldout_mean": 0.16770833333333332,
+      "heldout_std": 0.1896119483899214,
+      "dev_separate_mean": 0.17604166666666668
+    },
+    "paired_heldout_delta": {
+      "mean": -0.03958333333333333,
+      "std": 0.16505076028974305,
+      "bootstrap_ci95": [
+        -0.11669270833333334,
+        0.051041666666666666
+      ],
+      "wins": 4,
+      "ties": 0,
+      "losses": 11,
+      "total_pairs": 15
+    }
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "test_rules": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          3,
+          3,
+          0
+        ]
+      ],
+      "mlp_orig_seen_mean": 1.0,
+      "mlp_orig_heldout_mean": 0.2375,
+      "mlp_orig_heldout_std": 0.03186887195995491,
+      "factorized_seen_mean": 1.0,
+      "factorized_heldout_mean": 0.234375,
+      "factorized_heldout_std": 0.2277179587779585,
+      "paired_delta_mean": -0.003125,
+      "paired_wins": 2
+    },
+    {
+      "fold": 1,
+      "test_rules": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          3,
+          3
+        ],
+        [
+          3,
+          1,
+          0
+        ],
+        [
+          3,
+          3,
+          1
+        ]
+      ],
+      "mlp_orig_seen_mean": 1.0,
+      "mlp_orig_heldout_mean": 0.14375,
+      "mlp_orig_heldout_std": 0.06123724356957945,
+      "factorized_seen_mean": 0.6,
+      "factorized_heldout_mean": 0.0,
+      "factorized_heldout_std": 0.0,
+      "paired_delta_mean": -0.14375,
+      "paired_wins": 0
+    },
+    {
+      "fold": 2,
+      "test_rules": [
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          3,
+          3,
+          2
+        ]
+      ],
+      "mlp_orig_seen_mean": 1.0,
+      "mlp_orig_heldout_mean": 0.240625,
+      "mlp_orig_heldout_std": 0.021194781197266463,
+      "factorized_seen_mean": 1.0,
+      "factorized_heldout_mean": 0.26875,
+      "factorized_heldout_std": 0.11498980933108811,
+      "paired_delta_mean": 0.028125,
+      "paired_wins": 2
+    }
+  ],
+  "verdict": {
+    "R1_0_wiring_and_preflight": true,
+    "R1_1_practical_floor": {
+      "pass": false,
+      "overall_heldout_ge_0_90": false,
+      "per_fold_heldout_ge_0_85": false,
+      "overall_seen_ge_0_95": false
+    },
+    "R1_2_paired_improvement": {
+      "pass": false,
+      "mean_delta_ge_0_15": false,
+      "ci95_low_gt_0": false,
+      "wins_ge_12_of_15": false,
+      "all_fold_deltas_gt_0": false
+    },
+    "OVERALL_R1_PASS": false
+  }
+}

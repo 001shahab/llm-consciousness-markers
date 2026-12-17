@@ -1,0 +1,8 @@
+[R2 RUN] Started at 2026-12-18 01:03:52 EET
+  seed=200 (1.38s) | A1 acc=0.7580 | A2 acc=0.7595 | M_present acc=0.8000 auroc=0.5000 | M_trace acc=1.0000 auroc=1.0000 un_nat=0.0000 un_sham=0.0000 | reset acc=0.7600 auroc=0.5000 | shuf acc=0.7585 auroc=0.4962
+  seed=201 (1.04s) | A1 acc=0.7610 | A2 acc=0.7615 | M_present acc=0.8000 auroc=0.5000 | M_trace acc=1.0000 auroc=1.0000 un_nat=0.0000 un_sham=0.0000 | reset acc=0.7585 auroc=0.5000 | shuf acc=0.7560 auroc=0.4892
+  seed=202 (1.03s) | A1 acc=0.7605 | A2 acc=0.7635 | M_present acc=0.8000 auroc=0.5000 | M_trace acc=1.0000 auroc=1.0000 un_nat=0.0000 un_sham=0.0000 | reset acc=0.7580 auroc=0.5000 | shuf acc=0.7665 auroc=0.5131
+  seed=203 (1.03s) | A1 acc=0.7625 | A2 acc=0.7675 | M_present acc=0.8000 auroc=0.5000 | M_trace acc=1.0000 auroc=1.0000 un_nat=0.0000 un_sham=0.0000 | reset acc=0.7525 auroc=0.5000 | shuf acc=0.7640 auroc=0.5096
+  seed=204 (1.03s) | A1 acc=0.7595 | A2 acc=0.7600 | M_present acc=0.8000 auroc=0.5000 | M_trace acc=1.0000 auroc=1.0000 un_nat=0.0000 un_sham=0.0000 | reset acc=0.7550 auroc=0.5000 | shuf acc=0.7525 auroc=0.4896
+[R2 RUN] Completed at 2026-12-18 01:03:58 EET in 5.518s | OVERALL: PASS
+  Gates: R2.0=PASS | R2.1=PASS | R2.2=PASS

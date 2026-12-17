@@ -1,0 +1,7 @@
+[seed 300] M_trace acc=0.9995 inc_un=0.0025 nat_un=0.0000 | B_mismatch acc=0.8640 inc_un=0.6800 | M_present pair_auroc=0.5000
+[seed 301] M_trace acc=0.9995 inc_un=0.0000 nat_un=0.0013 | B_mismatch acc=0.8700 inc_un=0.6500 | M_present pair_auroc=0.5000
+[seed 302] M_trace acc=1.0000 inc_un=0.0000 nat_un=0.0000 | B_mismatch acc=0.8670 inc_un=0.6650 | M_present pair_auroc=0.5000
+[seed 303] M_trace acc=1.0000 inc_un=0.0000 nat_un=0.0000 | B_mismatch acc=0.8665 inc_un=0.6675 | M_present pair_auroc=0.5000
+[seed 304] M_trace acc=1.0000 inc_un=0.0000 nat_un=0.0000 | B_mismatch acc=0.8615 inc_un=0.6925 | M_present pair_auroc=0.5000
+
+[R2b Locked Run] Overall=PASS (R2b.0=PASS, R2b.1=PASS, R2b.2=PASS) in 7.391s

@@ -1,0 +1,84 @@
+{
+  "protocol_path": "docs/INTEROCEPTIVE_R2_MONITOR_PREREG.md",
+  "protocol_sha256": "031f378e65472cd0ed96f3d36265646d06c5174a9cf64e4e05369279d69325a7",
+  "frozen_at": "2026-12-18 01:00:59 EET (Europe/Tallinn)",
+  "interpretive_line": "Subjective experience: undetermined; current experiments test functional indicators only.",
+  "scope": "R2 synthetic trace-aware monitor comparison ONLY (fixed arithmetic reader fixture, identical-present pairs, norm-matched sham, shared pooled retry budget)",
+  "invariants": {
+    "latin_square_rules_only": true,
+    "allowed_a": [1, 3],
+    "allowed_b": [1, 3],
+    "allowed_d": [0, 1, 2, 3],
+    "zero_t_swap_answer_collisions": true,
+    "identical_retry_outcome_across_arms": true
+  },
+  "state_config": {
+    "dim": 32,
+    "num_cues": 4,
+    "proto_seed": 20261218,
+    "alpha": 0.5,
+    "sigma_prev": 0.08,
+    "sigma_post": 0.08,
+    "reader_softmax_tau": 0.25,
+    "dtype": "float32",
+    "device": "cpu"
+  },
+  "mixture_per_seed": {
+    "total_trials": 2000,
+    "t_nat": 800,
+    "t_sham": 400,
+    "t_swap": 800
+  },
+  "budgets": {
+    "primary": 0.4,
+    "primary_retries": 800,
+    "secondary": [0.25, 0.5],
+    "primary_retry_cost_c": 0.2
+  },
+  "seeds": {
+    "locked_test_seeds": [200, 201, 202, 203, 204],
+    "locked_train_seeds": [10200, 10201, 10202, 10203, 10204],
+    "dev_smoke_seed": 999
+  },
+  "arms": {
+    "A0": {"role": "no_retry_baseline", "expected_params": 0},
+    "A1": {"role": "output_confidence_only", "expected_params": 0},
+    "A2": {"role": "pooled_budget_matched_random", "expected_params": 0},
+    "M_present": {"role": "required_negative_control", "expected_params": 21377},
+    "M_trace": {"role": "trace_aware_candidate", "expected_params": 21097, "param_diff_vs_M_present_pct": -1.3098},
+    "M_trace_reset": {"role": "causal_trace_ablation_reset", "expected_params": 21097},
+    "M_trace_shuffle": {"role": "causal_trace_ablation_shuffle", "expected_params": 21097}
+  },
+  "training_budget": {
+    "n_train": 6000,
+    "loss": "BCEWithLogitsLoss",
+    "optimizer": "AdamW",
+    "lr": 0.003,
+    "weight_decay": 0.01,
+    "batch_size": 128,
+    "steps": 1500,
+    "early_stopping": false,
+    "test_peeking": false
+  },
+  "gates": {
+    "R2.0": {
+      "preflight_all_7_pass": true,
+      "m_present_pair_auroc_range": [0.45, 0.55],
+      "m_present_abs_req_diff_max": 0.05
+    },
+    "R2.1": {
+      "m_trace_final_acc_min": 0.9,
+      "m_trace_unneeded_t_nat_max": 0.1,
+      "m_trace_unneeded_t_sham_max": 0.1,
+      "m_trace_beats_A1_and_A2_acc_and_unneeded_ci_gt_0": true,
+      "m_trace_seed_wins_required": 5
+    },
+    "R2.2": {
+      "reset_pair_auroc_range": [0.45, 0.55],
+      "shuffle_pair_auroc_range": [0.45, 0.55],
+      "reset_abs_req_diff_max": 0.05,
+      "shuffle_abs_req_diff_max": 0.05,
+      "m_trace_minus_ablation_acc_min": 0.15
+    }
+  }
+}

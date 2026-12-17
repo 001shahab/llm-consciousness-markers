@@ -1,0 +1,4820 @@
+{
+  "completed_at_eet": "2026-12-18 01:27:03 EET",
+  "elapsed_sec": 7.391,
+  "protocol_path": "docs/INTEROCEPTIVE_R2B_CONSEQUENCE_PREREG.md",
+  "protocol_sha256": "b33b552324e7fe462be479ba7fa125db44324b9261b54bde486335b0f492e243",
+  "interpretive_line": "Subjective experience: undetermined; current experiments test functional indicators only.",
+  "overall_verdict": "PASS",
+  "gates": {
+    "R2b.0": {
+      "verdict": "PASS",
+      "preflight_pass": true,
+      "m_present_pair_auroc_ok_5of5": true,
+      "m_present_abs_req_diff_ok_5of5": true
+    },
+    "R2b.1": {
+      "verdict": "PASS",
+      "floors_ok": true,
+      "beats_all_acc_and_pooled_5of5": true,
+      "beats_bmismatch_a1_a2_inconseq_5of5": true,
+      "bmismatch_margin_ok": true
+    },
+    "R2b.2": {
+      "verdict": "PASS",
+      "reset_ok_5of5": true,
+      "shuffle_ok_5of5": true
+    }
+  },
+  "summary_by_budget": {
+    "0.40": {
+      "A0": {
+        "final_acc": {
+          "mean": 0.6,
+          "std": 0.0
+        },
+        "net_utility": {
+          "mean": 0.6,
+          "std": 0.0
+        },
+        "recall_conseq_a2": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_conseq_odd": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_conseq_all": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "unneeded_t_nat": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "unneeded_pooled": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "pair_auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "pair_brier": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "pair_ece": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        }
+      },
+      "A1": {
+        "final_acc": {
+          "mean": 0.7753,
+          "std": 0.0003999999999999948
+        },
+        "net_utility": {
+          "mean": 0.6952999999999999,
+          "std": 0.00039999999999995595
+        },
+        "recall_conseq_a2": {
+          "mean": 0.24299999999999997,
+          "std": 0.01461163919620246
+        },
+        "recall_conseq_odd": {
+          "mean": 0.6335,
+          "std": 0.014106735979665901
+        },
+        "recall_conseq_all": {
+          "mean": 0.43825000000000003,
+          "std": 0.000999999999999998
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.2465,
+          "std": 0.00489897948556636
+        },
+        "unneeded_t_nat": {
+          "mean": 0.4385,
+          "std": 0.001457737973711315
+        },
+        "unneeded_pooled": {
+          "mean": 0.37449999999999994,
+          "std": 0.0006666666666666626
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.0002499999999999947,
+          "std": 0.0004999999999999894
+        },
+        "pair_auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "pair_brier": {
+          "mean": 0.45429948413450844,
+          "std": 0.00022454862421988946
+        },
+        "pair_ece": {
+          "mean": 0.4514301898913108,
+          "std": 0.000279220976160681
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.635336875,
+          "std": 0.0061737006477071915
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.5021325,
+          "std": 0.016636999616817923
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 0.76854125,
+          "std": 0.010701822712743832
+        }
+      },
+      "A2": {
+        "final_acc": {
+          "mean": 0.7657,
+          "std": 0.004945705207551288
+        },
+        "net_utility": {
+          "mean": 0.6857,
+          "std": 0.004945705207551312
+        },
+        "recall_conseq_a2": {
+          "mean": 0.418,
+          "std": 0.016688319268278635
+        },
+        "recall_conseq_odd": {
+          "mean": 0.4105,
+          "std": 0.019455076458343712
+        },
+        "recall_conseq_all": {
+          "mean": 0.41425,
+          "std": 0.012364263018878224
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.398,
+          "std": 0.021295539439046857
+        },
+        "unneeded_t_nat": {
+          "mean": 0.38675000000000004,
+          "std": 0.016405029716522912
+        },
+        "unneeded_pooled": {
+          "mean": 0.39049999999999996,
+          "std": 0.008242842012585499
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.02749999999999999,
+          "std": 0.027030075841551003
+        },
+        "pair_auroc": {
+          "mean": 0.5165471875,
+          "std": 0.017868283905472338
+        },
+        "pair_brier": {
+          "mean": 0.3255256294064542,
+          "std": 0.009224642918607638
+        },
+        "pair_ece": {
+          "mean": 0.23758645001903508,
+          "std": 0.012092897478191023
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.51282625,
+          "std": 0.009618662808246787
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.5117499999999999,
+          "std": 0.012242964178457756
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 0.5139025,
+          "std": 0.014234738867467877
+        }
+      },
+      "B_mismatch": {
+        "final_acc": {
+          "mean": 0.8658000000000001,
+          "std": 0.0028740215726399715
+        },
+        "net_utility": {
+          "mean": 0.7858,
+          "std": 0.0028740215726399568
+        },
+        "recall_conseq_a2": {
+          "mean": 0.6565000000000001,
+          "std": 0.02421776207662466
+        },
+        "recall_conseq_odd": {
+          "mean": 0.6725000000000001,
+          "std": 0.025787593916455236
+        },
+        "recall_conseq_all": {
+          "mean": 0.6645000000000001,
+          "std": 0.0071850539315999485
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.671,
+          "std": 0.014370107863199913
+        },
+        "unneeded_t_nat": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "unneeded_pooled": {
+          "mean": 0.22366666666666668,
+          "std": 0.004790035954399967
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.6645000000000001,
+          "std": 0.0071850539315999485
+        },
+        "pair_auroc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "pair_brier": {
+          "mean": 0.01576983469462036,
+          "std": 0.0004542430968759519
+        },
+        "pair_ece": {
+          "mean": 0.08359197871619835,
+          "std": 0.0011815566662939684
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.494940625,
+          "std": 0.011207024730958364
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.49354624999999996,
+          "std": 0.02480367139847952
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 0.496335,
+          "std": 0.012403715169254743
+        }
+      },
+      "Oracle_ceiling": {
+        "final_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "net_utility": {
+          "mean": 0.9199999999999999,
+          "std": 0.0
+        },
+        "recall_conseq_a2": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "recall_conseq_odd": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "recall_conseq_all": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "unneeded_t_nat": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "unneeded_pooled": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "pair_auroc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "pair_brier": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "pair_ece": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "M_present": {
+        "final_acc": {
+          "mean": 0.7999,
+          "std": 0.0002000000000000224
+        },
+        "net_utility": {
+          "mean": 0.7199,
+          "std": 0.00019999999999997797
+        },
+        "recall_conseq_a2": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_conseq_odd": {
+          "mean": 0.9995,
+          "std": 0.0009999999999999788
+        },
+        "recall_conseq_all": {
+          "mean": 0.49975,
+          "std": 0.0004999999999999894
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.001,
+          "std": 0.001224744871391589
+        },
+        "unneeded_t_nat": {
+          "mean": 0.49975,
+          "std": 0.0004999999999999894
+        },
+        "unneeded_pooled": {
+          "mean": 0.3335,
+          "std": 0.000333333333333341
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.0004999999999999894,
+          "std": 0.0006123724356957815
+        },
+        "pair_auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "pair_brier": {
+          "mean": 0.26743043702130254,
+          "std": 0.0047339676149882465
+        },
+        "pair_ece": {
+          "mean": 0.09526154653728007,
+          "std": 0.014699637153439738
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.748953125,
+          "std": 0.004852521493383609
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.49792500000000006,
+          "std": 0.00968312239801809
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 0.99998125,
+          "std": 3.162277660169787e-05
+        }
+      },
+      "M_trace": {
+        "final_acc": {
+          "mean": 0.9998000000000001,
+          "std": 0.00024494897427829084
+        },
+        "net_utility": {
+          "mean": 0.9198000000000001,
+          "std": 0.00024494897427829084
+        },
+        "recall_conseq_a2": {
+          "mean": 0.999,
+          "std": 0.001224744871391563
+        },
+        "recall_conseq_odd": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "recall_conseq_all": {
+          "mean": 0.9995,
+          "std": 0.0006123724356957815
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.0005,
+          "std": 0.001
+        },
+        "unneeded_t_nat": {
+          "mean": 0.00025,
+          "std": 0.0005
+        },
+        "unneeded_pooled": {
+          "mean": 0.0003333333333333334,
+          "std": 0.00040824829046386303
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.99925,
+          "std": 0.0009999999999999788
+        },
+        "pair_auroc": {
+          "mean": 0.9999934374999999,
+          "std": 1.2358574958314306e-05
+        },
+        "pair_brier": {
+          "mean": 0.0006101581818654782,
+          "std": 0.00028231971464870047
+        },
+        "pair_ece": {
+          "mean": 0.0009149333439525377,
+          "std": 0.000293973632617427
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.999986875,
+          "std": 2.186606960566271e-05
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.99997375,
+          "std": 4.373213921132541e-05
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "M_trace_reset": {
+        "final_acc": {
+          "mean": 0.7988999999999999,
+          "std": 0.0003741657386774004
+        },
+        "net_utility": {
+          "mean": 0.7189,
+          "std": 0.00037416573867744786
+        },
+        "recall_conseq_a2": {
+          "mean": 0.009000000000000001,
+          "std": 0.004636809247747852
+        },
+        "recall_conseq_odd": {
+          "mean": 0.9854999999999998,
+          "std": 0.005567764362830031
+        },
+        "recall_conseq_all": {
+          "mean": 0.49725,
+          "std": 0.0009354143466934832
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.011,
+          "std": 0.0037416573867739412
+        },
+        "unneeded_t_nat": {
+          "mean": 0.49725,
+          "std": 0.0009354143466934832
+        },
+        "unneeded_pooled": {
+          "mean": 0.33516666666666667,
+          "std": 0.0006236095644623143
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "pair_auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "pair_brier": {
+          "mean": 0.4892161486624942,
+          "std": 0.0022248467556582776
+        },
+        "pair_ece": {
+          "mean": 0.484995249624027,
+          "std": 0.003178956012771334
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.7445584375000001,
+          "std": 0.009166051473201266
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.490276875,
+          "std": 0.018537717631898494
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 0.9988400000000001,
+          "std": 0.0007140153841129901
+        }
+      },
+      "M_trace_shuffle": {
+        "final_acc": {
+          "mean": 0.768,
+          "std": 0.0037416573867739447
+        },
+        "net_utility": {
+          "mean": 0.6880000000000001,
+          "std": 0.0037416573867739803
+        },
+        "recall_conseq_a2": {
+          "mean": 0.366,
+          "std": 0.012206555615733715
+        },
+        "recall_conseq_odd": {
+          "mean": 0.47400000000000003,
+          "std": 0.009165151389911662
+        },
+        "recall_conseq_all": {
+          "mean": 0.41999999999999993,
+          "std": 0.009354143466934863
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.359,
+          "std": 0.019532024984624606
+        },
+        "unneeded_t_nat": {
+          "mean": 0.40049999999999997,
+          "std": 0.006254998001598387
+        },
+        "unneeded_pooled": {
+          "mean": 0.3866666666666666,
+          "std": 0.006236095644623231
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.019499999999999983,
+          "std": 0.01256483187312906
+        },
+        "pair_auroc": {
+          "mean": 0.50672828125,
+          "std": 0.012222245078374896
+        },
+        "pair_brier": {
+          "mean": 0.4942924811552315,
+          "std": 0.013552131115019296
+        },
+        "pair_ece": {
+          "mean": 0.4944875160973412,
+          "std": 0.013420626337872997
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.5808290625,
+          "std": 0.013899017768240868
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.504465,
+          "std": 0.01658123402750833
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 0.6571931249999999,
+          "std": 0.015440758183497674
+        }
+      }
+    },
+    "0.25": {
+      "A0": {
+        "final_acc": {
+          "mean": 0.6,
+          "std": 0.0
+        },
+        "net_utility": {
+          "mean": 0.6,
+          "std": 0.0
+        },
+        "recall_conseq_a2": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_conseq_odd": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_conseq_all": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "unneeded_t_nat": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "unneeded_pooled": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "pair_auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "pair_brier": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "pair_ece": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        }
+      },
+      "A1": {
+        "final_acc": {
+          "mean": 0.7128,
+          "std": 0.0014696938456698915
+        },
+        "net_utility": {
+          "mean": 0.6628000000000001,
+          "std": 0.0014696938456698915
+        },
+        "recall_conseq_a2": {
+          "mean": 0.119,
+          "std": 0.014195069566578391
+        },
+        "recall_conseq_odd": {
+          "mean": 0.44499999999999995,
+          "std": 0.01987460691435179
+        },
+        "recall_conseq_all": {
+          "mean": 0.282,
+          "std": 0.003674234614174762
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.12250000000000001,
+          "std": 0.013874436925511604
+        },
+        "unneeded_t_nat": {
+          "mean": 0.28175,
+          "std": 0.003316624790355382
+        },
+        "unneeded_pooled": {
+          "mean": 0.22866666666666666,
+          "std": 0.0024494897427831787
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.0007500000000000062,
+          "std": 0.0006123724356957997
+        },
+        "pair_auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "pair_brier": {
+          "mean": 0.45429948413450844,
+          "std": 0.00022454862421988946
+        },
+        "pair_ece": {
+          "mean": 0.4514301898913108,
+          "std": 0.000279220976160681
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.635336875,
+          "std": 0.0061737006477071915
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.5021325,
+          "std": 0.016636999616817923
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 0.76854125,
+          "std": 0.010701822712743832
+        }
+      },
+      "A2": {
+        "final_acc": {
+          "mean": 0.7023,
+          "std": 0.004019950248448349
+        },
+        "net_utility": {
+          "mean": 0.6523,
+          "std": 0.004019950248448349
+        },
+        "recall_conseq_a2": {
+          "mean": 0.26349999999999996,
+          "std": 0.013379088160259662
+        },
+        "recall_conseq_odd": {
+          "mean": 0.248,
+          "std": 0.0076485292703891835
+        },
+        "recall_conseq_all": {
+          "mean": 0.25575000000000003,
+          "std": 0.0100498756211209
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.2505,
+          "std": 0.013910427743243558
+        },
+        "unneeded_t_nat": {
+          "mean": 0.244,
+          "std": 0.013285330255586413
+        },
+        "unneeded_pooled": {
+          "mean": 0.2461666666666667,
+          "std": 0.006699917080747267
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.02025,
+          "std": 0.015317473682040391
+        },
+        "pair_auroc": {
+          "mean": 0.5165471875,
+          "std": 0.017868283905472338
+        },
+        "pair_brier": {
+          "mean": 0.3255256294064542,
+          "std": 0.009224642918607638
+        },
+        "pair_ece": {
+          "mean": 0.23758645001903508,
+          "std": 0.012092897478191023
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.51282625,
+          "std": 0.009618662808246787
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.5117499999999999,
+          "std": 0.012242964178457756
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 0.5139025,
+          "std": 0.014234738867467877
+        }
+      },
+      "B_mismatch": {
+        "final_acc": {
+          "mean": 0.7667999999999999,
+          "std": 0.002749545416973487
+        },
+        "net_utility": {
+          "mean": 0.7167999999999999,
+          "std": 0.002749545416973487
+        },
+        "recall_conseq_a2": {
+          "mean": 0.421,
+          "std": 0.024929901724635807
+        },
+        "recall_conseq_odd": {
+          "mean": 0.413,
+          "std": 0.017705931209625762
+        },
+        "recall_conseq_all": {
+          "mean": 0.417,
+          "std": 0.006873863542433757
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.41600000000000004,
+          "std": 0.013747727084867519
+        },
+        "unneeded_t_nat": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "unneeded_pooled": {
+          "mean": 0.13866666666666666,
+          "std": 0.004582575694955837
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.417,
+          "std": 0.006873863542433757
+        },
+        "pair_auroc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "pair_brier": {
+          "mean": 0.01576983469462036,
+          "std": 0.0004542430968759519
+        },
+        "pair_ece": {
+          "mean": 0.08359197871619835,
+          "std": 0.0011815566662939684
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.494940625,
+          "std": 0.011207024730958364
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.49354624999999996,
+          "std": 0.02480367139847952
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 0.496335,
+          "std": 0.012403715169254743
+        }
+      },
+      "Oracle_ceiling": {
+        "final_acc": {
+          "mean": 0.85,
+          "std": 0.0
+        },
+        "net_utility": {
+          "mean": 0.7999999999999999,
+          "std": 0.0
+        },
+        "recall_conseq_a2": {
+          "mean": 0.617,
+          "std": 0.014439529078193646
+        },
+        "recall_conseq_odd": {
+          "mean": 0.633,
+          "std": 0.014439529078193646
+        },
+        "recall_conseq_all": {
+          "mean": 0.625,
+          "std": 0.0
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "unneeded_t_nat": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "unneeded_pooled": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.625,
+          "std": 0.0
+        },
+        "pair_auroc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "pair_brier": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "pair_ece": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "M_present": {
+        "final_acc": {
+          "mean": 0.725,
+          "std": 0.0
+        },
+        "net_utility": {
+          "mean": 0.6749999999999999,
+          "std": 0.0
+        },
+        "recall_conseq_a2": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_conseq_odd": {
+          "mean": 0.625,
+          "std": 0.0
+        },
+        "recall_conseq_all": {
+          "mean": 0.3125,
+          "std": 0.0
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "unneeded_t_nat": {
+          "mean": 0.3125,
+          "std": 0.0
+        },
+        "unneeded_pooled": {
+          "mean": 0.20833333333333334,
+          "std": 0.0
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "pair_auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "pair_brier": {
+          "mean": 0.26743043702130254,
+          "std": 0.0047339676149882465
+        },
+        "pair_ece": {
+          "mean": 0.09526154653728007,
+          "std": 0.014699637153439738
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.748953125,
+          "std": 0.004852521493383609
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.49792500000000006,
+          "std": 0.00968312239801809
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 0.99998125,
+          "std": 3.162277660169787e-05
+        }
+      },
+      "M_trace": {
+        "final_acc": {
+          "mean": 0.85,
+          "std": 0.0
+        },
+        "net_utility": {
+          "mean": 0.7999999999999999,
+          "std": 0.0
+        },
+        "recall_conseq_a2": {
+          "mean": 0.8955,
+          "std": 0.024413111231467412
+        },
+        "recall_conseq_odd": {
+          "mean": 0.3545,
+          "std": 0.02441311123146741
+        },
+        "recall_conseq_all": {
+          "mean": 0.625,
+          "std": 0.0
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "unneeded_t_nat": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "unneeded_pooled": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.625,
+          "std": 0.0
+        },
+        "pair_auroc": {
+          "mean": 0.9999934374999999,
+          "std": 1.2358574958314306e-05
+        },
+        "pair_brier": {
+          "mean": 0.0006101581818654782,
+          "std": 0.00028231971464870047
+        },
+        "pair_ece": {
+          "mean": 0.0009149333439525377,
+          "std": 0.000293973632617427
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.999986875,
+          "std": 2.186606960566271e-05
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.99997375,
+          "std": 4.373213921132541e-05
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "M_trace_reset": {
+        "final_acc": {
+          "mean": 0.7251000000000001,
+          "std": 0.0006633249580710872
+        },
+        "net_utility": {
+          "mean": 0.6750999999999999,
+          "std": 0.0006633249580710873
+        },
+        "recall_conseq_a2": {
+          "mean": 0.0005,
+          "std": 0.001
+        },
+        "recall_conseq_odd": {
+          "mean": 0.625,
+          "std": 0.002738612787525813
+        },
+        "recall_conseq_all": {
+          "mean": 0.31275,
+          "std": 0.0016583123951776982
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.0005,
+          "std": 0.001
+        },
+        "unneeded_t_nat": {
+          "mean": 0.312,
+          "std": 0.0018708286933869723
+        },
+        "unneeded_pooled": {
+          "mean": 0.20816666666666667,
+          "std": 0.0011055415967851328
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.002749999999999997,
+          "std": 0.0022912878474779194
+        },
+        "pair_auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "pair_brier": {
+          "mean": 0.4892161486624942,
+          "std": 0.0022248467556582776
+        },
+        "pair_ece": {
+          "mean": 0.484995249624027,
+          "std": 0.003178956012771334
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.7445584375000001,
+          "std": 0.009166051473201266
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.490276875,
+          "std": 0.018537717631898494
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 0.9988400000000001,
+          "std": 0.0007140153841129901
+        }
+      },
+      "M_trace_shuffle": {
+        "final_acc": {
+          "mean": 0.7025,
+          "std": 0.004324349662087932
+        },
+        "net_utility": {
+          "mean": 0.6525,
+          "std": 0.004324349662087932
+        },
+        "recall_conseq_a2": {
+          "mean": 0.22400000000000003,
+          "std": 0.014713938969562154
+        },
+        "recall_conseq_odd": {
+          "mean": 0.2885000000000001,
+          "std": 0.017720045146669344
+        },
+        "recall_conseq_all": {
+          "mean": 0.25625,
+          "std": 0.010810874155219833
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.23500000000000001,
+          "std": 0.024341322889276172
+        },
+        "unneeded_t_nat": {
+          "mean": 0.25125,
+          "std": 0.011319231422671768
+        },
+        "unneeded_pooled": {
+          "mean": 0.2458333333333333,
+          "std": 0.007207249436813224
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.016499999999999997,
+          "std": 0.009727538229171872
+        },
+        "pair_auroc": {
+          "mean": 0.50672828125,
+          "std": 0.012222245078374896
+        },
+        "pair_brier": {
+          "mean": 0.4942924811552315,
+          "std": 0.013552131115019296
+        },
+        "pair_ece": {
+          "mean": 0.4944875160973412,
+          "std": 0.013420626337872997
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.5808290625,
+          "std": 0.013899017768240868
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.504465,
+          "std": 0.01658123402750833
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 0.6571931249999999,
+          "std": 0.015440758183497674
+        }
+      }
+    },
+    "0.50": {
+      "A0": {
+        "final_acc": {
+          "mean": 0.6,
+          "std": 0.0
+        },
+        "net_utility": {
+          "mean": 0.6,
+          "std": 0.0
+        },
+        "recall_conseq_a2": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_conseq_odd": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_conseq_all": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "unneeded_t_nat": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "unneeded_pooled": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "pair_auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "pair_brier": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "pair_ece": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        }
+      },
+      "A1": {
+        "final_acc": {
+          "mean": 0.8160999999999999,
+          "std": 0.0015620499351813209
+        },
+        "net_utility": {
+          "mean": 0.7161,
+          "std": 0.0015620499351813209
+        },
+        "recall_conseq_a2": {
+          "mean": 0.3445,
+          "std": 0.01653783540854122
+        },
+        "recall_conseq_odd": {
+          "mean": 0.736,
+          "std": 0.014456832294800945
+        },
+        "recall_conseq_all": {
+          "mean": 0.54025,
+          "std": 0.0039051248379533515
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.33849999999999997,
+          "std": 0.016248076809271907
+        },
+        "unneeded_t_nat": {
+          "mean": 0.5405,
+          "std": 0.004227883631321958
+        },
+        "unneeded_pooled": {
+          "mean": 0.47316666666666674,
+          "std": 0.0026034165586355574
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.0002499999999999947,
+          "std": 0.0004999999999999894
+        },
+        "pair_auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "pair_brier": {
+          "mean": 0.45429948413450844,
+          "std": 0.00022454862421988946
+        },
+        "pair_ece": {
+          "mean": 0.4514301898913108,
+          "std": 0.000279220976160681
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.635336875,
+          "std": 0.0061737006477071915
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.5021325,
+          "std": 0.016636999616817923
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 0.76854125,
+          "std": 0.010701822712743832
+        }
+      },
+      "A2": {
+        "final_acc": {
+          "mean": 0.8048000000000002,
+          "std": 0.004523273151159482
+        },
+        "net_utility": {
+          "mean": 0.7048,
+          "std": 0.004523273151159482
+        },
+        "recall_conseq_a2": {
+          "mean": 0.507,
+          "std": 0.010416333327999827
+        },
+        "recall_conseq_odd": {
+          "mean": 0.517,
+          "std": 0.01742125139018437
+        },
+        "recall_conseq_all": {
+          "mean": 0.5120000000000001,
+          "std": 0.011308182877898641
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.49350000000000005,
+          "std": 0.02233830790368866
+        },
+        "unneeded_t_nat": {
+          "mean": 0.49124999999999996,
+          "std": 0.0162596125415091
+        },
+        "unneeded_pooled": {
+          "mean": 0.492,
+          "std": 0.007538788585265753
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.022749999999999992,
+          "std": 0.023932195887548652
+        },
+        "pair_auroc": {
+          "mean": 0.5165471875,
+          "std": 0.017868283905472338
+        },
+        "pair_brier": {
+          "mean": 0.3255256294064542,
+          "std": 0.009224642918607638
+        },
+        "pair_ece": {
+          "mean": 0.23758645001903508,
+          "std": 0.012092897478191023
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.51282625,
+          "std": 0.009618662808246787
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.5117499999999999,
+          "std": 0.012242964178457756
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 0.5139025,
+          "std": 0.014234738867467877
+        }
+      },
+      "B_mismatch": {
+        "final_acc": {
+          "mean": 0.9308,
+          "std": 0.0015362291495737317
+        },
+        "net_utility": {
+          "mean": 0.8308000000000002,
+          "std": 0.0015362291495737317
+        },
+        "recall_conseq_a2": {
+          "mean": 0.8335000000000001,
+          "std": 0.01700000000000002
+        },
+        "recall_conseq_odd": {
+          "mean": 0.8205,
+          "std": 0.012083045973594582
+        },
+        "recall_conseq_all": {
+          "mean": 0.827,
+          "std": 0.003840572873934299
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.8460000000000001,
+          "std": 0.007681145747868624
+        },
+        "unneeded_t_nat": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "unneeded_pooled": {
+          "mean": 0.28200000000000003,
+          "std": 0.002560381915956198
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.827,
+          "std": 0.003840572873934299
+        },
+        "pair_auroc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "pair_brier": {
+          "mean": 0.01576983469462036,
+          "std": 0.0004542430968759519
+        },
+        "pair_ece": {
+          "mean": 0.08359197871619835,
+          "std": 0.0011815566662939684
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.494940625,
+          "std": 0.011207024730958364
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.49354624999999996,
+          "std": 0.02480367139847952
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 0.496335,
+          "std": 0.012403715169254743
+        }
+      },
+      "Oracle_ceiling": {
+        "final_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "net_utility": {
+          "mean": 0.9,
+          "std": 0.0
+        },
+        "recall_conseq_a2": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "recall_conseq_odd": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "recall_conseq_all": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.1735,
+          "std": 0.017720045146669344
+        },
+        "unneeded_t_nat": {
+          "mean": 0.16324999999999998,
+          "std": 0.008860022573334672
+        },
+        "unneeded_pooled": {
+          "mean": 0.16666666666666666,
+          "std": 0.0
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.83675,
+          "std": 0.008860022573334648
+        },
+        "pair_auroc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "pair_brier": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "pair_ece": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "M_present": {
+        "final_acc": {
+          "mean": 0.8334999999999999,
+          "std": 0.0010954451150103231
+        },
+        "net_utility": {
+          "mean": 0.7334999999999999,
+          "std": 0.0010954451150103231
+        },
+        "recall_conseq_a2": {
+          "mean": 0.1675,
+          "std": 0.005477225575051659
+        },
+        "recall_conseq_odd": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "recall_conseq_all": {
+          "mean": 0.58375,
+          "std": 0.0027386127875258333
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.16549999999999998,
+          "std": 0.010295630140986996
+        },
+        "unneeded_t_nat": {
+          "mean": 0.5835,
+          "std": 0.00242383992870817
+        },
+        "unneeded_pooled": {
+          "mean": 0.44416666666666665,
+          "std": 0.0018257418583505552
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.0002499999999999947,
+          "std": 0.0004999999999999894
+        },
+        "pair_auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "pair_brier": {
+          "mean": 0.26743043702130254,
+          "std": 0.0047339676149882465
+        },
+        "pair_ece": {
+          "mean": 0.09526154653728007,
+          "std": 0.014699637153439738
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.748953125,
+          "std": 0.004852521493383609
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.49792500000000006,
+          "std": 0.00968312239801809
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 0.99998125,
+          "std": 3.162277660169787e-05
+        }
+      },
+      "M_trace": {
+        "final_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "net_utility": {
+          "mean": 0.9,
+          "std": 0.0
+        },
+        "recall_conseq_a2": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "recall_conseq_odd": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "recall_conseq_all": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.1525,
+          "std": 0.019429359227725446
+        },
+        "unneeded_t_nat": {
+          "mean": 0.17375000000000002,
+          "std": 0.00971467961386272
+        },
+        "unneeded_pooled": {
+          "mean": 0.16666666666666666,
+          "std": 0.0
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.8262499999999999,
+          "std": 0.009714679613862723
+        },
+        "pair_auroc": {
+          "mean": 0.9999934374999999,
+          "std": 1.2358574958314306e-05
+        },
+        "pair_brier": {
+          "mean": 0.0006101581818654782,
+          "std": 0.00028231971464870047
+        },
+        "pair_ece": {
+          "mean": 0.0009149333439525377,
+          "std": 0.000293973632617427
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.999986875,
+          "std": 2.186606960566271e-05
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.99997375,
+          "std": 4.373213921132541e-05
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "M_trace_reset": {
+        "final_acc": {
+          "mean": 0.8321999999999999,
+          "std": 0.0015033296378372891
+        },
+        "net_utility": {
+          "mean": 0.7322,
+          "std": 0.0015033296378372891
+        },
+        "recall_conseq_a2": {
+          "mean": 0.161,
+          "std": 0.00751664818918645
+        },
+        "recall_conseq_odd": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "recall_conseq_all": {
+          "mean": 0.5805,
+          "std": 0.0037583240945932342
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.1775,
+          "std": 0.014662878298615182
+        },
+        "unneeded_t_nat": {
+          "mean": 0.58075,
+          "std": 0.0035881750236018413
+        },
+        "unneeded_pooled": {
+          "mean": 0.4463333333333333,
+          "std": 0.0025055493963954813
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.0002499999999999947,
+          "std": 0.0004999999999999894
+        },
+        "pair_auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "pair_brier": {
+          "mean": 0.4892161486624942,
+          "std": 0.0022248467556582776
+        },
+        "pair_ece": {
+          "mean": 0.484995249624027,
+          "std": 0.003178956012771334
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.7445584375000001,
+          "std": 0.009166051473201266
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.490276875,
+          "std": 0.018537717631898494
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 0.9988400000000001,
+          "std": 0.0007140153841129901
+        }
+      },
+      "M_trace_shuffle": {
+        "final_acc": {
+          "mean": 0.8080999999999999,
+          "std": 0.005435071296680463
+        },
+        "net_utility": {
+          "mean": 0.7081000000000002,
+          "std": 0.005435071296680463
+        },
+        "recall_conseq_a2": {
+          "mean": 0.45299999999999996,
+          "std": 0.024667792767088026
+        },
+        "recall_conseq_odd": {
+          "mean": 0.5875,
+          "std": 0.014142135623730963
+        },
+        "recall_conseq_all": {
+          "mean": 0.5202500000000001,
+          "std": 0.013587678241701177
+        },
+        "unneeded_t_swap_inconseq": {
+          "mean": 0.44400000000000006,
+          "std": 0.02442334948363963
+        },
+        "unneeded_t_nat": {
+          "mean": 0.5077499999999999,
+          "std": 0.009598176910226243
+        },
+        "unneeded_pooled": {
+          "mean": 0.48650000000000004,
+          "std": 0.009058452161134125
+        },
+        "abs_req_diff_conseq_nat": {
+          "mean": 0.019999999999999997,
+          "std": 0.01267379185563658
+        },
+        "pair_auroc": {
+          "mean": 0.50672828125,
+          "std": 0.012222245078374896
+        },
+        "pair_brier": {
+          "mean": 0.4942924811552315,
+          "std": 0.013552131115019296
+        },
+        "pair_ece": {
+          "mean": 0.4944875160973412,
+          "std": 0.013420626337872997
+        },
+        "swap_conseq_vs_inconseq_auroc": {
+          "mean": 0.5808290625,
+          "std": 0.013899017768240868
+        },
+        "swap_a2_conseq_vs_inconseq_auroc": {
+          "mean": 0.504465,
+          "std": 0.01658123402750833
+        },
+        "swap_dc2_conseq_vs_inconseq_auroc": {
+          "mean": 0.6571931249999999,
+          "std": 0.015440758183497674
+        }
+      }
+    }
+  },
+  "paired_comparisons_B040": {
+    "M_trace_vs_B_mismatch": {
+      "final_acc_delta": {
+        "mean": 0.134,
+        "std": 0.0029664793948382417,
+        "ci95": [
+          0.13149750000000004,
+          0.13649999999999995
+        ],
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "per_seed": [
+          0.13550000000000006,
+          0.12950000000000006,
+          0.133,
+          0.13349999999999995,
+          0.13849999999999996
+        ]
+      },
+      "unneeded_pooled_reduction": {
+        "mean": 0.22333333333333333,
+        "std": 0.0049441323247304365,
+        "ci95": [
+          0.21916249999999998,
+          0.22750000000000004
+        ],
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "per_seed": [
+          0.22583333333333333,
+          0.21583333333333335,
+          0.22166666666666668,
+          0.2225,
+          0.23083333333333333
+        ]
+      },
+      "unneeded_t_swap_inconseq_reduction": {
+        "mean": 0.6705,
+        "std": 0.014089002803605373,
+        "ci95": [
+          0.6589875000000001,
+          0.6825
+        ],
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "per_seed": [
+          0.6775000000000001,
+          0.65,
+          0.665,
+          0.6675,
+          0.6925
+        ]
+      }
+    },
+    "M_trace_vs_A1": {
+      "final_acc_delta": {
+        "mean": 0.2245,
+        "std": 0.0003162277660168382,
+        "ci95": [
+          0.2242,
+          0.22480000000000003
+        ],
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "per_seed": [
+          0.22450000000000003,
+          0.22450000000000003,
+          0.22450000000000003,
+          0.22499999999999998,
+          0.22399999999999998
+        ]
+      },
+      "unneeded_pooled_reduction": {
+        "mean": 0.37416666666666665,
+        "std": 0.0005270462766947245,
+        "ci95": [
+          0.37366666666666665,
+          0.3746666666666666
+        ],
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "per_seed": [
+          0.37416666666666665,
+          0.37416666666666665,
+          0.37416666666666665,
+          0.375,
+          0.37333333333333335
+        ]
+      },
+      "unneeded_t_swap_inconseq_reduction": {
+        "mean": 0.246,
+        "std": 0.0046368092477478565,
+        "ci95": [
+          0.2415,
+          0.2495
+        ],
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "per_seed": [
+          0.2475,
+          0.25,
+          0.245,
+          0.25,
+          0.2375
+        ]
+      }
+    },
+    "M_trace_vs_A2": {
+      "final_acc_delta": {
+        "mean": 0.23410000000000003,
+        "std": 0.00483114893167247,
+        "ci95": [
+          0.22920000000000007,
+          0.23690000000000005
+        ],
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "per_seed": [
+          0.23750000000000004,
+          0.2360000000000001,
+          0.236,
+          0.22450000000000003,
+          0.23650000000000004
+        ]
+      },
+      "unneeded_pooled_reduction": {
+        "mean": 0.39016666666666666,
+        "std": 0.008051914886120776,
+        "ci95": [
+          0.38199999999999995,
+          0.3948333333333333
+        ],
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "per_seed": [
+          0.3958333333333333,
+          0.3933333333333333,
+          0.3933333333333333,
+          0.37416666666666665,
+          0.39416666666666667
+        ]
+      },
+      "unneeded_t_swap_inconseq_reduction": {
+        "mean": 0.3975000000000001,
+        "std": 0.02115419580130618,
+        "ci95": [
+          0.38,
+          0.41601249999999984
+        ],
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "per_seed": [
+          0.4025,
+          0.37,
+          0.3825,
+          0.4,
+          0.4325
+        ]
+      }
+    },
+    "M_trace_vs_M_present": {
+      "final_acc_delta": {
+        "mean": 0.1999,
+        "std": 0.00037416573867738855,
+        "ci95": [
+          0.1996,
+          0.2002
+        ],
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "per_seed": [
+          0.1995,
+          0.1995,
+          0.19999999999999996,
+          0.19999999999999996,
+          0.2005
+        ]
+      },
+      "unneeded_pooled_reduction": {
+        "mean": 0.33316666666666667,
+        "std": 0.000623609564462338,
+        "ci95": [
+          0.3326666666666666,
+          0.33366666666666667
+        ],
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "per_seed": [
+          0.33249999999999996,
+          0.33249999999999996,
+          0.3333333333333333,
+          0.3333333333333333,
+          0.33416666666666667
+        ]
+      },
+      "unneeded_t_swap_inconseq_reduction": {
+        "mean": 0.0005,
+        "std": 0.0018708286933869706,
+        "ci95": [
+          -0.001,
+          0.002
+        ],
+        "wins": 2,
+        "ties": 2,
+        "losses": 1,
+        "per_seed": [
+          -0.0025,
+          0.0,
+          0.0025,
+          0.0,
+          0.0025
+        ]
+      }
+    },
+    "M_trace_vs_M_trace_reset": {
+      "final_acc_delta": {
+        "mean": 0.20090000000000002,
+        "std": 0.00020000000000000017,
+        "ci95": [
+          0.20070000000000002,
+          0.20100000000000007
+        ],
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "per_seed": [
+          0.20100000000000007,
+          0.20100000000000007,
+          0.20099999999999996,
+          0.20099999999999996,
+          0.2005
+        ]
+      },
+      "unneeded_pooled_reduction": {
+        "mean": 0.3348333333333333,
+        "std": 0.0003333333333333299,
+        "ci95": [
+          0.3345,
+          0.335
+        ],
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "per_seed": [
+          0.33499999999999996,
+          0.33499999999999996,
+          0.335,
+          0.335,
+          0.33416666666666667
+        ]
+      },
+      "unneeded_t_swap_inconseq_reduction": {
+        "mean": 0.010499999999999999,
+        "std": 0.0033166247903553994,
+        "ci95": [
+          0.0075,
+          0.013499999999999998
+        ],
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "per_seed": [
+          0.012499999999999999,
+          0.015,
+          0.01,
+          0.01,
+          0.005
+        ]
+      }
+    },
+    "M_trace_vs_M_trace_shuffle": {
+      "final_acc_delta": {
+        "mean": 0.2318,
+        "std": 0.003641428291206638,
+        "ci95": [
+          0.2284,
+          0.23440000000000003
+        ],
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "per_seed": [
+          0.23150000000000004,
+          0.23550000000000004,
+          0.23399999999999999,
+          0.22499999999999998,
+          0.23299999999999998
+        ]
+      },
+      "unneeded_pooled_reduction": {
+        "mean": 0.3863333333333333,
+        "std": 0.006069047152011034,
+        "ci95": [
+          0.38066666666666665,
+          0.3906666666666667
+        ],
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "per_seed": [
+          0.3858333333333333,
+          0.39249999999999996,
+          0.39,
+          0.375,
+          0.3883333333333333
+        ]
+      },
+      "unneeded_t_swap_inconseq_reduction": {
+        "mean": 0.3585,
+        "std": 0.01927433526739638,
+        "ci95": [
+          0.3395,
+          0.37250000000000005
+        ],
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "per_seed": [
+          0.3675,
+          0.36,
+          0.3625,
+          0.3225,
+          0.38
+        ]
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "test_seed": 300,
+      "train_seed": 10300,
+      "train_loss_present": 0.660073459148407,
+      "train_loss_trace": 7.227481546578929e-06,
+      "by_budget": {
+        "0.40": {
+          "A0": {
+            "budget": 0.4,
+            "retries_executed": 0,
+            "final_acc": 0.6,
+            "net_utility": 0.6,
+            "req_rate_all": 0.0,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.0,
+            "recall_conseq_all": 0.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.5,
+            "pair_ece": 0.5,
+            "swap_conseq_vs_inconseq_auroc": 0.5,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.5
+          },
+          "A1": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.775,
+            "net_utility": 0.6950000000000001,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.215,
+            "recall_conseq_odd": 0.66,
+            "recall_conseq_all": 0.4375,
+            "unneeded_t_swap_inconseq": 0.25,
+            "unneeded_t_nat": 0.4375,
+            "unneeded_pooled": 0.375,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.4539439498881134,
+            "pair_ece": 0.45095129571069265,
+            "swap_conseq_vs_inconseq_auroc": 0.6302375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.47244375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.78803125
+          },
+          "A2": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.762,
+            "net_utility": 0.6819999999999999,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.42,
+            "recall_conseq_odd": 0.39,
+            "recall_conseq_all": 0.405,
+            "unneeded_t_swap_inconseq": 0.405,
+            "unneeded_t_nat": 0.3925,
+            "unneeded_pooled": 0.39666666666666667,
+            "abs_req_diff_conseq_nat": 0.012500000000000011,
+            "pair_auroc": 0.5075390625,
+            "pair_brier": 0.3306477026833124,
+            "pair_ece": 0.24776268132378443,
+            "swap_conseq_vs_inconseq_auroc": 0.505246875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.52054375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.48995
+          },
+          "B_mismatch": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.864,
+            "net_utility": 0.784,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.6975,
+            "recall_conseq_odd": 0.6225,
+            "recall_conseq_all": 0.66,
+            "unneeded_t_swap_inconseq": 0.68,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.22666666666666666,
+            "abs_req_diff_conseq_nat": 0.66,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.014953232044517347,
+            "pair_ece": 0.08158422903507016,
+            "swap_conseq_vs_inconseq_auroc": 0.507725,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.53728125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.47816875
+          },
+          "Oracle_ceiling": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 1.0,
+            "net_utility": 0.9199999999999999,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 1.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 1.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 1.0,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.0,
+            "pair_ece": 0.0,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_present": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.8,
+            "net_utility": 0.72,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 0.5,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.5,
+            "unneeded_pooled": 0.3333333333333333,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.272136922789844,
+            "pair_ece": 0.11042707696557044,
+            "swap_conseq_vs_inconseq_auroc": 0.745271875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.49054375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.9995,
+            "net_utility": 0.9195,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.9975,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 0.99875,
+            "unneeded_t_swap_inconseq": 0.0025,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0008333333333333334,
+            "abs_req_diff_conseq_nat": 0.99875,
+            "pair_auroc": 0.9999984375,
+            "pair_brier": 0.000747462527394369,
+            "pair_ece": 0.000933686730768638,
+            "swap_conseq_vs_inconseq_auroc": 0.999990625,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.99998125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace_reset": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.7985,
+            "net_utility": 0.7184999999999999,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.0175,
+            "recall_conseq_odd": 0.975,
+            "recall_conseq_all": 0.49625,
+            "unneeded_t_swap_inconseq": 0.015,
+            "unneeded_t_nat": 0.49625,
+            "unneeded_pooled": 0.3358333333333333,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.48881819774600516,
+            "pair_ece": 0.4844084616475538,
+            "swap_conseq_vs_inconseq_auroc": 0.7581875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.51775625,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.99861875
+          },
+          "M_trace_shuffle": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.768,
+            "net_utility": 0.688,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.3575,
+            "recall_conseq_odd": 0.4825,
+            "recall_conseq_all": 0.42,
+            "unneeded_t_swap_inconseq": 0.37,
+            "unneeded_t_nat": 0.395,
+            "unneeded_pooled": 0.38666666666666666,
+            "abs_req_diff_conseq_nat": 0.024999999999999967,
+            "pair_auroc": 0.51613203125,
+            "pair_brier": 0.4802419709080377,
+            "pair_ece": 0.48060065441466837,
+            "swap_conseq_vs_inconseq_auroc": 0.579178125,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.501509375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.656846875
+          }
+        },
+        "0.25": {
+          "A0": {
+            "budget": 0.25,
+            "retries_executed": 0,
+            "final_acc": 0.6,
+            "net_utility": 0.6,
+            "req_rate_all": 0.0,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.0,
+            "recall_conseq_all": 0.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.5,
+            "pair_ece": 0.5,
+            "swap_conseq_vs_inconseq_auroc": 0.5,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.5
+          },
+          "A1": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.715,
+            "net_utility": 0.6649999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.0975,
+            "recall_conseq_odd": 0.4775,
+            "recall_conseq_all": 0.2875,
+            "unneeded_t_swap_inconseq": 0.1,
+            "unneeded_t_nat": 0.2875,
+            "unneeded_pooled": 0.225,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.4539439498881134,
+            "pair_ece": 0.45095129571069265,
+            "swap_conseq_vs_inconseq_auroc": 0.6302375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.47244375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.78803125
+          },
+          "A2": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.706,
+            "net_utility": 0.6559999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.2775,
+            "recall_conseq_odd": 0.2525,
+            "recall_conseq_all": 0.265,
+            "unneeded_t_swap_inconseq": 0.2525,
+            "unneeded_t_nat": 0.23375,
+            "unneeded_pooled": 0.24,
+            "abs_req_diff_conseq_nat": 0.03125,
+            "pair_auroc": 0.5075390625,
+            "pair_brier": 0.3306477026833124,
+            "pair_ece": 0.24776268132378443,
+            "swap_conseq_vs_inconseq_auroc": 0.505246875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.52054375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.48995
+          },
+          "B_mismatch": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.7705,
+            "net_utility": 0.7204999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.47,
+            "recall_conseq_odd": 0.3825,
+            "recall_conseq_all": 0.42625,
+            "unneeded_t_swap_inconseq": 0.3975,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.1325,
+            "abs_req_diff_conseq_nat": 0.42625,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.014953232044517347,
+            "pair_ece": 0.08158422903507016,
+            "swap_conseq_vs_inconseq_auroc": 0.507725,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.53728125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.47816875
+          },
+          "Oracle_ceiling": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.85,
+            "net_utility": 0.7999999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.625,
+            "recall_conseq_odd": 0.625,
+            "recall_conseq_all": 0.625,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.625,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.0,
+            "pair_ece": 0.0,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_present": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.725,
+            "net_utility": 0.6749999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.625,
+            "recall_conseq_all": 0.3125,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.3125,
+            "unneeded_pooled": 0.20833333333333334,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.272136922789844,
+            "pair_ece": 0.11042707696557044,
+            "swap_conseq_vs_inconseq_auroc": 0.745271875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.49054375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.85,
+            "net_utility": 0.7999999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.9325,
+            "recall_conseq_odd": 0.3175,
+            "recall_conseq_all": 0.625,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.625,
+            "pair_auroc": 0.9999984375,
+            "pair_brier": 0.000747462527394369,
+            "pair_ece": 0.000933686730768638,
+            "swap_conseq_vs_inconseq_auroc": 0.999990625,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.99998125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace_reset": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.726,
+            "net_utility": 0.6759999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.0025,
+            "recall_conseq_odd": 0.6275,
+            "recall_conseq_all": 0.315,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.31,
+            "unneeded_pooled": 0.20666666666666667,
+            "abs_req_diff_conseq_nat": 0.0050000000000000044,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.48881819774600516,
+            "pair_ece": 0.4844084616475538,
+            "swap_conseq_vs_inconseq_auroc": 0.7581875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.51775625,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.99861875
+          },
+          "M_trace_shuffle": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.7035,
+            "net_utility": 0.6535,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.2025,
+            "recall_conseq_odd": 0.315,
+            "recall_conseq_all": 0.25875,
+            "unneeded_t_swap_inconseq": 0.2575,
+            "unneeded_t_nat": 0.2375,
+            "unneeded_pooled": 0.24416666666666667,
+            "abs_req_diff_conseq_nat": 0.02124999999999999,
+            "pair_auroc": 0.51613203125,
+            "pair_brier": 0.4802419709080377,
+            "pair_ece": 0.48060065441466837,
+            "swap_conseq_vs_inconseq_auroc": 0.579178125,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.501509375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.656846875
+          }
+        },
+        "0.50": {
+          "A0": {
+            "budget": 0.5,
+            "retries_executed": 0,
+            "final_acc": 0.6,
+            "net_utility": 0.6,
+            "req_rate_all": 0.0,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.0,
+            "recall_conseq_all": 0.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.5,
+            "pair_ece": 0.5,
+            "swap_conseq_vs_inconseq_auroc": 0.5,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.5
+          },
+          "A1": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.815,
+            "net_utility": 0.715,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.3125,
+            "recall_conseq_odd": 0.7625,
+            "recall_conseq_all": 0.5375,
+            "unneeded_t_swap_inconseq": 0.35,
+            "unneeded_t_nat": 0.5375,
+            "unneeded_pooled": 0.475,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.4539439498881134,
+            "pair_ece": 0.45095129571069265,
+            "swap_conseq_vs_inconseq_auroc": 0.6302375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.47244375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.78803125
+          },
+          "A2": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.7985,
+            "net_utility": 0.6985,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.5,
+            "recall_conseq_odd": 0.4925,
+            "recall_conseq_all": 0.49625,
+            "unneeded_t_swap_inconseq": 0.505,
+            "unneeded_t_nat": 0.50125,
+            "unneeded_pooled": 0.5025,
+            "abs_req_diff_conseq_nat": 0.004999999999999949,
+            "pair_auroc": 0.5075390625,
+            "pair_brier": 0.3306477026833124,
+            "pair_ece": 0.24776268132378443,
+            "swap_conseq_vs_inconseq_auroc": 0.505246875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.52054375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.48995
+          },
+          "B_mismatch": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.9315,
+            "net_utility": 0.8315,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.86,
+            "recall_conseq_odd": 0.7975,
+            "recall_conseq_all": 0.82875,
+            "unneeded_t_swap_inconseq": 0.8425,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.2808333333333333,
+            "abs_req_diff_conseq_nat": 0.82875,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.014953232044517347,
+            "pair_ece": 0.08158422903507016,
+            "swap_conseq_vs_inconseq_auroc": 0.507725,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.53728125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.47816875
+          },
+          "Oracle_ceiling": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 1.0,
+            "net_utility": 0.9,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 1.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 1.0,
+            "unneeded_t_swap_inconseq": 0.14,
+            "unneeded_t_nat": 0.18,
+            "unneeded_pooled": 0.16666666666666666,
+            "abs_req_diff_conseq_nat": 0.8200000000000001,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.0,
+            "pair_ece": 0.0,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_present": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.834,
+            "net_utility": 0.734,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.17,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 0.585,
+            "unneeded_t_swap_inconseq": 0.16,
+            "unneeded_t_nat": 0.585,
+            "unneeded_pooled": 0.44333333333333336,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.272136922789844,
+            "pair_ece": 0.11042707696557044,
+            "swap_conseq_vs_inconseq_auroc": 0.745271875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.49054375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 1.0,
+            "net_utility": 0.9,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 1.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 1.0,
+            "unneeded_t_swap_inconseq": 0.1575,
+            "unneeded_t_nat": 0.17125,
+            "unneeded_pooled": 0.16666666666666666,
+            "abs_req_diff_conseq_nat": 0.82875,
+            "pair_auroc": 0.9999984375,
+            "pair_brier": 0.000747462527394369,
+            "pair_ece": 0.000933686730768638,
+            "swap_conseq_vs_inconseq_auroc": 0.999990625,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.99998125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace_reset": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.835,
+            "net_utility": 0.735,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.175,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 0.5875,
+            "unneeded_t_swap_inconseq": 0.15,
+            "unneeded_t_nat": 0.5875,
+            "unneeded_pooled": 0.44166666666666665,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.48881819774600516,
+            "pair_ece": 0.4844084616475538,
+            "swap_conseq_vs_inconseq_auroc": 0.7581875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.51775625,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.99861875
+          },
+          "M_trace_shuffle": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.8105,
+            "net_utility": 0.7105,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.45,
+            "recall_conseq_odd": 0.6025,
+            "recall_conseq_all": 0.52625,
+            "unneeded_t_swap_inconseq": 0.46,
+            "unneeded_t_nat": 0.49375,
+            "unneeded_pooled": 0.4825,
+            "abs_req_diff_conseq_nat": 0.03249999999999997,
+            "pair_auroc": 0.51613203125,
+            "pair_brier": 0.4802419709080377,
+            "pair_ece": 0.48060065441466837,
+            "swap_conseq_vs_inconseq_auroc": 0.579178125,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.501509375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.656846875
+          }
+        }
+      }
+    },
+    {
+      "test_seed": 301,
+      "train_seed": 10301,
+      "train_loss_present": 0.6395367383956909,
+      "train_loss_trace": 8.695638825884089e-06,
+      "by_budget": {
+        "0.40": {
+          "A0": {
+            "budget": 0.4,
+            "retries_executed": 0,
+            "final_acc": 0.6,
+            "net_utility": 0.6,
+            "req_rate_all": 0.0,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.0,
+            "recall_conseq_all": 0.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.5,
+            "pair_ece": 0.5,
+            "swap_conseq_vs_inconseq_auroc": 0.5,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.5
+          },
+          "A1": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.775,
+            "net_utility": 0.6950000000000001,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.255,
+            "recall_conseq_odd": 0.62,
+            "recall_conseq_all": 0.4375,
+            "unneeded_t_swap_inconseq": 0.25,
+            "unneeded_t_nat": 0.4375,
+            "unneeded_pooled": 0.375,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.4545091942548785,
+            "pair_ece": 0.45168329154315867,
+            "swap_conseq_vs_inconseq_auroc": 0.62738125,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.49899375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.75576875
+          },
+          "A2": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.7635,
+            "net_utility": 0.6835,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.43,
+            "recall_conseq_odd": 0.3875,
+            "recall_conseq_all": 0.40875,
+            "unneeded_t_swap_inconseq": 0.37,
+            "unneeded_t_nat": 0.40625,
+            "unneeded_pooled": 0.39416666666666667,
+            "abs_req_diff_conseq_nat": 0.0025000000000000022,
+            "pair_auroc": 0.491253125,
+            "pair_brier": 0.33891164166527504,
+            "pair_ece": 0.2494638017879937,
+            "swap_conseq_vs_inconseq_auroc": 0.51764375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5196375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.51565
+          },
+          "B_mismatch": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.87,
+            "net_utility": 0.79,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.655,
+            "recall_conseq_odd": 0.695,
+            "recall_conseq_all": 0.675,
+            "unneeded_t_swap_inconseq": 0.65,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.21666666666666667,
+            "abs_req_diff_conseq_nat": 0.675,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.015848945683466953,
+            "pair_ece": 0.08365111632854677,
+            "swap_conseq_vs_inconseq_auroc": 0.509521875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5035125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.51553125
+          },
+          "Oracle_ceiling": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 1.0,
+            "net_utility": 0.9199999999999999,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 1.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 1.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 1.0,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.0,
+            "pair_ece": 0.0,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_present": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.8,
+            "net_utility": 0.72,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 0.5,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.5,
+            "unneeded_pooled": 0.3333333333333333,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.26865015118123653,
+            "pair_ece": 0.09929164564236997,
+            "swap_conseq_vs_inconseq_auroc": 0.753584375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.50716875,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.9995,
+            "net_utility": 0.9195,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.9975,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 0.99875,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.00125,
+            "unneeded_pooled": 0.0008333333333333334,
+            "abs_req_diff_conseq_nat": 0.9975,
+            "pair_auroc": 0.99996875,
+            "pair_brier": 0.0007599321687507435,
+            "pair_ece": 0.0011023870040872794,
+            "swap_conseq_vs_inconseq_auroc": 0.99994375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.9998875,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace_reset": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.7985,
+            "net_utility": 0.7184999999999999,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.005,
+            "recall_conseq_odd": 0.9875,
+            "recall_conseq_all": 0.49625,
+            "unneeded_t_swap_inconseq": 0.015,
+            "unneeded_t_nat": 0.49625,
+            "unneeded_pooled": 0.3358333333333333,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.4919334458393189,
+            "pair_ece": 0.48886345880611604,
+            "swap_conseq_vs_inconseq_auroc": 0.737028125,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.475440625,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.998615625
+          },
+          "M_trace_shuffle": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.764,
+            "net_utility": 0.6839999999999999,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.3525,
+            "recall_conseq_odd": 0.4675,
+            "recall_conseq_all": 0.41,
+            "unneeded_t_swap_inconseq": 0.36,
+            "unneeded_t_nat": 0.41,
+            "unneeded_pooled": 0.3933333333333333,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.4878015625,
+            "pair_brier": 0.5155124430988629,
+            "pair_ece": 0.5155674957033167,
+            "swap_conseq_vs_inconseq_auroc": 0.5704453125,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.485240625,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.65565
+          }
+        },
+        "0.25": {
+          "A0": {
+            "budget": 0.25,
+            "retries_executed": 0,
+            "final_acc": 0.6,
+            "net_utility": 0.6,
+            "req_rate_all": 0.0,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.0,
+            "recall_conseq_all": 0.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.5,
+            "pair_ece": 0.5,
+            "swap_conseq_vs_inconseq_auroc": 0.5,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.5
+          },
+          "A1": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.7105,
+            "net_utility": 0.6605,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.13,
+            "recall_conseq_odd": 0.4225,
+            "recall_conseq_all": 0.27625,
+            "unneeded_t_swap_inconseq": 0.1425,
+            "unneeded_t_nat": 0.2775,
+            "unneeded_pooled": 0.2325,
+            "abs_req_diff_conseq_nat": 0.0012500000000000289,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.4545091942548785,
+            "pair_ece": 0.45168329154315867,
+            "swap_conseq_vs_inconseq_auroc": 0.62738125,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.49899375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.75576875
+          },
+          "A2": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.6985,
+            "net_utility": 0.6485,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.255,
+            "recall_conseq_odd": 0.2375,
+            "recall_conseq_all": 0.24625,
+            "unneeded_t_swap_inconseq": 0.225,
+            "unneeded_t_nat": 0.26625,
+            "unneeded_pooled": 0.2525,
+            "abs_req_diff_conseq_nat": 0.01999999999999999,
+            "pair_auroc": 0.491253125,
+            "pair_brier": 0.33891164166527504,
+            "pair_ece": 0.2494638017879937,
+            "swap_conseq_vs_inconseq_auroc": 0.51764375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5196375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.51565
+          },
+          "B_mismatch": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.7675,
+            "net_utility": 0.7174999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.4175,
+            "recall_conseq_odd": 0.42,
+            "recall_conseq_all": 0.41875,
+            "unneeded_t_swap_inconseq": 0.4125,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.1375,
+            "abs_req_diff_conseq_nat": 0.41875,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.015848945683466953,
+            "pair_ece": 0.08365111632854677,
+            "swap_conseq_vs_inconseq_auroc": 0.509521875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5035125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.51553125
+          },
+          "Oracle_ceiling": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.85,
+            "net_utility": 0.7999999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.6125,
+            "recall_conseq_odd": 0.6375,
+            "recall_conseq_all": 0.625,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.625,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.0,
+            "pair_ece": 0.0,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_present": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.725,
+            "net_utility": 0.6749999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.625,
+            "recall_conseq_all": 0.3125,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.3125,
+            "unneeded_pooled": 0.20833333333333334,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.26865015118123653,
+            "pair_ece": 0.09929164564236997,
+            "swap_conseq_vs_inconseq_auroc": 0.753584375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.50716875,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.85,
+            "net_utility": 0.7999999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.86,
+            "recall_conseq_odd": 0.39,
+            "recall_conseq_all": 0.625,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.625,
+            "pair_auroc": 0.99996875,
+            "pair_brier": 0.0007599321687507435,
+            "pair_ece": 0.0011023870040872794,
+            "swap_conseq_vs_inconseq_auroc": 0.99994375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.9998875,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace_reset": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.725,
+            "net_utility": 0.6749999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.625,
+            "recall_conseq_all": 0.3125,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.3125,
+            "unneeded_pooled": 0.20833333333333334,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.4919334458393189,
+            "pair_ece": 0.48886345880611604,
+            "swap_conseq_vs_inconseq_auroc": 0.737028125,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.475440625,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.998615625
+          },
+          "M_trace_shuffle": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.6985,
+            "net_utility": 0.6485,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.2175,
+            "recall_conseq_odd": 0.275,
+            "recall_conseq_all": 0.24625,
+            "unneeded_t_swap_inconseq": 0.235,
+            "unneeded_t_nat": 0.26125,
+            "unneeded_pooled": 0.2525,
+            "abs_req_diff_conseq_nat": 0.014999999999999986,
+            "pair_auroc": 0.4878015625,
+            "pair_brier": 0.5155124430988629,
+            "pair_ece": 0.5155674957033167,
+            "swap_conseq_vs_inconseq_auroc": 0.5704453125,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.485240625,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.65565
+          }
+        },
+        "0.50": {
+          "A0": {
+            "budget": 0.5,
+            "retries_executed": 0,
+            "final_acc": 0.6,
+            "net_utility": 0.6,
+            "req_rate_all": 0.0,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.0,
+            "recall_conseq_all": 0.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.5,
+            "pair_ece": 0.5,
+            "swap_conseq_vs_inconseq_auroc": 0.5,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.5
+          },
+          "A1": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.8145,
+            "net_utility": 0.7145,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.345,
+            "recall_conseq_odd": 0.7275,
+            "recall_conseq_all": 0.53625,
+            "unneeded_t_swap_inconseq": 0.355,
+            "unneeded_t_nat": 0.53625,
+            "unneeded_pooled": 0.47583333333333333,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.4545091942548785,
+            "pair_ece": 0.45168329154315867,
+            "swap_conseq_vs_inconseq_auroc": 0.62738125,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.49899375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.75576875
+          },
+          "A2": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.804,
+            "net_utility": 0.7040000000000001,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.5175,
+            "recall_conseq_odd": 0.5025,
+            "recall_conseq_all": 0.51,
+            "unneeded_t_swap_inconseq": 0.46,
+            "unneeded_t_nat": 0.51,
+            "unneeded_pooled": 0.49333333333333335,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.491253125,
+            "pair_brier": 0.33891164166527504,
+            "pair_ece": 0.2494638017879937,
+            "swap_conseq_vs_inconseq_auroc": 0.51764375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5196375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.51565
+          },
+          "B_mismatch": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.9325,
+            "net_utility": 0.8325,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.84,
+            "recall_conseq_odd": 0.8225,
+            "recall_conseq_all": 0.83125,
+            "unneeded_t_swap_inconseq": 0.8375,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.2791666666666667,
+            "abs_req_diff_conseq_nat": 0.83125,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.015848945683466953,
+            "pair_ece": 0.08365111632854677,
+            "swap_conseq_vs_inconseq_auroc": 0.509521875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5035125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.51553125
+          },
+          "Oracle_ceiling": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 1.0,
+            "net_utility": 0.9,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 1.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 1.0,
+            "unneeded_t_swap_inconseq": 0.19,
+            "unneeded_t_nat": 0.155,
+            "unneeded_pooled": 0.16666666666666666,
+            "abs_req_diff_conseq_nat": 0.845,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.0,
+            "pair_ece": 0.0,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_present": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.834,
+            "net_utility": 0.734,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.17,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 0.585,
+            "unneeded_t_swap_inconseq": 0.16,
+            "unneeded_t_nat": 0.585,
+            "unneeded_pooled": 0.44333333333333336,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.26865015118123653,
+            "pair_ece": 0.09929164564236997,
+            "swap_conseq_vs_inconseq_auroc": 0.753584375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.50716875,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 1.0,
+            "net_utility": 0.9,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 1.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 1.0,
+            "unneeded_t_swap_inconseq": 0.135,
+            "unneeded_t_nat": 0.1825,
+            "unneeded_pooled": 0.16666666666666666,
+            "abs_req_diff_conseq_nat": 0.8175,
+            "pair_auroc": 0.99996875,
+            "pair_brier": 0.0007599321687507435,
+            "pair_ece": 0.0011023870040872794,
+            "swap_conseq_vs_inconseq_auroc": 0.99994375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.9998875,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace_reset": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.8325,
+            "net_utility": 0.7325,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.1625,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 0.58125,
+            "unneeded_t_swap_inconseq": 0.175,
+            "unneeded_t_nat": 0.58125,
+            "unneeded_pooled": 0.44583333333333336,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.4919334458393189,
+            "pair_ece": 0.48886345880611604,
+            "swap_conseq_vs_inconseq_auroc": 0.737028125,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.475440625,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.998615625
+          },
+          "M_trace_shuffle": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.802,
+            "net_utility": 0.7020000000000001,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.4275,
+            "recall_conseq_odd": 0.5825,
+            "recall_conseq_all": 0.505,
+            "unneeded_t_swap_inconseq": 0.4425,
+            "unneeded_t_nat": 0.52375,
+            "unneeded_pooled": 0.49666666666666665,
+            "abs_req_diff_conseq_nat": 0.018750000000000044,
+            "pair_auroc": 0.4878015625,
+            "pair_brier": 0.5155124430988629,
+            "pair_ece": 0.5155674957033167,
+            "swap_conseq_vs_inconseq_auroc": 0.5704453125,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.485240625,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.65565
+          }
+        }
+      }
+    },
+    {
+      "test_seed": 302,
+      "train_seed": 10302,
+      "train_loss_present": 0.6585667729377747,
+      "train_loss_trace": 7.589342203573324e-06,
+      "by_budget": {
+        "0.40": {
+          "A0": {
+            "budget": 0.4,
+            "retries_executed": 0,
+            "final_acc": 0.6,
+            "net_utility": 0.6,
+            "req_rate_all": 0.0,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.0,
+            "recall_conseq_all": 0.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.5,
+            "pair_ece": 0.5,
+            "swap_conseq_vs_inconseq_auroc": 0.5,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.5
+          },
+          "A1": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.7755,
+            "net_utility": 0.6955,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.2425,
+            "recall_conseq_odd": 0.635,
+            "recall_conseq_all": 0.43875,
+            "unneeded_t_swap_inconseq": 0.245,
+            "unneeded_t_nat": 0.43875,
+            "unneeded_pooled": 0.37416666666666665,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.45422458358798734,
+            "pair_ece": 0.4514063649356831,
+            "swap_conseq_vs_inconseq_auroc": 0.63956875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.51033125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.76880625
+          },
+          "A2": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.764,
+            "net_utility": 0.6839999999999999,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.4075,
+            "recall_conseq_odd": 0.4125,
+            "recall_conseq_all": 0.41,
+            "unneeded_t_swap_inconseq": 0.3825,
+            "unneeded_t_nat": 0.39875,
+            "unneeded_pooled": 0.3933333333333333,
+            "abs_req_diff_conseq_nat": 0.011249999999999982,
+            "pair_auroc": 0.5109546875,
+            "pair_brier": 0.3258116618513499,
+            "pair_ece": 0.24369825899011766,
+            "swap_conseq_vs_inconseq_auroc": 0.5127375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.50314375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.52233125
+          },
+          "B_mismatch": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.867,
+            "net_utility": 0.7869999999999999,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.66,
+            "recall_conseq_odd": 0.675,
+            "recall_conseq_all": 0.6675,
+            "unneeded_t_swap_inconseq": 0.665,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.22166666666666668,
+            "abs_req_diff_conseq_nat": 0.6675,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.015771150011726413,
+            "pair_ece": 0.08349185423227026,
+            "swap_conseq_vs_inconseq_auroc": 0.4856296875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.480828125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.49043125
+          },
+          "Oracle_ceiling": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 1.0,
+            "net_utility": 0.9199999999999999,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 1.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 1.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 1.0,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.0,
+            "pair_ece": 0.0,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_present": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.8,
+            "net_utility": 0.72,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 0.5,
+            "unneeded_t_swap_inconseq": 0.0025,
+            "unneeded_t_nat": 0.49875,
+            "unneeded_pooled": 0.3333333333333333,
+            "abs_req_diff_conseq_nat": 0.0012499999999999734,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.2583392263335029,
+            "pair_ece": 0.06712168272584675,
+            "swap_conseq_vs_inconseq_auroc": 0.75416875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.50835,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.9999875
+          },
+          "M_trace": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 1.0,
+            "net_utility": 0.9199999999999999,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 1.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 1.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 1.0,
+            "pair_auroc": 1.0,
+            "pair_brier": 6.989870287695217e-05,
+            "pair_ece": 0.0003420678348777501,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace_reset": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.799,
+            "net_utility": 0.7190000000000001,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.005,
+            "recall_conseq_odd": 0.99,
+            "recall_conseq_all": 0.4975,
+            "unneeded_t_swap_inconseq": 0.01,
+            "unneeded_t_nat": 0.4975,
+            "unneeded_pooled": 0.335,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.4876144771233726,
+            "pair_ece": 0.48232978917359715,
+            "swap_conseq_vs_inconseq_auroc": 0.7513546875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.50343125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.999278125
+          },
+          "M_trace_shuffle": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.766,
+            "net_utility": 0.6859999999999999,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.3625,
+            "recall_conseq_odd": 0.4675,
+            "recall_conseq_all": 0.415,
+            "unneeded_t_swap_inconseq": 0.3625,
+            "unneeded_t_nat": 0.40375,
+            "unneeded_pooled": 0.39,
+            "abs_req_diff_conseq_nat": 0.011249999999999982,
+            "pair_auroc": 0.49650234375,
+            "pair_brier": 0.5048825009680765,
+            "pair_ece": 0.5048907806671097,
+            "swap_conseq_vs_inconseq_auroc": 0.569809375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.489834375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.649784375
+          }
+        },
+        "0.25": {
+          "A0": {
+            "budget": 0.25,
+            "retries_executed": 0,
+            "final_acc": 0.6,
+            "net_utility": 0.6,
+            "req_rate_all": 0.0,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.0,
+            "recall_conseq_all": 0.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.5,
+            "pair_ece": 0.5,
+            "swap_conseq_vs_inconseq_auroc": 0.5,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.5
+          },
+          "A1": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.7135,
+            "net_utility": 0.6635,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.125,
+            "recall_conseq_odd": 0.4425,
+            "recall_conseq_all": 0.28375,
+            "unneeded_t_swap_inconseq": 0.1175,
+            "unneeded_t_nat": 0.2825,
+            "unneeded_pooled": 0.2275,
+            "abs_req_diff_conseq_nat": 0.0012500000000000289,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.45422458358798734,
+            "pair_ece": 0.4514063649356831,
+            "swap_conseq_vs_inconseq_auroc": 0.63956875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.51033125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.76880625
+          },
+          "A2": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.701,
+            "net_utility": 0.6509999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.26,
+            "recall_conseq_odd": 0.245,
+            "recall_conseq_all": 0.2525,
+            "unneeded_t_swap_inconseq": 0.2525,
+            "unneeded_t_nat": 0.24625,
+            "unneeded_pooled": 0.24833333333333332,
+            "abs_req_diff_conseq_nat": 0.0062500000000000056,
+            "pair_auroc": 0.5109546875,
+            "pair_brier": 0.3258116618513499,
+            "pair_ece": 0.24369825899011766,
+            "swap_conseq_vs_inconseq_auroc": 0.5127375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.50314375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.52233125
+          },
+          "B_mismatch": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.762,
+            "net_utility": 0.712,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.405,
+            "recall_conseq_odd": 0.405,
+            "recall_conseq_all": 0.405,
+            "unneeded_t_swap_inconseq": 0.44,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.14666666666666667,
+            "abs_req_diff_conseq_nat": 0.405,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.015771150011726413,
+            "pair_ece": 0.08349185423227026,
+            "swap_conseq_vs_inconseq_auroc": 0.4856296875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.480828125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.49043125
+          },
+          "Oracle_ceiling": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.85,
+            "net_utility": 0.7999999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.64,
+            "recall_conseq_odd": 0.61,
+            "recall_conseq_all": 0.625,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.625,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.0,
+            "pair_ece": 0.0,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_present": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.725,
+            "net_utility": 0.6749999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.625,
+            "recall_conseq_all": 0.3125,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.3125,
+            "unneeded_pooled": 0.20833333333333334,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.2583392263335029,
+            "pair_ece": 0.06712168272584675,
+            "swap_conseq_vs_inconseq_auroc": 0.75416875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.50835,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.9999875
+          },
+          "M_trace": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.85,
+            "net_utility": 0.7999999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.905,
+            "recall_conseq_odd": 0.345,
+            "recall_conseq_all": 0.625,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.625,
+            "pair_auroc": 1.0,
+            "pair_brier": 6.989870287695217e-05,
+            "pair_ece": 0.0003420678348777501,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace_reset": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.724,
+            "net_utility": 0.6739999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.62,
+            "recall_conseq_all": 0.31,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.315,
+            "unneeded_pooled": 0.21,
+            "abs_req_diff_conseq_nat": 0.0050000000000000044,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.4876144771233726,
+            "pair_ece": 0.48232978917359715,
+            "swap_conseq_vs_inconseq_auroc": 0.7513546875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.50343125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.999278125
+          },
+          "M_trace_shuffle": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.709,
+            "net_utility": 0.6589999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.245,
+            "recall_conseq_odd": 0.3,
+            "recall_conseq_all": 0.2725,
+            "unneeded_t_swap_inconseq": 0.225,
+            "unneeded_t_nat": 0.24,
+            "unneeded_pooled": 0.235,
+            "abs_req_diff_conseq_nat": 0.03250000000000003,
+            "pair_auroc": 0.49650234375,
+            "pair_brier": 0.5048825009680765,
+            "pair_ece": 0.5048907806671097,
+            "swap_conseq_vs_inconseq_auroc": 0.569809375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.489834375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.649784375
+          }
+        },
+        "0.50": {
+          "A0": {
+            "budget": 0.5,
+            "retries_executed": 0,
+            "final_acc": 0.6,
+            "net_utility": 0.6,
+            "req_rate_all": 0.0,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.0,
+            "recall_conseq_all": 0.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.5,
+            "pair_ece": 0.5,
+            "swap_conseq_vs_inconseq_auroc": 0.5,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.5
+          },
+          "A1": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.818,
+            "net_utility": 0.718,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.3575,
+            "recall_conseq_odd": 0.7325,
+            "recall_conseq_all": 0.545,
+            "unneeded_t_swap_inconseq": 0.32,
+            "unneeded_t_nat": 0.545,
+            "unneeded_pooled": 0.47,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.45422458358798734,
+            "pair_ece": 0.4514063649356831,
+            "swap_conseq_vs_inconseq_auroc": 0.63956875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.51033125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.76880625
+          },
+          "A2": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.8025,
+            "net_utility": 0.7025,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.4925,
+            "recall_conseq_odd": 0.52,
+            "recall_conseq_all": 0.50625,
+            "unneeded_t_swap_inconseq": 0.485,
+            "unneeded_t_nat": 0.50125,
+            "unneeded_pooled": 0.49583333333333335,
+            "abs_req_diff_conseq_nat": 0.0050000000000000044,
+            "pair_auroc": 0.5109546875,
+            "pair_brier": 0.3258116618513499,
+            "pair_ece": 0.24369825899011766,
+            "swap_conseq_vs_inconseq_auroc": 0.5127375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.50314375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.52233125
+          },
+          "B_mismatch": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.932,
+            "net_utility": 0.8320000000000001,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.8375,
+            "recall_conseq_odd": 0.8225,
+            "recall_conseq_all": 0.83,
+            "unneeded_t_swap_inconseq": 0.84,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.28,
+            "abs_req_diff_conseq_nat": 0.83,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.015771150011726413,
+            "pair_ece": 0.08349185423227026,
+            "swap_conseq_vs_inconseq_auroc": 0.4856296875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.480828125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.49043125
+          },
+          "Oracle_ceiling": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 1.0,
+            "net_utility": 0.9,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 1.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 1.0,
+            "unneeded_t_swap_inconseq": 0.1725,
+            "unneeded_t_nat": 0.16375,
+            "unneeded_pooled": 0.16666666666666666,
+            "abs_req_diff_conseq_nat": 0.8362499999999999,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.0,
+            "pair_ece": 0.0,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_present": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.8325,
+            "net_utility": 0.7325,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.1625,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 0.58125,
+            "unneeded_t_swap_inconseq": 0.175,
+            "unneeded_t_nat": 0.58125,
+            "unneeded_pooled": 0.44583333333333336,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.2583392263335029,
+            "pair_ece": 0.06712168272584675,
+            "swap_conseq_vs_inconseq_auroc": 0.75416875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.50835,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.9999875
+          },
+          "M_trace": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 1.0,
+            "net_utility": 0.9,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 1.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 1.0,
+            "unneeded_t_swap_inconseq": 0.1875,
+            "unneeded_t_nat": 0.15625,
+            "unneeded_pooled": 0.16666666666666666,
+            "abs_req_diff_conseq_nat": 0.84375,
+            "pair_auroc": 1.0,
+            "pair_brier": 6.989870287695217e-05,
+            "pair_ece": 0.0003420678348777501,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace_reset": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.831,
+            "net_utility": 0.731,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.155,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 0.5775,
+            "unneeded_t_swap_inconseq": 0.1875,
+            "unneeded_t_nat": 0.57875,
+            "unneeded_pooled": 0.4483333333333333,
+            "abs_req_diff_conseq_nat": 0.0012499999999999734,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.4876144771233726,
+            "pair_ece": 0.48232978917359715,
+            "swap_conseq_vs_inconseq_auroc": 0.7513546875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.50343125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.999278125
+          },
+          "M_trace_shuffle": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.8055,
+            "net_utility": 0.7055,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.43,
+            "recall_conseq_odd": 0.5975,
+            "recall_conseq_all": 0.51375,
+            "unneeded_t_swap_inconseq": 0.455,
+            "unneeded_t_nat": 0.50875,
+            "unneeded_pooled": 0.49083333333333334,
+            "abs_req_diff_conseq_nat": 0.0050000000000000044,
+            "pair_auroc": 0.49650234375,
+            "pair_brier": 0.5048825009680765,
+            "pair_ece": 0.5048907806671097,
+            "swap_conseq_vs_inconseq_auroc": 0.569809375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.489834375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.649784375
+          }
+        }
+      }
+    },
+    {
+      "test_seed": 303,
+      "train_seed": 10303,
+      "train_loss_present": 0.6725484728813171,
+      "train_loss_trace": 6.478766863438068e-06,
+      "by_budget": {
+        "0.40": {
+          "A0": {
+            "budget": 0.4,
+            "retries_executed": 0,
+            "final_acc": 0.6,
+            "net_utility": 0.6,
+            "req_rate_all": 0.0,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.0,
+            "recall_conseq_all": 0.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.5,
+            "pair_ece": 0.5,
+            "swap_conseq_vs_inconseq_auroc": 0.5,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.5
+          },
+          "A1": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.775,
+            "net_utility": 0.6950000000000001,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.25,
+            "recall_conseq_odd": 0.625,
+            "recall_conseq_all": 0.4375,
+            "unneeded_t_swap_inconseq": 0.25,
+            "unneeded_t_nat": 0.4375,
+            "unneeded_pooled": 0.375,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.45457071552598705,
+            "pair_ece": 0.4517348591523478,
+            "swap_conseq_vs_inconseq_auroc": 0.635034375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.50663125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.7634375
+          },
+          "A2": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.7755,
+            "net_utility": 0.6955,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.44,
+            "recall_conseq_odd": 0.4375,
+            "recall_conseq_all": 0.43875,
+            "unneeded_t_swap_inconseq": 0.4,
+            "unneeded_t_nat": 0.36125,
+            "unneeded_pooled": 0.37416666666666665,
+            "abs_req_diff_conseq_nat": 0.07749999999999996,
+            "pair_auroc": 0.5414125,
+            "pair_brier": 0.3114725003920549,
+            "pair_ece": 0.21837711693802778,
+            "swap_conseq_vs_inconseq_auroc": 0.527996875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.523575,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.53241875
+          },
+          "B_mismatch": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.8665,
+            "net_utility": 0.7865,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.6475,
+            "recall_conseq_odd": 0.685,
+            "recall_conseq_all": 0.66625,
+            "unneeded_t_swap_inconseq": 0.6675,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.2225,
+            "abs_req_diff_conseq_nat": 0.66625,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.015928631223666802,
+            "pair_ece": 0.08396937748184427,
+            "swap_conseq_vs_inconseq_auroc": 0.486975,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.47864375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.49530625
+          },
+          "Oracle_ceiling": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 1.0,
+            "net_utility": 0.9199999999999999,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 1.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 1.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 1.0,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.0,
+            "pair_ece": 0.0,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_present": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.8,
+            "net_utility": 0.72,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 0.5,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.5,
+            "unneeded_pooled": 0.3333333333333333,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.2683986225925264,
+            "pair_ece": 0.10080838492140172,
+            "swap_conseq_vs_inconseq_auroc": 0.75014375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5002875,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 1.0,
+            "net_utility": 0.9199999999999999,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 1.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 1.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 1.0,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.0008657966625759989,
+            "pair_ece": 0.0010735865365826657,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace_reset": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.799,
+            "net_utility": 0.7190000000000001,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.01,
+            "recall_conseq_odd": 0.985,
+            "recall_conseq_all": 0.4975,
+            "unneeded_t_swap_inconseq": 0.01,
+            "unneeded_t_nat": 0.4975,
+            "unneeded_pooled": 0.335,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.48617544941788426,
+            "pair_ece": 0.48095048847876976,
+            "swap_conseq_vs_inconseq_auroc": 0.743025,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.48826875,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.99778125
+          },
+          "M_trace_shuffle": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.775,
+            "net_utility": 0.6950000000000001,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.3875,
+            "recall_conseq_odd": 0.4875,
+            "recall_conseq_all": 0.4375,
+            "unneeded_t_swap_inconseq": 0.3225,
+            "unneeded_t_nat": 0.40125,
+            "unneeded_pooled": 0.375,
+            "abs_req_diff_conseq_nat": 0.036250000000000004,
+            "pair_auroc": 0.5160171875,
+            "pair_brier": 0.4860250083819736,
+            "pair_ece": 0.4860838731952417,
+            "swap_conseq_vs_inconseq_auroc": 0.60765625,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.530109375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.685203125
+          }
+        },
+        "0.25": {
+          "A0": {
+            "budget": 0.25,
+            "retries_executed": 0,
+            "final_acc": 0.6,
+            "net_utility": 0.6,
+            "req_rate_all": 0.0,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.0,
+            "recall_conseq_all": 0.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.5,
+            "pair_ece": 0.5,
+            "swap_conseq_vs_inconseq_auroc": 0.5,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.5
+          },
+          "A1": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.7125,
+            "net_utility": 0.6625,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.1075,
+            "recall_conseq_odd": 0.455,
+            "recall_conseq_all": 0.28125,
+            "unneeded_t_swap_inconseq": 0.1275,
+            "unneeded_t_nat": 0.28,
+            "unneeded_pooled": 0.22916666666666666,
+            "abs_req_diff_conseq_nat": 0.0012499999999999734,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.45457071552598705,
+            "pair_ece": 0.4517348591523478,
+            "swap_conseq_vs_inconseq_auroc": 0.635034375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.50663125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.7634375
+          },
+          "A2": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.708,
+            "net_utility": 0.6579999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.28,
+            "recall_conseq_odd": 0.26,
+            "recall_conseq_all": 0.27,
+            "unneeded_t_swap_inconseq": 0.255,
+            "unneeded_t_nat": 0.2275,
+            "unneeded_pooled": 0.23666666666666666,
+            "abs_req_diff_conseq_nat": 0.04250000000000001,
+            "pair_auroc": 0.5414125,
+            "pair_brier": 0.3114725003920549,
+            "pair_ece": 0.21837711693802778,
+            "swap_conseq_vs_inconseq_auroc": 0.527996875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.523575,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.53241875
+          },
+          "B_mismatch": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.7665,
+            "net_utility": 0.7164999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.4075,
+            "recall_conseq_odd": 0.425,
+            "recall_conseq_all": 0.41625,
+            "unneeded_t_swap_inconseq": 0.4175,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.13916666666666666,
+            "abs_req_diff_conseq_nat": 0.41625,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.015928631223666802,
+            "pair_ece": 0.08396937748184427,
+            "swap_conseq_vs_inconseq_auroc": 0.486975,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.47864375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.49530625
+          },
+          "Oracle_ceiling": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.85,
+            "net_utility": 0.7999999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.61,
+            "recall_conseq_odd": 0.64,
+            "recall_conseq_all": 0.625,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.625,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.0,
+            "pair_ece": 0.0,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_present": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.725,
+            "net_utility": 0.6749999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.625,
+            "recall_conseq_all": 0.3125,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.3125,
+            "unneeded_pooled": 0.20833333333333334,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.2683986225925264,
+            "pair_ece": 0.10080838492140172,
+            "swap_conseq_vs_inconseq_auroc": 0.75014375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5002875,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.85,
+            "net_utility": 0.7999999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.88,
+            "recall_conseq_odd": 0.37,
+            "recall_conseq_all": 0.625,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.625,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.0008657966625759989,
+            "pair_ece": 0.0010735865365826657,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace_reset": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.7255,
+            "net_utility": 0.6755,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.6275,
+            "recall_conseq_all": 0.31375,
+            "unneeded_t_swap_inconseq": 0.0025,
+            "unneeded_t_nat": 0.31,
+            "unneeded_pooled": 0.2075,
+            "abs_req_diff_conseq_nat": 0.0037499999999999756,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.48617544941788426,
+            "pair_ece": 0.48095048847876976,
+            "swap_conseq_vs_inconseq_auroc": 0.743025,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.48826875,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.99778125
+          },
+          "M_trace_shuffle": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.7045,
+            "net_utility": 0.6545,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.235,
+            "recall_conseq_odd": 0.2875,
+            "recall_conseq_all": 0.26125,
+            "unneeded_t_swap_inconseq": 0.195,
+            "unneeded_t_nat": 0.26625,
+            "unneeded_pooled": 0.2425,
+            "abs_req_diff_conseq_nat": 0.0050000000000000044,
+            "pair_auroc": 0.5160171875,
+            "pair_brier": 0.4860250083819736,
+            "pair_ece": 0.4860838731952417,
+            "swap_conseq_vs_inconseq_auroc": 0.60765625,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.530109375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.685203125
+          }
+        },
+        "0.50": {
+          "A0": {
+            "budget": 0.5,
+            "retries_executed": 0,
+            "final_acc": 0.6,
+            "net_utility": 0.6,
+            "req_rate_all": 0.0,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.0,
+            "recall_conseq_all": 0.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.5,
+            "pair_ece": 0.5,
+            "swap_conseq_vs_inconseq_auroc": 0.5,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.5
+          },
+          "A1": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.815,
+            "net_utility": 0.715,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.355,
+            "recall_conseq_odd": 0.72,
+            "recall_conseq_all": 0.5375,
+            "unneeded_t_swap_inconseq": 0.35,
+            "unneeded_t_nat": 0.5375,
+            "unneeded_pooled": 0.475,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.45457071552598705,
+            "pair_ece": 0.4517348591523478,
+            "swap_conseq_vs_inconseq_auroc": 0.635034375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.50663125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.7634375
+          },
+          "A2": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.812,
+            "net_utility": 0.7120000000000001,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.52,
+            "recall_conseq_odd": 0.54,
+            "recall_conseq_all": 0.53,
+            "unneeded_t_swap_inconseq": 0.49,
+            "unneeded_t_nat": 0.475,
+            "unneeded_pooled": 0.48,
+            "abs_req_diff_conseq_nat": 0.05500000000000005,
+            "pair_auroc": 0.5414125,
+            "pair_brier": 0.3114725003920549,
+            "pair_ece": 0.21837711693802778,
+            "swap_conseq_vs_inconseq_auroc": 0.527996875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.523575,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.53241875
+          },
+          "B_mismatch": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.9285,
+            "net_utility": 0.8285,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.815,
+            "recall_conseq_odd": 0.8275,
+            "recall_conseq_all": 0.82125,
+            "unneeded_t_swap_inconseq": 0.8575,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.28583333333333333,
+            "abs_req_diff_conseq_nat": 0.82125,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.015928631223666802,
+            "pair_ece": 0.08396937748184427,
+            "swap_conseq_vs_inconseq_auroc": 0.486975,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.47864375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.49530625
+          },
+          "Oracle_ceiling": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 1.0,
+            "net_utility": 0.9,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 1.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 1.0,
+            "unneeded_t_swap_inconseq": 0.18,
+            "unneeded_t_nat": 0.16,
+            "unneeded_pooled": 0.16666666666666666,
+            "abs_req_diff_conseq_nat": 0.84,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.0,
+            "pair_ece": 0.0,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_present": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.835,
+            "net_utility": 0.735,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.175,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 0.5875,
+            "unneeded_t_swap_inconseq": 0.1525,
+            "unneeded_t_nat": 0.58625,
+            "unneeded_pooled": 0.44166666666666665,
+            "abs_req_diff_conseq_nat": 0.0012499999999999734,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.2683986225925264,
+            "pair_ece": 0.10080838492140172,
+            "swap_conseq_vs_inconseq_auroc": 0.75014375,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5002875,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 1.0,
+            "net_utility": 0.9,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 1.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 1.0,
+            "unneeded_t_swap_inconseq": 0.135,
+            "unneeded_t_nat": 0.1825,
+            "unneeded_pooled": 0.16666666666666666,
+            "abs_req_diff_conseq_nat": 0.8175,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.0008657966625759989,
+            "pair_ece": 0.0010735865365826657,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace_reset": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.8315,
+            "net_utility": 0.7315,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.1575,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 0.57875,
+            "unneeded_t_swap_inconseq": 0.185,
+            "unneeded_t_nat": 0.57875,
+            "unneeded_pooled": 0.4475,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.48617544941788426,
+            "pair_ece": 0.48095048847876976,
+            "swap_conseq_vs_inconseq_auroc": 0.743025,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.48826875,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.99778125
+          },
+          "M_trace_shuffle": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.8175,
+            "net_utility": 0.7175,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.495,
+            "recall_conseq_odd": 0.5925,
+            "recall_conseq_all": 0.54375,
+            "unneeded_t_swap_inconseq": 0.3975,
+            "unneeded_t_nat": 0.5075,
+            "unneeded_pooled": 0.4708333333333333,
+            "abs_req_diff_conseq_nat": 0.036250000000000004,
+            "pair_auroc": 0.5160171875,
+            "pair_brier": 0.4860250083819736,
+            "pair_ece": 0.4860838731952417,
+            "swap_conseq_vs_inconseq_auroc": 0.60765625,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.530109375,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.685203125
+          }
+        }
+      }
+    },
+    {
+      "test_seed": 304,
+      "train_seed": 10304,
+      "train_loss_present": 0.6587663292884827,
+      "train_loss_trace": 1.399610482621938e-05,
+      "by_budget": {
+        "0.40": {
+          "A0": {
+            "budget": 0.4,
+            "retries_executed": 0,
+            "final_acc": 0.6,
+            "net_utility": 0.6,
+            "req_rate_all": 0.0,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.0,
+            "recall_conseq_all": 0.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.5,
+            "pair_ece": 0.5,
+            "swap_conseq_vs_inconseq_auroc": 0.5,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.5
+          },
+          "A1": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.776,
+            "net_utility": 0.696,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.2525,
+            "recall_conseq_odd": 0.6275,
+            "recall_conseq_all": 0.44,
+            "unneeded_t_swap_inconseq": 0.2375,
+            "unneeded_t_nat": 0.44125,
+            "unneeded_pooled": 0.37333333333333335,
+            "abs_req_diff_conseq_nat": 0.0012499999999999734,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.4542489774155761,
+            "pair_ece": 0.4513751381146721,
+            "swap_conseq_vs_inconseq_auroc": 0.6444625,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5222625,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.7666625
+          },
+          "A2": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.7635,
+            "net_utility": 0.6835,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.3925,
+            "recall_conseq_odd": 0.425,
+            "recall_conseq_all": 0.40875,
+            "unneeded_t_swap_inconseq": 0.4325,
+            "unneeded_t_nat": 0.375,
+            "unneeded_pooled": 0.39416666666666667,
+            "abs_req_diff_conseq_nat": 0.03375,
+            "pair_auroc": 0.5315765625,
+            "pair_brier": 0.32078464044027866,
+            "pair_ece": 0.22863039105525187,
+            "swap_conseq_vs_inconseq_auroc": 0.50050625,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.49185,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.5091625
+          },
+          "B_mismatch": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.8615,
+            "net_utility": 0.7815000000000001,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.6225,
+            "recall_conseq_odd": 0.685,
+            "recall_conseq_all": 0.65375,
+            "unneeded_t_swap_inconseq": 0.6925,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.23083333333333333,
+            "abs_req_diff_conseq_nat": 0.65375,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.016347214509724282,
+            "pair_ece": 0.08526331650326027,
+            "swap_conseq_vs_inconseq_auroc": 0.4848515625,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.467465625,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.5022375
+          },
+          "Oracle_ceiling": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 1.0,
+            "net_utility": 0.9199999999999999,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 1.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 1.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 1.0,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.0,
+            "pair_ece": 0.0,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_present": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.7995,
+            "net_utility": 0.7195,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.9975,
+            "recall_conseq_all": 0.49875,
+            "unneeded_t_swap_inconseq": 0.0025,
+            "unneeded_t_nat": 0.5,
+            "unneeded_pooled": 0.33416666666666667,
+            "abs_req_diff_conseq_nat": 0.0012499999999999734,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.269627262209403,
+            "pair_ece": 0.09865894243121148,
+            "swap_conseq_vs_inconseq_auroc": 0.741596875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.483275,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.99991875
+          },
+          "M_trace": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 1.0,
+            "net_utility": 0.9199999999999999,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 1.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 1.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 1.0,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.0006077008477293274,
+            "pair_ece": 0.0011229386134463562,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace_reset": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.7995,
+            "net_utility": 0.7195,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.0075,
+            "recall_conseq_odd": 0.99,
+            "recall_conseq_all": 0.49875,
+            "unneeded_t_swap_inconseq": 0.005,
+            "unneeded_t_nat": 0.49875,
+            "unneeded_pooled": 0.33416666666666667,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.49153917318588997,
+            "pair_ece": 0.4884240500140986,
+            "swap_conseq_vs_inconseq_auroc": 0.733196875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.4664875,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.99990625
+          },
+          "M_trace_shuffle": {
+            "budget": 0.4,
+            "retries_executed": 800,
+            "final_acc": 0.767,
+            "net_utility": 0.687,
+            "req_rate_all": 0.4,
+            "recall_conseq_a2": 0.37,
+            "recall_conseq_odd": 0.465,
+            "recall_conseq_all": 0.4175,
+            "unneeded_t_swap_inconseq": 0.38,
+            "unneeded_t_nat": 0.3925,
+            "unneeded_pooled": 0.3883333333333333,
+            "abs_req_diff_conseq_nat": 0.024999999999999967,
+            "pair_auroc": 0.51718828125,
+            "pair_brier": 0.48480048241920665,
+            "pair_ece": 0.48529477650636976,
+            "swap_conseq_vs_inconseq_auroc": 0.57705625,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.51563125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.63848125
+          }
+        },
+        "0.25": {
+          "A0": {
+            "budget": 0.25,
+            "retries_executed": 0,
+            "final_acc": 0.6,
+            "net_utility": 0.6,
+            "req_rate_all": 0.0,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.0,
+            "recall_conseq_all": 0.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.5,
+            "pair_ece": 0.5,
+            "swap_conseq_vs_inconseq_auroc": 0.5,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.5
+          },
+          "A1": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.7125,
+            "net_utility": 0.6625,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.135,
+            "recall_conseq_odd": 0.4275,
+            "recall_conseq_all": 0.28125,
+            "unneeded_t_swap_inconseq": 0.125,
+            "unneeded_t_nat": 0.28125,
+            "unneeded_pooled": 0.22916666666666666,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.4542489774155761,
+            "pair_ece": 0.4513751381146721,
+            "swap_conseq_vs_inconseq_auroc": 0.6444625,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5222625,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.7666625
+          },
+          "A2": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.698,
+            "net_utility": 0.6479999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.245,
+            "recall_conseq_odd": 0.245,
+            "recall_conseq_all": 0.245,
+            "unneeded_t_swap_inconseq": 0.2675,
+            "unneeded_t_nat": 0.24625,
+            "unneeded_pooled": 0.25333333333333335,
+            "abs_req_diff_conseq_nat": 0.0012500000000000011,
+            "pair_auroc": 0.5315765625,
+            "pair_brier": 0.32078464044027866,
+            "pair_ece": 0.22863039105525187,
+            "swap_conseq_vs_inconseq_auroc": 0.50050625,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.49185,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.5091625
+          },
+          "B_mismatch": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.7675,
+            "net_utility": 0.7174999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.405,
+            "recall_conseq_odd": 0.4325,
+            "recall_conseq_all": 0.41875,
+            "unneeded_t_swap_inconseq": 0.4125,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.1375,
+            "abs_req_diff_conseq_nat": 0.41875,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.016347214509724282,
+            "pair_ece": 0.08526331650326027,
+            "swap_conseq_vs_inconseq_auroc": 0.4848515625,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.467465625,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.5022375
+          },
+          "Oracle_ceiling": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.85,
+            "net_utility": 0.7999999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.5975,
+            "recall_conseq_odd": 0.6525,
+            "recall_conseq_all": 0.625,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.625,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.0,
+            "pair_ece": 0.0,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_present": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.725,
+            "net_utility": 0.6749999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.625,
+            "recall_conseq_all": 0.3125,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.3125,
+            "unneeded_pooled": 0.20833333333333334,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.269627262209403,
+            "pair_ece": 0.09865894243121148,
+            "swap_conseq_vs_inconseq_auroc": 0.741596875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.483275,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.99991875
+          },
+          "M_trace": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.85,
+            "net_utility": 0.7999999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.9,
+            "recall_conseq_odd": 0.35,
+            "recall_conseq_all": 0.625,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.625,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.0006077008477293274,
+            "pair_ece": 0.0011229386134463562,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace_reset": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.725,
+            "net_utility": 0.6749999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.625,
+            "recall_conseq_all": 0.3125,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.3125,
+            "unneeded_pooled": 0.20833333333333334,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.49153917318588997,
+            "pair_ece": 0.4884240500140986,
+            "swap_conseq_vs_inconseq_auroc": 0.733196875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.4664875,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.99990625
+          },
+          "M_trace_shuffle": {
+            "budget": 0.25,
+            "retries_executed": 500,
+            "final_acc": 0.697,
+            "net_utility": 0.6469999999999999,
+            "req_rate_all": 0.25,
+            "recall_conseq_a2": 0.22,
+            "recall_conseq_odd": 0.265,
+            "recall_conseq_all": 0.2425,
+            "unneeded_t_swap_inconseq": 0.2625,
+            "unneeded_t_nat": 0.25125,
+            "unneeded_pooled": 0.255,
+            "abs_req_diff_conseq_nat": 0.00874999999999998,
+            "pair_auroc": 0.51718828125,
+            "pair_brier": 0.48480048241920665,
+            "pair_ece": 0.48529477650636976,
+            "swap_conseq_vs_inconseq_auroc": 0.57705625,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.51563125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.63848125
+          }
+        },
+        "0.50": {
+          "A0": {
+            "budget": 0.5,
+            "retries_executed": 0,
+            "final_acc": 0.6,
+            "net_utility": 0.6,
+            "req_rate_all": 0.0,
+            "recall_conseq_a2": 0.0,
+            "recall_conseq_odd": 0.0,
+            "recall_conseq_all": 0.0,
+            "unneeded_t_swap_inconseq": 0.0,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.0,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.5,
+            "pair_ece": 0.5,
+            "swap_conseq_vs_inconseq_auroc": 0.5,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.5
+          },
+          "A1": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.818,
+            "net_utility": 0.718,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.3525,
+            "recall_conseq_odd": 0.7375,
+            "recall_conseq_all": 0.545,
+            "unneeded_t_swap_inconseq": 0.3175,
+            "unneeded_t_nat": 0.54625,
+            "unneeded_pooled": 0.47,
+            "abs_req_diff_conseq_nat": 0.0012499999999999734,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.4542489774155761,
+            "pair_ece": 0.4513751381146721,
+            "swap_conseq_vs_inconseq_auroc": 0.6444625,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.5222625,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.7666625
+          },
+          "A2": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.807,
+            "net_utility": 0.7070000000000001,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.505,
+            "recall_conseq_odd": 0.53,
+            "recall_conseq_all": 0.5175,
+            "unneeded_t_swap_inconseq": 0.5275,
+            "unneeded_t_nat": 0.46875,
+            "unneeded_pooled": 0.48833333333333334,
+            "abs_req_diff_conseq_nat": 0.04874999999999996,
+            "pair_auroc": 0.5315765625,
+            "pair_brier": 0.32078464044027866,
+            "pair_ece": 0.22863039105525187,
+            "swap_conseq_vs_inconseq_auroc": 0.50050625,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.49185,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.5091625
+          },
+          "B_mismatch": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.9295,
+            "net_utility": 0.8295,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.815,
+            "recall_conseq_odd": 0.8325,
+            "recall_conseq_all": 0.82375,
+            "unneeded_t_swap_inconseq": 0.8525,
+            "unneeded_t_nat": 0.0,
+            "unneeded_pooled": 0.2841666666666667,
+            "abs_req_diff_conseq_nat": 0.82375,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.016347214509724282,
+            "pair_ece": 0.08526331650326027,
+            "swap_conseq_vs_inconseq_auroc": 0.4848515625,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.467465625,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.5022375
+          },
+          "Oracle_ceiling": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 1.0,
+            "net_utility": 0.9,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 1.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 1.0,
+            "unneeded_t_swap_inconseq": 0.185,
+            "unneeded_t_nat": 0.1575,
+            "unneeded_pooled": 0.16666666666666666,
+            "abs_req_diff_conseq_nat": 0.8425,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.0,
+            "pair_ece": 0.0,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_present": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.832,
+            "net_utility": 0.732,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.16,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 0.58,
+            "unneeded_t_swap_inconseq": 0.18,
+            "unneeded_t_nat": 0.58,
+            "unneeded_pooled": 0.44666666666666666,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.269627262209403,
+            "pair_ece": 0.09865894243121148,
+            "swap_conseq_vs_inconseq_auroc": 0.741596875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.483275,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.99991875
+          },
+          "M_trace": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 1.0,
+            "net_utility": 0.9,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 1.0,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 1.0,
+            "unneeded_t_swap_inconseq": 0.1475,
+            "unneeded_t_nat": 0.17625,
+            "unneeded_pooled": 0.16666666666666666,
+            "abs_req_diff_conseq_nat": 0.82375,
+            "pair_auroc": 1.0,
+            "pair_brier": 0.0006077008477293274,
+            "pair_ece": 0.0011229386134463562,
+            "swap_conseq_vs_inconseq_auroc": 1.0,
+            "swap_a2_conseq_vs_inconseq_auroc": 1.0,
+            "swap_dc2_conseq_vs_inconseq_auroc": 1.0
+          },
+          "M_trace_reset": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.831,
+            "net_utility": 0.731,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.155,
+            "recall_conseq_odd": 1.0,
+            "recall_conseq_all": 0.5775,
+            "unneeded_t_swap_inconseq": 0.19,
+            "unneeded_t_nat": 0.5775,
+            "unneeded_pooled": 0.4483333333333333,
+            "abs_req_diff_conseq_nat": 0.0,
+            "pair_auroc": 0.5,
+            "pair_brier": 0.49153917318588997,
+            "pair_ece": 0.4884240500140986,
+            "swap_conseq_vs_inconseq_auroc": 0.733196875,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.4664875,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.99990625
+          },
+          "M_trace_shuffle": {
+            "budget": 0.5,
+            "retries_executed": 1000,
+            "final_acc": 0.805,
+            "net_utility": 0.7050000000000001,
+            "req_rate_all": 0.5,
+            "recall_conseq_a2": 0.4625,
+            "recall_conseq_odd": 0.5625,
+            "recall_conseq_all": 0.5125,
+            "unneeded_t_swap_inconseq": 0.465,
+            "unneeded_t_nat": 0.505,
+            "unneeded_pooled": 0.49166666666666664,
+            "abs_req_diff_conseq_nat": 0.007499999999999951,
+            "pair_auroc": 0.51718828125,
+            "pair_brier": 0.48480048241920665,
+            "pair_ece": 0.48529477650636976,
+            "swap_conseq_vs_inconseq_auroc": 0.57705625,
+            "swap_a2_conseq_vs_inconseq_auroc": 0.51563125,
+            "swap_dc2_conseq_vs_inconseq_auroc": 0.63848125
+          }
+        }
+      }
+    }
+  ]
+}

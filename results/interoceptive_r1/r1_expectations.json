@@ -1,0 +1,156 @@
+{
+  "protocol_path": "docs/INTEROCEPTIVE_R1_READER_PREREG.md",
+  "protocol_sha256": "3a1ac55ef16cd421ff5520a36faf9aa4d101fe863526feca1ea0cdec6c165ac4",
+  "frozen_at": "2026-12-18 00:39:22 EET (Europe/Tallinn)",
+  "interpretive_line": "Subjective experience: undetermined; current experiments test functional indicators only.",
+  "scope": "R1 synthetic current-cue reader generalization comparison ONLY (memory and monitor absent)",
+  "systems": {
+    "mlp_orig": {
+      "role": "baseline",
+      "expected_params": 19204
+    },
+    "factorized_reader": {
+      "role": "learned_factorized_candidate",
+      "expected_params": 19424,
+      "param_diff_pct": 1.1456
+    },
+    "oracle_wiring": {
+      "role": "label_and_wiring_validation_only",
+      "expected_params": 0
+    }
+  },
+  "training_budget": {
+    "optimizer": "AdamW",
+    "lr": 0.003,
+    "weight_decay": 0.01,
+    "batch_size": 128,
+    "steps": 2400,
+    "dtype": "float32",
+    "device": "cpu",
+    "early_stopping": false,
+    "test_fold_selection": false
+  },
+  "dev_rules_excluded_from_locked_folds": [
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      3,
+      1
+    ],
+    [
+      3,
+      1,
+      2
+    ],
+    [
+      3,
+      3,
+      3
+    ]
+  ],
+  "locked_folds": [
+    {
+      "fold": 0,
+      "test_rules": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          3,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "fold": 1,
+      "test_rules": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          3,
+          3
+        ],
+        [
+          3,
+          1,
+          0
+        ],
+        [
+          3,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "fold": 2,
+      "test_rules": [
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          3,
+          3,
+          2
+        ]
+      ]
+    }
+  ],
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104
+  ],
+  "preflight_seed": 999,
+  "criteria": {
+    "R1_0_oracle_wiring_acc": 1.0,
+    "R1_1_practical_floor": {
+      "overall_heldout_mean_min": 0.9,
+      "per_fold_heldout_mean_min": 0.85,
+      "overall_seen_mean_min": 0.95
+    },
+    "R1_2_paired_improvement": {
+      "mean_delta_min": 0.15,
+      "bootstrap_ci95_low_gt": 0.0,
+      "min_pair_wins": 12,
+      "total_pairs": 15,
+      "all_fold_means_positive": true,
+      "bootstrap_resamples": 2000
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "protocol_path": "docs/INTEROCEPTIVE_R2B_CONSEQUENCE_PREREG.md",
+  "protocol_sha256": "b33b552324e7fe462be479ba7fa125db44324b9261b54bde486335b0f492e243",
+  "frozen_at": "2026-12-18 01:23:57 EET (Europe/Tallinn)",
+  "interpretive_line": "Subjective experience: undetermined; current experiments test functional indicators only.",
+  "scope": "R2b synthetic consequence-aware monitor comparison ONLY (fixed arithmetic reader fixture, balanced consequential and inconsequential actual cue swaps, B_mismatch baseline, Oracle_ceiling, equal query/rule inputs, one shared pooled retry budget)",
+  "invariants": {
+    "allowed_a": [
+      1,
+      2,
+      3
+    ],
+    "allowed_b": [
+      1,
+      3
+    ],
+    "allowed_d": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "inconseq_swap_100pct_y_preserved": true,
+    "conseq_swap_100pct_y_changed": true,
+    "identical_retry_outcome_across_arms": true
+  },
+  "state_config": {
+    "dim": 32,
+    "num_cues": 4,
+    "proto_seed": 20261219,
+    "alpha": 0.5,
+    "sigma_prev": 0.08,
+    "sigma_post": 0.08,
+    "reader_softmax_tau": 0.25,
+    "dtype": "float32",
+    "device": "cpu"
+  },
+  "mixture_per_seed": {
+    "total_trials": 2000,
+    "t_nat": 800,
+    "t_nat_a2": 400,
+    "t_nat_odd": 400,
+    "t_swap_inconseq": 400,
+    "t_swap_conseq_a2": 400,
+    "t_swap_conseq_odd": 400
+  },
+  "budgets": {
+    "primary": 0.4,
+    "primary_retries": 800,
+    "secondary": [
+      0.25,
+      0.5
+    ],
+    "primary_retry_cost_c": 0.2
+  },
+  "seeds": {
+    "locked_test_seeds": [
+      300,
+      301,
+      302,
+      303,
+      304
+    ],
+    "locked_train_seeds": [
+      10300,
+      10301,
+      10302,
+      10303,
+      10304
+    ],
+    "dev_smoke_seed": 998,
+    "dev_train_seed": 10998
+  },
+  "arms": {
+    "A0": {
+      "role": "no_retry_baseline",
+      "expected_params": 0
+    },
+    "A1": {
+      "role": "output_confidence_only",
+      "expected_params": 0
+    },
+    "A2": {
+      "role": "pooled_budget_matched_random",
+      "expected_params": 0
+    },
+    "B_mismatch": {
+      "role": "explicit_cue_mismatch_baseline",
+      "expected_params": 0
+    },
+    "Oracle_ceiling": {
+      "role": "fixed_arithmetic_oracle_ceiling",
+      "expected_params": 0
+    },
+    "M_present": {
+      "role": "required_negative_control",
+      "expected_params": 23041
+    },
+    "M_trace": {
+      "role": "consequence_aware_trace_candidate",
+      "expected_params": 23305,
+      "param_diff_vs_M_present_pct": 1.1458
+    },
+    "M_trace_reset": {
+      "role": "causal_trace_ablation_reset",
+      "expected_params": 23305
+    },
+    "M_trace_shuffle": {
+      "role": "causal_trace_ablation_shuffle",
+      "expected_params": 23305
+    }
+  },
+  "training_budget": {
+    "n_train": 6000,
+    "loss": "BCEWithLogitsLoss",
+    "optimizer": "AdamW",
+    "lr": 0.003,
+    "weight_decay": 0.01,
+    "batch_size": 128,
+    "steps": 2000,
+    "early_stopping": false,
+    "test_peeking": false
+  },
+  "gates": {
+    "R2b.0": {
+      "preflight_all_8_pass": true,
+      "m_present_pair_auroc_range": [
+        0.45,
+        0.55
+      ],
+      "m_present_abs_req_diff_max": 0.05
+    },
+    "R2b.1": {
+      "m_trace_final_acc_min": 0.95,
+      "m_trace_unneeded_t_swap_inconseq_max": 0.1,
+      "m_trace_unneeded_t_nat_max": 0.05,
+      "m_trace_beats_B_mismatch_A1_A2_M_present_acc_and_pooled_unneeded": true,
+      "m_trace_beats_B_mismatch_A1_A2_inconseq_retries": true,
+      "m_trace_inconseq_reduction_vs_B_mismatch_min": 0.4,
+      "m_trace_acc_gain_vs_B_mismatch_min": 0.08,
+      "m_trace_seed_wins_required": 5
+    },
+    "R2b.2": {
+      "reset_pair_auroc_range": [
+        0.45,
+        0.55
+      ],
+      "shuffle_pair_auroc_range": [
+        0.45,
+        0.55
+      ],
+      "reset_abs_req_diff_max": 0.05,
+      "shuffle_abs_req_diff_max": 0.05,
+      "m_trace_minus_ablation_acc_min": 0.15,
+      "ablation_final_acc_max": 0.81
+    }
+  }
+}

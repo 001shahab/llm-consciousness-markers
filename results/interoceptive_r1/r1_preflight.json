@@ -1,0 +1,171 @@
+{
+  "interpretive_line": "Subjective experience: undetermined; current experiments test functional indicators only.",
+  "timestamp_eet": "2026-12-18 00:41:13 EET",
+  "wall_time_sec": 0.355,
+  "all_pass": true,
+  "passed_count": 7,
+  "total_checks": 7,
+  "checks": {
+    "prereg_sha256": {
+      "pass": true,
+      "actual": "3a1ac55ef16cd421ff5520a36faf9aa4d101fe863526feca1ea0cdec6c165ac4",
+      "expected": "3a1ac55ef16cd421ff5520a36faf9aa4d101fe863526feca1ea0cdec6c165ac4"
+    },
+    "oracle_wiring": {
+      "pass": true,
+      "accuracy_all_256": 1.0,
+      "total_combinations": 256
+    },
+    "latin_square_balance": {
+      "pass": true,
+      "rules_checked": 16
+    },
+    "fold_hygiene_and_support": {
+      "pass": true,
+      "dev_rules": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "covered_fresh_test_rules": 12,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 8,
+          "n_test": 4,
+          "overlaps": {
+            "dev_test": 0,
+            "dev_train": 0,
+            "train_test": 0,
+            "prev_folds": 0
+          },
+          "train_support": {
+            "a": {
+              "1": 4,
+              "3": 4
+            },
+            "b": {
+              "1": 4,
+              "3": 4
+            },
+            "d": {
+              "0": 2,
+              "1": 2,
+              "2": 2,
+              "3": 2
+            },
+            "ab_pairs": 4
+          },
+          "pass": true
+        },
+        {
+          "fold": 1,
+          "n_train": 8,
+          "n_test": 4,
+          "overlaps": {
+            "dev_test": 0,
+            "dev_train": 0,
+            "train_test": 0,
+            "prev_folds": 0
+          },
+          "train_support": {
+            "a": {
+              "1": 4,
+              "3": 4
+            },
+            "b": {
+              "1": 4,
+              "3": 4
+            },
+            "d": {
+              "0": 2,
+              "1": 2,
+              "2": 2,
+              "3": 2
+            },
+            "ab_pairs": 4
+          },
+          "pass": true
+        },
+        {
+          "fold": 2,
+          "n_train": 8,
+          "n_test": 4,
+          "overlaps": {
+            "dev_test": 0,
+            "dev_train": 0,
+            "train_test": 0,
+            "prev_folds": 0
+          },
+          "train_support": {
+            "a": {
+              "1": 4,
+              "3": 4
+            },
+            "b": {
+              "1": 4,
+              "3": 4
+            },
+            "d": {
+              "0": 2,
+              "1": 2,
+              "2": 2,
+              "3": 2
+            },
+            "ab_pairs": 4
+          },
+          "pass": true
+        }
+      ]
+    },
+    "input_isolation_no_cheating": {
+      "pass": true,
+      "input_dim": 16,
+      "active_onehots_per_row": 5.0,
+      "memory_and_monitor_absent": true
+    },
+    "parameter_and_resource_parity": {
+      "pass": true,
+      "mlp_orig_params": 19204,
+      "factorized_reader_params": 19424,
+      "oracle_wiring_params": 0,
+      "param_diff": 220,
+      "param_diff_pct": 1.1456,
+      "training_budget": {
+        "optimizer": "AdamW",
+        "lr": 0.003,
+        "weight_decay": 0.01,
+        "batch_size": 128,
+        "steps": 2400,
+        "early_stopping": false,
+        "test_fold_selection": false
+      }
+    },
+    "smoke_test_dev_only": {
+      "pass": true,
+      "steps": 20,
+      "locked_test_folds_touched": 0,
+      "mlp_orig_last_loss": 1.386276,
+      "factorized_reader_last_loss": 1.382891,
+      "mlp_orig_dev_acc_20steps": 0.25,
+      "factorized_reader_dev_acc_20steps": 0.2812
+    }
+  }
+}
