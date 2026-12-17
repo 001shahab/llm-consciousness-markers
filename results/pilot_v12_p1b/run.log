@@ -1,0 +1,144 @@
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 1206/2076 [00:00<00:00, 12059.15it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 13822.48it/s]
+P1b start 17:42:00 rho_min28 0.07027961015701294 grid [0.07027961015701294, 0.1054194152355194, 0.14055922031402587] steps 300
+article labels unavailable: 'HFTok' object is not callable
+article labels for [150,200): None
+  run P1b_f0_s90 start 17:42:11
+    step 20 updates 40 lm 3.8118 8s
+    step 40 updates 80 lm 3.1690 17s
+    step 60 updates 120 lm 3.2631 26s
+    step 80 updates 160 lm 3.2422 34s
+    step 100 updates 200 lm 2.9410 43s
+    step 120 updates 240 lm 3.1606 52s
+    step 140 updates 280 lm 2.6505 61s
+    step 160 updates 320 lm 1.9794 70s
+    step 180 updates 360 lm 2.7304 79s
+    step 200 updates 400 lm 3.0441 88s
+    step 220 updates 440 lm 2.6987 98s
+    step 240 updates 480 lm 2.7342 107s
+    step 260 updates 520 lm 3.1775 116s
+    step 280 updates 560 lm 2.2305 125s
+    step 300 updates 600 lm 2.7922 135s
+/Users/shahabanbarjafari/Desktop/MySandBox/llm-consciousness-markers/scripts/pilot_p1b_v12.py:333: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  "W_refit_mu_norm": float((b.inp.weight.cpu() @ mu).norm()), "fit_subset": "[100,150)",
+  run P1b_f0_s90 done 17:44:56 F_sw 0.8033 dNLL 0.0900 passes False
+  run P1b_f0_s91 start 17:44:56
+    step 20 updates 40 lm 3.2033 12s
+    step 40 updates 80 lm 3.8189 27s
+    step 60 updates 120 lm 3.1348 44s
+    step 80 updates 160 lm 3.0135 61s
+    step 100 updates 200 lm 2.8781 77s
+    step 120 updates 240 lm 3.0314 91s
+    step 140 updates 280 lm 3.1007 104s
+    step 160 updates 320 lm 2.8270 117s
+    step 180 updates 360 lm 3.2148 130s
+    step 200 updates 400 lm 2.7545 143s
+    step 220 updates 440 lm 2.8512 156s
+    step 240 updates 480 lm 2.8014 169s
+    step 260 updates 520 lm 2.8523 182s
+    step 280 updates 560 lm 2.5083 195s
+    step 300 updates 600 lm 2.9022 207s
+  run P1b_f0_s91 done 17:49:00 F_sw 0.9631 dNLL 0.6926 passes False
+  run P1b_f0.0702796_s90 start 17:49:00
+    step 20 updates 40 lm 3.8894 12s
+    step 40 updates 80 lm 3.1687 24s
+    step 60 updates 120 lm 3.3412 36s
+    step 80 updates 160 lm 3.2349 48s
+    step 100 updates 200 lm 2.9879 60s
+    step 120 updates 240 lm 3.1922 72s
+    step 140 updates 280 lm 2.6964 84s
+    step 160 updates 320 lm 2.0496 96s
+    step 180 updates 360 lm 2.8203 107s
+    step 200 updates 400 lm 3.1032 119s
+    step 220 updates 440 lm 2.7295 131s
+    step 240 updates 480 lm 2.7871 142s
+    step 260 updates 520 lm 3.2774 154s
+    step 280 updates 560 lm 2.3039 165s
+    step 300 updates 600 lm 2.8526 177s
+  run P1b_f0.0702796_s90 done 17:52:31 F_sw 0.9024 dNLL 0.9740 passes False
+  run P1b_f0.0702796_s91 start 17:52:31
+    step 20 updates 40 lm 3.3630 11s
+    step 40 updates 80 lm 3.8876 23s
+    step 60 updates 120 lm 3.1995 35s
+    step 80 updates 160 lm 3.0824 55s
+    step 100 updates 200 lm 2.9548 121s
+    step 120 updates 240 lm 3.1052 202s
+    step 140 updates 280 lm 3.1506 281s
+    step 160 updates 320 lm 2.9100 351s
+    step 180 updates 360 lm 3.3832 404s
+    step 200 updates 400 lm 2.8677 466s
+    step 220 updates 440 lm 2.8982 522s
+    step 240 updates 480 lm 2.8504 574s
+    step 260 updates 520 lm 2.9223 630s
+    step 280 updates 560 lm 2.5869 684s
+    step 300 updates 600 lm 2.9709 741s
+  run P1b_f0.0702796_s91 done 18:07:35 F_sw 0.9713 dNLL 2.6638 passes False
+  run P1b_f0.105419_s90 start 18:07:35
+    step 20 updates 40 lm 6.1425 54s
+    step 40 updates 80 lm 4.1052 107s
+    step 60 updates 120 lm 4.0150 164s
+    step 80 updates 160 lm 3.7924 222s
+    step 100 updates 200 lm 3.8899 275s
+    step 120 updates 240 lm 3.8542 326s
+    step 140 updates 280 lm 3.1928 380s
+    step 160 updates 320 lm 2.5662 432s
+    step 180 updates 360 lm 3.3062 489s
+    step 200 updates 400 lm 3.6558 542s
+    step 220 updates 440 lm 3.1047 596s
+    step 240 updates 480 lm 3.1991 647s
+    step 260 updates 520 lm 3.7255 701s
+    step 280 updates 560 lm 2.7484 753s
+    step 300 updates 600 lm 3.2274 807s
+  run P1b_f0.105419_s90 done 18:23:41 F_sw 0.8480 dNLL 3.3145 passes False
+  run P1b_f0.105419_s91 start 18:23:41
+    step 20 updates 40 lm 5.5367 56s
+    step 40 updates 80 lm 4.7910 106s
+    step 60 updates 120 lm 3.9922 152s
+    step 80 updates 160 lm 3.7583 195s
+    step 100 updates 200 lm 3.6295 236s
+    step 120 updates 240 lm 3.6296 277s
+    step 140 updates 280 lm 3.7573 316s
+    step 160 updates 320 lm 3.3812 358s
+    step 180 updates 360 lm 3.7354 392s
+    step 200 updates 400 lm 3.4504 427s
+    step 220 updates 440 lm 3.3258 459s
+    step 240 updates 480 lm 3.2997 491s
+    step 260 updates 520 lm 3.3035 522s
+    step 280 updates 560 lm 3.0504 552s
+    step 300 updates 600 lm 3.3518 582s
+  run P1b_f0.105419_s91 done 18:34:52 F_sw 0.7707 dNLL 4.5846 passes False
+  run P1b_f0.140559_s90 start 18:34:52
+    step 20 updates 40 lm 8.7260 29s
+    step 40 updates 80 lm 7.1703 58s
+    step 60 updates 120 lm 6.4506 84s
+    step 80 updates 160 lm 5.2684 102s
+    step 100 updates 200 lm 5.6627 113s
+    step 120 updates 240 lm 4.9712 129s
+    step 140 updates 280 lm 4.1364 149s
+    step 160 updates 320 lm 3.5611 174s
+    step 180 updates 360 lm 4.0766 184s
+    step 200 updates 400 lm 4.4530 196s
+    step 220 updates 440 lm 3.7362 212s
+    step 240 updates 480 lm 3.7101 234s
+    step 260 updates 520 lm 4.4451 256s
+    step 280 updates 560 lm 3.4437 264s
+    step 300 updates 600 lm 3.7629 278s
+  run P1b_f0.140559_s90 done 18:40:37 F_sw 0.9874 dNLL 5.3254 passes False
+  run P1b_f0.140559_s91 start 18:40:37
+    step 20 updates 40 lm 7.4661 27s
+    step 40 updates 80 lm 7.6301 54s
+    step 60 updates 120 lm 6.9062 72s
+    step 80 updates 160 lm 5.2818 85s
+    step 100 updates 200 lm 4.8897 104s
+    step 120 updates 240 lm 4.5777 127s
+    step 140 updates 280 lm 4.7460 153s
+    step 160 updates 320 lm 4.1222 180s
+    step 180 updates 360 lm 4.2522 200s
+    step 200 updates 400 lm 4.1121 208s
+    step 220 updates 440 lm 3.8201 219s
+    step 240 updates 480 lm 3.8080 235s
+    step 260 updates 520 lm 3.7679 255s
+    step 280 updates 560 lm 3.6663 281s
+    step 300 updates 600 lm 3.8608 309s
+  run P1b_f0.140559_s91 done 18:47:06 F_sw 0.9389 dNLL 3.8845 passes False
+P1b done 19:50:04 chosen_f None wall 7693s
