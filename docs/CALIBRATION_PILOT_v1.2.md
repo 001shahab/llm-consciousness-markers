@@ -145,6 +145,36 @@ Decided by Claude (reviewing for the PI, under the authority given on 2026-12-15
 
 ---
 
+## Revision note R5 (2026-12-17, about 05:30 EET, Europe/Tallinn): amendments A1-A5 adopted, lessons from v1.1. Still DRAFT, NOT FROZEN.
+
+Amendments proposed by Claude (reviewing for the PI, 2026-12-17) and adopted on 17 Dec 2026, before any v1.2 data exist. There is no R4.
+
+* **A1. Positive control for 8c.1.** In the same run as the mask-leak test, the mask block is deliberately removed for one segment pair
+  (segment-B queries may attend to segment-A keys again). The test must report a leak there, with a margin well above tolerance
+  (implementation: logit difference and the difference of at least one layer above max(1e-3, 100 x the largest re-run tolerance of the
+  required checks), on at least 90% of the items for the logits). **A "no leak" verdict counts only if the positive control is flagged**;
+  otherwise the verdict is "test insensitive". Code: scripts/leak_test_v12.py, tests/test_leak_v12.py; result results/pilot_v12/P0_leak.json.
+* **A2. Control-task baseline for probes.** Every probe-based marker in v1.2 is pre-registered with a control-task / random-label probe baseline
+  (Hewitt & Liang 2019): the same probe family trained on labels randomly reassigned to the same inputs; selectivity (real minus control
+  accuracy or AUROC) is reported next to the raw score. For v1.1 H11 an exploratory post-hoc control-task baseline is planned and will be logged
+  as a deviation; it cannot change the v1.1 verdict.
+* **A3. Stopping rule.** If H12 fails with the engagement checks passed, the conclusion is that a GWT-style workspace adapter on frozen
+  Gemma-4-E4B at these scales does not produce the markers; there is no further broadcast-strength retuning, and a v1.3 must change the
+  hypothesis, not the strength. If the engagement checks fail, H12 is reported as untestable (not as a failure of the hypothesis).
+* **A4. Reporting wording.** Every report states: "Consciousness: no (functional indicators only, never phenomenal). Workspace-indicator
+  markers: X of N passed". The first part changes only if a pre-registered test passes against its controls and lesions.
+* **A5. Runner hygiene.** The v1.2 battery runner runs each instance in a fresh subprocess (fallback: gc.collect() + torch.mps.empty_cache()
+  and dropping the model between instances); it logs per-instance wall time, peak RSS and MPS allocated memory, and randomises the instance
+  order with a seed fixed before the freeze. Reason: in v1.1 S5 a process restart, not the lesion, made instances about 3.5x faster.
+
+**Lessons from the v1.1 results (commit 66ecc46), carried into v1.2:**
+1. The consequence-target cosine was about 0.946 for every system, including the shuffled-target control, so the targets were dominated by a
+   shared mean direction. Future consequence targets need centring (subtract the across-item mean) or a contrastive loss.
+2. The H11 probe saturated (S0 AUROC 1.0 at every perturbation strength), so H11 could not discriminate systems. Perturbation grids must include
+   strengths below the S0 ceiling.
+
+---
+
 ## 0. What this pilot may and may not do
 
 **May:** run S0 (the frozen base, no adapter) and S0 with test-time hooks on the **calibration split**; run short pilot
