@@ -319,6 +319,40 @@ re-check on v1.0 results was not possible without rerunning v1.0 forwards; the k
 **Consequence.** P0 is rerun from scratch on the real model with the same command and settings. No threshold, rule, grid or
 data-dependent decision changed. Calibration data only.
 
+## Revision note R9 (2026-12-17, about 11:20 EET, Europe/Tallinn): pilot bug fix, device placement only; no rule change. Still DRAFT, NOT FROZEN.
+
+**What happened.** The first real-model P1 run (--stages P1 --device mps --allow-gpu, started 10:05 EET) crashed at 10:12 EET with
+"RuntimeError: Tensor for argument input is on cpu but expected on mps", in stage_p1 -> s1p_run -> ws_evaluate ->
+eg.basin_switch -> build.compute. It failed after the first training run (f = 0, seed 90), in that run's engagement check, before
+its checkpoint was written. No P1 output was saved.
+
+**Cause.** The cached S0 read-layer states (s0_reference()["h14"]) are stored on the CPU by capture() (h.float().cpu()).
+ws_evaluate and untrained_reference passed them unchanged to basin_switch, whose build.compute runs on the build's device.
+On CPU (all dry runs) the devices matched, so the bug was invisible there.
+
+**Fix.** scripts/pilot_v12.py, two call sites only: in ws_evaluate and in untrained_reference, each cached h14 tensor is moved
+with .to(next(build.parameters()).device) before basin_switch. Device placement only. No constant, threshold, decision rule, seed,
+stimulus or data path changed. Moving a float32 CPU tensor to MPS and back is exact, and the toy regression test checks that the CPU and
+MPS engagement values agree.
+
+**Audit of P1-P6.** ws_evaluate is used by P1, P2, P3 and P6; untrained_reference by P1. Both are covered by the two fixes. P4
+(fb_ratio) and P5 (m3_strength_curve) use only forward passes and CPU copies of diagnostics, with injected vectors already moved to
+ctx.dev. The segment-break mask is moved to the input device inside segment_break_mask. No other CPU/MPS mismatch was found.
+scripts/train_v12.py has a similar basin_switch call on cached read states (line 461); it is outside the pilot stages and was not
+changed here. Check it before any real-model training run on MPS.
+
+**Tests.** Two regression tests in tests/test_pilot_v12.py run the toy model on MPS through training, ws_evaluate,
+untrained_reference and the P6 task path, and compare CPU and MPS engagement values. Both fail on the unfixed code with the original
+error. In the full suite they first failed for a different reason: tests/test_v12_build.py calls torch.set_default_device("cpu") at
+import, and under an explicit default device torch.as_tensor moves the MPS break tensor to the CPU, so the toy segment-break mask
+landed on the CPU. Real pilot runs never set a default device. The tests now unset the default device in a fixture and restore it
+afterwards; no assertion was weakened. Full suite: 162 passed.
+
+**MPS smoke test.** Toy model on MPS, 3 training steps (4 confirmation steps), output in results/pilot_v12_smoke_r9/ (not committed):
+P0-P6 all completed without device errors, and P5 and P6 ran rather than being skipped.
+
+**Consequence.** P1 is rerun from scratch with the same command and settings. Calibration data only.
+
 ## 0. What this pilot may and may not do
 
 **May:** run S0 (the frozen base, no adapter) and S0 with test-time hooks on the **calibration split**; run short pilot

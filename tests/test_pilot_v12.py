@@ -8,6 +8,7 @@ import math
 import warnings
 from pathlib import Path
 import numpy as np
+import torch
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -155,3 +156,66 @@ def test_dry_run_all_stages_end_to_end(tmp_path, monkeypatch):
     assert len(p4["kappas"]) == 2 and isinstance(p4["escalate_to_PI_train_time_penalty"], bool)
     bad = [s for s in seen if "confirmatory" in s or "phase5" in s or "heldout_v12" in s or "segbreak_task_eval" in s]
     assert not bad, bad
+
+
+# ---------------- R9: cached CPU h14 states must be moved to the build's device (P1 crash, 2026-12-17 10:12) ----------------
+needs_mps = pytest.mark.skipif(not torch.backends.mps.is_available(), reason="MPS not available")
+
+
+@pytest.fixture
+def unset_default_device():
+    """Isolate from tests/test_v12_build.py, which calls torch.set_default_device("cpu") at import. Under an explicitly
+    set default device, torch.as_tensor moves an MPS tensor to that device, which puts the toy segment-break mask on the
+    CPU. Real pilot runs never set a default device. Restore the previous setting afterwards."""
+    prev = torch.get_default_device()
+    probe = torch.zeros(1, device="mps")
+    was_explicit = torch.as_tensor(probe).device.type != "mps"
+    torch.set_default_device(None)
+    try:
+        yield
+    finally:
+        torch.set_default_device(prev if was_explicit else None)
+
+
+def _toy_ctx_on(tmp_path, device):
+    a = pv.parse(["--dry-run", "--out", str(tmp_path), "--n-ctext", "4", "--n-cstim", "3", "--n-task", "8"])
+    a.device = device                      # dry-run data and toy model, placed on the requested device
+    return pv.Ctx(a)
+
+
+@needs_mps
+def test_r9_ws_evaluate_and_untrained_reference_on_mps(tmp_path, unset_default_device):
+    import torch as _t
+    ctx = _toy_ctx_on(tmp_path, "mps")
+    assert pv.s0_reference(ctx)["h14"][0].device.type == "cpu"   # the cache really is on the CPU
+    _t.manual_seed(90)
+    b = ctx.build("S1p", gain_floor=0.05)
+    assert next(b.parameters()).device.type == "mps"
+    tr = pv.train(ctx, b, 2, 90)
+    assert tr["finite"]
+    ev = pv.ws_evaluate(ctx, b, 0.05)
+    for k in ("F_sw", "F_noise", "frac_small_w"):
+        assert math.isfinite(ev["engagement"][k])
+    ref = pv.untrained_reference(ctx, 0.05, 0.05, 90)
+    assert all(math.isfinite(v) for v in ref.values())
+    # P6 path: task-trained build with a capacity limit, evaluated by ws_evaluate
+    _t.manual_seed(91)
+    b6 = ctx.build("S1p", gain_floor=0.05, k_cap=2)
+    pv.train(ctx, b6, 2, 91, task=True)
+    ev6 = pv.ws_evaluate(ctx, b6, 0.05)
+    assert math.isfinite(ev6["engagement"]["F_sw"])
+
+
+@needs_mps
+def test_r9_mps_engagement_matches_cpu(tmp_path, unset_default_device):
+    import torch as _t
+    out = {}
+    for dev in ("cpu", "mps"):
+        ctx = _toy_ctx_on(tmp_path / dev, dev)
+        _t.manual_seed(90)
+        b = ctx.build("S1p", gain_floor=0.05)
+        out[dev] = pv.ws_evaluate(ctx, b, 0.05)["engagement"]
+        out[dev + "_ref"] = pv.untrained_reference(ctx, 0.05, 0.05, 90)
+    for k in ("F_sw", "F_noise", "frac_small_w"):
+        assert out["cpu"][k] == pytest.approx(out["mps"][k], abs=1e-6)
+        assert out["cpu_ref"][k] == pytest.approx(out["mps_ref"][k], abs=1e-6)

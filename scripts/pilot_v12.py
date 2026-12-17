@@ -986,7 +986,8 @@ def ws_evaluate(ctx, build, rho_min28):
     sysm.remove()
     rho28 = eg.median_ratio(torch.cat(adds), torch.cat(ress))
     h = s0["h14"]
-    bs = [eg.basin_switch(build, h[j], h[(j + 1) % len(h)][: h[j].shape[0]], seed=j) for j in range(len(h))]
+    dev = next(build.parameters()).device      # R9: cached h14 states are CPU; move them to the build's device
+    bs = [eg.basin_switch(build, h[j].to(dev), h[(j + 1) % len(h)][: h[j].shape[0]].to(dev), seed=j) for j in range(len(h))]
     F_sw = float(np.mean([b["F_sw"] for b in bs])); F_noise = float(np.mean([b["F_noise"] for b in bs]))
     small = float(np.mean([b["frac_small_w"] for b in bs]))
     eng = eg.workspace_engaged(F_sw, F_noise, rho28, rho_min28, frac_small_w=small)
@@ -1006,7 +1007,8 @@ def untrained_reference(ctx, f, rho_min28, seed):
     torch.manual_seed(seed)
     b = ctx.build("S1p", gain_floor=f, gain_init=2 * f if f > 0 else 2 * floor_grid(rho_min28)[0])
     h = s0_reference(ctx)["h14"]
-    bs = [eg.basin_switch(b, h[j], h[(j + 1) % len(h)][: h[j].shape[0]], seed=j) for j in range(len(h))]
+    dev = next(b.parameters()).device           # R9: cached h14 states are CPU; move them to the build's device
+    bs = [eg.basin_switch(b, h[j].to(dev), h[(j + 1) % len(h)][: h[j].shape[0]].to(dev), seed=j) for j in range(len(h))]
     return {k: float(np.mean([r[k] for r in bs])) for k in ("F_sw", "F_noise", "frac_small_w")}
 
 
