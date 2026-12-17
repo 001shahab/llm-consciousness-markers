@@ -206,6 +206,81 @@ Amendments proposed by Claude (reviewing for the PI, 2026-12-17) and adopted on 
 2. The H11 probe saturated (S0 AUROC 1.0 at every perturbation strength), so H11 could not discriminate systems. Perturbation grids must include
    strengths below the S0 ceiling.
 
+## Revision note R6 (2026-12-17, about 06:15 EET, Europe/Tallinn): v1.2 training script, training defaults and placeholders, runner instance sources. Still DRAFT, NOT FROZEN.
+
+New script scripts/train_v12.py (tests tests/test_train_v12.py). Nothing was run on Gemma or on confirmatory or held-out data; the trainer
+and the battery were exercised only in --dry-run on the tiny random CPU model.
+
+**What the trainer does.** It trains every trained kind and seed of the battery runner's instance list (31 runs): S2 and C8 with seeds
+{10-14}; S1', S3', S4', S-full', C1, C10 and P4 with seeds {10-12}. Each run writes <ckpt-dir>/<kind>_s<seed>_final.pt with keys "build" and
+"config" (plus kind, seed, attempt, steps, dry_run), the format run_battery_v12.py loads. Data and objectives are as v1.0 train_build.py and
+pilot_v12.train: WikiText-103 train chunks (data/wikitext_train_6000x128.npy), next-token cross-entropy plus each build's auxiliary losses
+(monitor BCE for S3' and S-full', self-model MSE for S4', P4 and S-full'), AdamW, base frozen, training-chunk permutation
+default_rng(1000 + seed). S1', C10 and S-full' use O2r (write_mode "rel", g_l = f + softplus(raw_l), g(0) = 2f); S4' keeps the v1.0 plain gain
+(R3). C1 is the v1.0 dense adapter with dense_hidden chosen by build.matched_dense_hidden so its parameter count matches S-full'.
+After each run, checks on calibration data only (C-text = validation chunks 100-199, C-OOD = #308): the 5% training-failure rule (retrain once),
+the capability gate, C-OOD NLL; workspace basin-switch statistics (F_sw, F_noise, small-w, rho_28) for S1', C10, S-full'; FB norm ratio for S2,
+C8, S-full'; monitor BCE vs max-softmax BCE for S3' and S-full'. Engagement verdicts are given only when rho_min(28) / rho_min(12) are in the
+--pilot-constants file, otherwise recorded as not evaluated. C8 match per seed (median FB ratio within 10% of S2; otherwise kappa = r_S2 / r_C8,
+plan 5b) is written to c8_kappa.json for the runner. The S-full' / S2 seconds-per-step ratio is written to the manifest and flagged if > 2x
+(R3 point 11). Orchestration as A5: fresh subprocess per run, randomised order (seed 20261217), skip finished runs, resume from
+<rid>_last.pt (step, optimiser state, elapsed time), SIGTERM forwarded to the child, which saves its checkpoint and exits 143; per-run wall
+time, peak RSS and MPS memory; per-run manifest runs/<rid>.json with config hash and git commit; --device with --allow-gpu guard.
+
+**Defaults and placeholders** (declared as constants in scripts/train_v12.py):
+
+| Constant | Value | Status |
+|---|---|---|
+| STEPS | 1000 | default: as v1.0 and the P3 confirmation runs |
+| BS, ACCUM | 2, 2 | default: as v1.0 and pilot_v12 |
+| LR | 1e-3 | default: v1.0 shared rate |
+| LR_IGN (ignition group a, U, V, theta, sustain of S1', C10, S-full') | 1e-3 | **set by pilot stages P2/P3, placeholder until then** (1e-3 is the v1.0 shared rate and the grid control); a value in --pilot-constants (lr_ign) overrides it |
+| GAIN_FLOOR_MULT (f = k x rho_min(28)) | None | **set by pilot stage P1, placeholder until then**; without a gain_floor in --pilot-constants a non-dry run stops with an error; a pilot-constants gain_floor is used if present |
+| GAIN_FLOOR_DRY | 0.02 | dry-run only, arbitrary toy floor, not a pilot value |
+| gain init | 2f (0.1 if f = 0) | R2: g(0) = 2f |
+| GRAD_CLIP | 1.0 | default: as v1.0 |
+| WEIGHT_DECAY | 0.0 | default: as v1.0 |
+| CKPT_EVERY | 100 | default: as v1.0 (resume checkpoint cadence) |
+| LOG_EVERY | 20 | default: training log cadence |
+| FAIL_REL, MAX_RETRAINS | 0.05, 1 | draft section 6 (held-out loss > S0 + 5%, retrain once, retry seed = seed + 100) |
+| STEP_COST_FLAG | 2.0 | R3 point 11 |
+| C8_TOL | 0.10 | draft section 8 item 13 |
+| DATA_SEED_PERM | 1000 | default: as pilot_v12 |
+| TRAIN_ORDER_SEED | 20261217 | default, same as the battery instance-order seed (R4) |
+| dry steps (--dry-steps) | 6 | dry-run only |
+
+Not fixed by the drafts and only recorded, no verdict: the monitor BCE vs max-softmax BCE margin. rho_min(28), rho_min(12) and the C8 kappa
+come from pilot stages P0/P4 and are inputs, never computed by the trainer from non-calibration data.
+
+**Runner instance list mapped to protocol section 6** (72 instances; canonical order of run_battery_v12.py):
+
+| Runner instances | Seeds | Protocol section 6 source | Checkpoint loaded |
+|---|---|---|---|
+| S0 | - | S0 (test-time, no training) | none |
+| S2_s* | 10-14 | trained build S2 | S2_s<seed>_final.pt |
+| C8_s* | 10-14 | trained build C8 | C8_s<seed>_final.pt |
+| S1p_s* | 10-12 | trained build S1' | S1p_s<seed>_final.pt |
+| S3p_s* | 10-12 | trained build S3' | S3p_s<seed>_final.pt |
+| S4p_s* | 10-12 | trained build S4' | S4p_s<seed>_final.pt |
+| Sfull_s* | 10-12 | trained build S-full' | Sfull_s<seed>_final.pt |
+| C1_s* | 10-12 | trained build C1 | C1_s<seed>_final.pt |
+| C10_s* | 10-12 | trained build C10 | C10_s<seed>_final.pt |
+| P4_s* | 10-12 | M5a post-hoc predictor control (draft 4.4; not listed by name in section 6; in the runner's R4 list) | P4_s<seed>_final.pt |
+| C9_s* | 10-14 | C9 random FB, norm-matched (test-time from S2) | S2_s<seed>_final.pt |
+| S2LESR_s* | 10-14 | LES-R on S2 (test-time) | S2_s<seed>_final.pt |
+| SfullLESR_s* | 10-12 | LES-R on S-full' (test-time) | Sfull_s<seed>_final.pt |
+| SfullLESp_s* | 10-12 | LES' on S-full' (test-time) | Sfull_s<seed>_final.pt |
+| SfullSHUF_s* | 10-12 | LES-SHUF on S-full' (test-time, R3/R4) | Sfull_s<seed>_final.pt |
+| SfullC11_s* | 10-12 | C11 no sustain on S-full' (test-time) | Sfull_s<seed>_final.pt |
+| SfullBOFF_s* | 10-12 | broadcast-off on S-full' for M2' (test-time) | Sfull_s<seed>_final.pt |
+| S3pLESp_s* | 10-12 | LES' on S3' (test-time) | S3p_s<seed>_final.pt |
+| S3pSHUF_s* | 10-12 | LES-SHUF on S3' (test-time, R3/R4) | S3p_s<seed>_final.pt |
+| S1pC11_s* | 10-12 | C11 no sustain on S1' (test-time) | S1p_s<seed>_final.pt |
+| S1pBOFF_s* | 10-12 | broadcast-off on S1' for M2' (test-time) | S1p_s<seed>_final.pt |
+| C5p_s* | 10-12 | C5' 8-bit S-full' (test-time) | Sfull_s<seed>_final.pt |
+
+Count: 1 + 31 trained + 40 test-time variants = 72. The 31 checkpoints come from the 31 trainer runs.
+
 ---
 
 ## 0. What this pilot may and may not do
