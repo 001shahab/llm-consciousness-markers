@@ -1,0 +1,1028 @@
+{
+ "tag": "pilot_v12",
+ "dry_run": false,
+ "written": "2026-12-17 12:51:03 EET",
+ "stage": "P1",
+ "write_mode": "rel (O2r)",
+ "rho_min28": 0.07027961015701294,
+ "grid": [
+  0.07027961015701294,
+  0.1054194152355194,
+  0.14055922031402587
+ ],
+ "runs": [
+  {
+   "f": 0.0,
+   "gain_init": 0.14055922031402587,
+   "seed": 90,
+   "train": {
+    "steps": 300,
+    "seed": 90,
+    "lr_ign": null,
+    "train_seconds": 494.5590441226959,
+    "finite": true,
+    "log_tail": [
+     {
+      "step": 260,
+      "lm": 3.1961727142333984,
+      "sec": 437.9
+     },
+     {
+      "step": 280,
+      "lm": 2.268044948577881,
+      "sec": 466.4
+     },
+     {
+      "step": 300,
+      "lm": 2.8164117336273193,
+      "sec": 494.5
+     }
+    ]
+   },
+   "eval": {
+    "engagement": {
+     "engaged": false,
+     "pass_F_sw": false,
+     "pass_F_noise": true,
+     "pass_rho28": true,
+     "F_sw": 0.005984251946210861,
+     "F_noise": 0.0,
+     "frac_small_w": 0.0,
+     "rho28": 0.10922970622777939,
+     "rho_min28": 0.07027961015701294
+    },
+    "o2r_condition_ii": {
+     "guaranteed_by_construction": false,
+     "f": 0.0,
+     "rho_min28": 0.07027961015701294,
+     "note": "condition (ii) is a construction guarantee under O2r; the real engagement test is (i), basin switching"
+    },
+    "capability_gate": {
+     "pass": false,
+     "mean_diff": 0.04933458685874939,
+     "margin": 0.01980262729617973
+    },
+    "training_failure_rule_5pct": false,
+    "nll_cood_mean": 3.562927469974611,
+    "nll_cood_minus_s0": 0.7390368101073475,
+    "gains": [
+     0.10922970622777939,
+     0.10933240503072739,
+     0.10927111655473709,
+     0.10922734439373016,
+     0.10877061635255814,
+     0.10847117006778717,
+     0.10811673849821091,
+     0.10802385210990906,
+     0.10814390331506729,
+     0.10831782221794128,
+     0.10864925384521484,
+     0.1090974286198616,
+     0.10977160185575485,
+     0.11225581914186478
+    ],
+    "write_norm_median": 286.094482421875,
+    "ratio_median_by_layer": {
+     "28": 0.10922970622777939,
+     "29": 0.10933240503072739,
+     "30": 0.10927111655473709,
+     "31": 0.10922734439373016,
+     "32": 0.10877061635255814,
+     "33": 0.10847117006778717,
+     "34": 0.10811673849821091,
+     "35": 0.10802385210990906,
+     "36": 0.10814390331506729,
+     "37": 0.10831782221794128,
+     "38": 0.10864925384521484,
+     "39": 0.1090974286198616,
+     "40": 0.10977160185575485,
+     "41": 0.11225581914186478
+    },
+    "param_movement": {
+     "a": 1.9865920543670654,
+     "theta_mean": 0.305294930934906,
+     "sustain": 0.8795202970504761,
+     "V_norm": 0.6204432845115662
+    },
+    "passes": false
+   },
+   "checkpoint": "/Users/shahabanbarjafari/Desktop/MySandBox/llm-consciousness-markers/results/pilot_v12/checkpoints/P1_f0_s90.pt"
+  },
+  {
+   "f": 0.0,
+   "gain_init": 0.14055922031402587,
+   "seed": 91,
+   "train": {
+    "steps": 300,
+    "seed": 91,
+    "lr_ign": null,
+    "train_seconds": 548.4632709026337,
+    "finite": true,
+    "log_tail": [
+     {
+      "step": 260,
+      "lm": 2.8685758113861084,
+      "sec": 474.2
+     },
+     {
+      "step": 280,
+      "lm": 2.504339814186096,
+      "sec": 511.0
+     },
+     {
+      "step": 300,
+      "lm": 2.908509850502014,
+      "sec": 548.4
+     }
+    ]
+   },
+   "eval": {
+    "engagement": {
+     "engaged": false,
+     "pass_F_sw": false,
+     "pass_F_noise": true,
+     "pass_rho28": true,
+     "F_sw": 0.005984251946210861,
+     "F_noise": 0.0,
+     "frac_small_w": 1.9531249927240423e-05,
+     "rho28": 0.10905776172876358,
+     "rho_min28": 0.07027961015701294
+    },
+    "o2r_condition_ii": {
+     "guaranteed_by_construction": false,
+     "f": 0.0,
+     "rho_min28": 0.07027961015701294,
+     "note": "condition (ii) is a construction guarantee under O2r; the real engagement test is (i), basin switching"
+    },
+    "capability_gate": {
+     "pass": false,
+     "mean_diff": 0.04232795476913452,
+     "margin": 0.01980262729617973
+    },
+    "training_failure_rule_5pct": false,
+    "nll_cood_mean": 3.54548741259226,
+    "nll_cood_minus_s0": 0.7215967527249965,
+    "gains": [
+     0.10905776172876358,
+     0.10884574055671692,
+     0.10835985839366913,
+     0.1084338054060936,
+     0.1078479215502739,
+     0.10764244198799133,
+     0.10743850469589233,
+     0.10755784064531326,
+     0.10761213302612305,
+     0.10770874470472336,
+     0.10814101994037628,
+     0.10867463797330856,
+     0.10941275954246521,
+     0.11186173558235168
+    ],
+    "write_norm_median": 271.32647705078125,
+    "ratio_median_by_layer": {
+     "28": 0.10905776172876358,
+     "29": 0.10884574055671692,
+     "30": 0.10835985839366913,
+     "31": 0.1084338054060936,
+     "32": 0.1078479215502739,
+     "33": 0.10764244198799133,
+     "34": 0.10743850469589233,
+     "35": 0.10755784064531326,
+     "36": 0.10761213302612305,
+     "37": 0.10770874470472336,
+     "38": 0.10814101994037628,
+     "39": 0.10867463797330856,
+     "40": 0.10941275954246521,
+     "41": 0.11186173558235168
+    },
+    "param_movement": {
+     "a": 1.9903714656829834,
+     "theta_mean": 0.30531054735183716,
+     "sustain": 0.8800403475761414,
+     "V_norm": 0.7641221880912781
+    },
+    "passes": false
+   },
+   "checkpoint": "/Users/shahabanbarjafari/Desktop/MySandBox/llm-consciousness-markers/results/pilot_v12/checkpoints/P1_f0_s91.pt"
+  },
+  {
+   "f": 0.07027961015701294,
+   "gain_init": 0.14055922031402587,
+   "seed": 90,
+   "train": {
+    "steps": 300,
+    "seed": 90,
+    "lr_ign": null,
+    "train_seconds": 544.6722319126129,
+    "finite": true,
+    "log_tail": [
+     {
+      "step": 260,
+      "lm": 3.278809905052185,
+      "sec": 478.5
+     },
+     {
+      "step": 280,
+      "lm": 2.367492198944092,
+      "sec": 511.9
+     },
+     {
+      "step": 300,
+      "lm": 2.8770264387130737,
+      "sec": 544.7
+     }
+    ]
+   },
+   "eval": {
+    "engagement": {
+     "engaged": false,
+     "pass_F_sw": false,
+     "pass_F_noise": true,
+     "pass_rho28": true,
+     "F_sw": 0.0,
+     "F_noise": 0.0,
+     "frac_small_w": 1.8300934971193784e-05,
+     "rho28": 0.124678835272789,
+     "rho_min28": 0.07027961015701294
+    },
+    "o2r_condition_ii": {
+     "guaranteed_by_construction": true,
+     "f": 0.07027961313724518,
+     "rho_min28": 0.07027961015701294,
+     "note": "condition (ii) is a construction guarantee under O2r; the real engagement test is (i), basin switching"
+    },
+    "capability_gate": {
+     "pass": false,
+     "mean_diff": 0.12120363235473633,
+     "margin": 0.01980262729617973
+    },
+    "training_failure_rule_5pct": false,
+    "nll_cood_mean": 3.636584860522573,
+    "nll_cood_minus_s0": 0.8126942006553093,
+    "gains": [
+     0.124678835272789,
+     0.1247624009847641,
+     0.12452870607376099,
+     0.12450379133224487,
+     0.12428373098373413,
+     0.12414762377738953,
+     0.12398622930049896,
+     0.12394185364246368,
+     0.1239776536822319,
+     0.12407001852989197,
+     0.12421548366546631,
+     0.12441881000995636,
+     0.12474030256271362,
+     0.12598147988319397
+    ],
+    "write_norm_median": 259.2801818847656,
+    "ratio_median_by_layer": {
+     "28": 0.124678835272789,
+     "29": 0.1247624009847641,
+     "30": 0.12452870607376099,
+     "31": 0.12450379133224487,
+     "32": 0.12428373098373413,
+     "33": 0.12414762377738953,
+     "34": 0.12398622930049896,
+     "35": 0.12394185364246368,
+     "36": 0.1239776536822319,
+     "37": 0.12407001852989197,
+     "38": 0.12421548366546631,
+     "39": 0.12441881000995636,
+     "40": 0.12474030256271362,
+     "41": 0.12598147988319397
+    },
+    "param_movement": {
+     "a": 2.0075559616088867,
+     "theta_mean": 0.30537426471710205,
+     "sustain": 0.8816846013069153,
+     "V_norm": 0.7552905678749084
+    },
+    "passes": false
+   },
+   "checkpoint": "/Users/shahabanbarjafari/Desktop/MySandBox/llm-consciousness-markers/results/pilot_v12/checkpoints/P1_f0.0702796_s90.pt"
+  },
+  {
+   "f": 0.07027961015701294,
+   "gain_init": 0.14055922031402587,
+   "seed": 91,
+   "train": {
+    "steps": 300,
+    "seed": 91,
+    "lr_ign": null,
+    "train_seconds": 497.9077568054199,
+    "finite": true,
+    "log_tail": [
+     {
+      "step": 260,
+      "lm": 2.9331427812576294,
+      "sec": 430.7
+     },
+     {
+      "step": 280,
+      "lm": 2.578502058982849,
+      "sec": 465.3
+     },
+     {
+      "step": 300,
+      "lm": 2.990976095199585,
+      "sec": 497.9
+     }
+    ]
+   },
+   "eval": {
+    "engagement": {
+     "engaged": false,
+     "pass_F_sw": false,
+     "pass_F_noise": true,
+     "pass_rho28": true,
+     "F_sw": 0.019448819048702718,
+     "F_noise": 0.0,
+     "frac_small_w": 6.474532558058854e-05,
+     "rho28": 0.12431683391332626,
+     "rho_min28": 0.07027961015701294
+    },
+    "o2r_condition_ii": {
+     "guaranteed_by_construction": true,
+     "f": 0.07027961313724518,
+     "rho_min28": 0.07027961015701294,
+     "note": "condition (ii) is a construction guarantee under O2r; the real engagement test is (i), basin switching"
+    },
+    "capability_gate": {
+     "pass": false,
+     "mean_diff": 0.11573747396469117,
+     "margin": 0.01980262729617973
+    },
+    "training_failure_rule_5pct": false,
+    "nll_cood_mean": 3.631059070912803,
+    "nll_cood_minus_s0": 0.8071684110455397,
+    "gains": [
+     0.12431683391332626,
+     0.12439962476491928,
+     0.12406056374311447,
+     0.12403026223182678,
+     0.12377293407917023,
+     0.12368600070476532,
+     0.12357732653617859,
+     0.12361814081668854,
+     0.12364917248487473,
+     0.12364913523197174,
+     0.12383486330509186,
+     0.12406452745199203,
+     0.12440753728151321,
+     0.12560799717903137
+    ],
+    "write_norm_median": 250.93121337890625,
+    "ratio_median_by_layer": {
+     "28": 0.12431683391332626,
+     "29": 0.12439962476491928,
+     "30": 0.12406056374311447,
+     "31": 0.12403026223182678,
+     "32": 0.12377293407917023,
+     "33": 0.12368600070476532,
+     "34": 0.12357732653617859,
+     "35": 0.12361814081668854,
+     "36": 0.12364917248487473,
+     "37": 0.12364913523197174,
+     "38": 0.12383486330509186,
+     "39": 0.12406452745199203,
+     "40": 0.12440753728151321,
+     "41": 0.12560799717903137
+    },
+    "param_movement": {
+     "a": 1.9692511558532715,
+     "theta_mean": 0.30441999435424805,
+     "sustain": 0.877873420715332,
+     "V_norm": 0.9589303731918335
+    },
+    "passes": false
+   },
+   "checkpoint": "/Users/shahabanbarjafari/Desktop/MySandBox/llm-consciousness-markers/results/pilot_v12/checkpoints/P1_f0.0702796_s91.pt"
+  },
+  {
+   "f": 0.1054194152355194,
+   "gain_init": 0.2108388304710388,
+   "seed": 90,
+   "train": {
+    "steps": 300,
+    "seed": 90,
+    "lr_ign": null,
+    "train_seconds": 917.9215531349182,
+    "finite": true,
+    "log_tail": [
+     {
+      "step": 260,
+      "lm": 3.7070367336273193,
+      "sec": 792.4
+     },
+     {
+      "step": 280,
+      "lm": 2.7988312244415283,
+      "sec": 854.5
+     },
+     {
+      "step": 300,
+      "lm": 3.23951518535614,
+      "sec": 917.9
+     }
+    ]
+   },
+   "eval": {
+    "engagement": {
+     "engaged": false,
+     "pass_F_sw": false,
+     "pass_F_noise": true,
+     "pass_rho28": true,
+     "F_sw": 0.0,
+     "F_noise": 0.0,
+     "frac_small_w": 1.8300934971193784e-05,
+     "rho28": 0.18224895000457764,
+     "rho_min28": 0.07027961015701294
+    },
+    "o2r_condition_ii": {
+     "guaranteed_by_construction": true,
+     "f": 0.10541941225528717,
+     "rho_min28": 0.07027961015701294,
+     "note": "condition (ii) is a construction guarantee under O2r; the real engagement test is (i), basin switching"
+    },
+    "capability_gate": {
+     "pass": false,
+     "mean_diff": 0.4346037805080414,
+     "margin": 0.01980262729617973
+    },
+    "training_failure_rule_5pct": true,
+    "nll_cood_mean": 4.149523819365153,
+    "nll_cood_minus_s0": 1.3256331594978894,
+    "gains": [
+     0.18224895000457764,
+     0.18318337202072144,
+     0.18273358047008514,
+     0.1826530247926712,
+     0.18206574022769928,
+     0.18203213810920715,
+     0.1818188726902008,
+     0.1819497048854828,
+     0.18204985558986664,
+     0.18218141794204712,
+     0.18249459564685822,
+     0.18285205960273743,
+     0.18319928646087646,
+     0.18427130579948425
+    ],
+    "write_norm_median": 265.6144714355469,
+    "ratio_median_by_layer": {
+     "28": 0.18224895000457764,
+     "29": 0.18318337202072144,
+     "30": 0.18273358047008514,
+     "31": 0.1826530247926712,
+     "32": 0.18206574022769928,
+     "33": 0.18203213810920715,
+     "34": 0.1818188726902008,
+     "35": 0.1819497048854828,
+     "36": 0.18204985558986664,
+     "37": 0.18218141794204712,
+     "38": 0.18249459564685822,
+     "39": 0.18285205960273743,
+     "40": 0.18319928646087646,
+     "41": 0.18427130579948425
+    },
+    "param_movement": {
+     "a": 1.9836151599884033,
+     "theta_mean": 0.30286210775375366,
+     "sustain": 0.8789066076278687,
+     "V_norm": 0.699617862701416
+    },
+    "passes": false
+   },
+   "checkpoint": "/Users/shahabanbarjafari/Desktop/MySandBox/llm-consciousness-markers/results/pilot_v12/checkpoints/P1_f0.105419_s90.pt"
+  },
+  {
+   "f": 0.1054194152355194,
+   "gain_init": 0.2108388304710388,
+   "seed": 91,
+   "train": {
+    "steps": 300,
+    "seed": 91,
+    "lr_ign": null,
+    "train_seconds": 611.482500076294,
+    "finite": true,
+    "log_tail": [
+     {
+      "step": 260,
+      "lm": 3.2631239891052246,
+      "sec": 546.8
+     },
+     {
+      "step": 280,
+      "lm": 3.0476300716400146,
+      "sec": 579.5
+     },
+     {
+      "step": 300,
+      "lm": 3.326080560684204,
+      "sec": 611.5
+     }
+    ]
+   },
+   "eval": {
+    "engagement": {
+     "engaged": false,
+     "pass_F_sw": false,
+     "pass_F_noise": true,
+     "pass_rho28": true,
+     "F_sw": 7.874015718698502e-05,
+     "F_noise": 0.0,
+     "frac_small_w": 7.42802668537479e-05,
+     "rho28": 0.18323352932929993,
+     "rho_min28": 0.07027961015701294
+    },
+    "o2r_condition_ii": {
+     "guaranteed_by_construction": true,
+     "f": 0.10541941225528717,
+     "rho_min28": 0.07027961015701294,
+     "note": "condition (ii) is a construction guarantee under O2r; the real engagement test is (i), basin switching"
+    },
+    "capability_gate": {
+     "pass": false,
+     "mean_diff": 0.4340165853500366,
+     "margin": 0.01980262729617973
+    },
+    "training_failure_rule_5pct": true,
+    "nll_cood_mean": 4.303509252827342,
+    "nll_cood_minus_s0": 1.4796185929600787,
+    "gains": [
+     0.18323352932929993,
+     0.18461742997169495,
+     0.18346601724624634,
+     0.18311761319637299,
+     0.18260380625724792,
+     0.1825416088104248,
+     0.18231940269470215,
+     0.18243777751922607,
+     0.18254341185092926,
+     0.18266098201274872,
+     0.18298883736133575,
+     0.18339607119560242,
+     0.18386614322662354,
+     0.18511708080768585
+    ],
+    "write_norm_median": 253.12730407714844,
+    "ratio_median_by_layer": {
+     "28": 0.18323352932929993,
+     "29": 0.18461742997169495,
+     "30": 0.18346601724624634,
+     "31": 0.18311761319637299,
+     "32": 0.18260380625724792,
+     "33": 0.1825416088104248,
+     "34": 0.18231940269470215,
+     "35": 0.18243777751922607,
+     "36": 0.18254341185092926,
+     "37": 0.18266098201274872,
+     "38": 0.18298883736133575,
+     "39": 0.18339607119560242,
+     "40": 0.18386614322662354,
+     "41": 0.18511708080768585
+    },
+    "param_movement": {
+     "a": 1.9782192707061768,
+     "theta_mean": 0.3037562966346741,
+     "sustain": 0.8790814280509949,
+     "V_norm": 0.7443104386329651
+    },
+    "passes": false
+   },
+   "checkpoint": "/Users/shahabanbarjafari/Desktop/MySandBox/llm-consciousness-markers/results/pilot_v12/checkpoints/P1_f0.105419_s91.pt"
+  },
+  {
+   "f": 0.14055922031402587,
+   "gain_init": 0.28111844062805175,
+   "seed": 90,
+   "train": {
+    "steps": 300,
+    "seed": 90,
+    "lr_ign": null,
+    "train_seconds": 496.3734772205353,
+    "finite": true,
+    "log_tail": [
+     {
+      "step": 260,
+      "lm": 4.304491758346558,
+      "sec": 418.8
+     },
+     {
+      "step": 280,
+      "lm": 3.4013044834136963,
+      "sec": 448.2
+     },
+     {
+      "step": 300,
+      "lm": 3.7049180269241333,
+      "sec": 496.3
+     }
+    ]
+   },
+   "eval": {
+    "engagement": {
+     "engaged": false,
+     "pass_F_sw": false,
+     "pass_F_noise": true,
+     "pass_rho28": true,
+     "F_sw": 0.005984251946210861,
+     "F_noise": 0.0,
+     "frac_small_w": 3.491018702334259e-05,
+     "rho28": 0.23796012997627258,
+     "rho_min28": 0.07027961015701294
+    },
+    "o2r_condition_ii": {
+     "guaranteed_by_construction": true,
+     "f": 0.14055922627449036,
+     "rho_min28": 0.07027961015701294,
+     "note": "condition (ii) is a construction guarantee under O2r; the real engagement test is (i), basin switching"
+    },
+    "capability_gate": {
+     "pass": false,
+     "mean_diff": 0.8847013986110688,
+     "margin": 0.01980262729617973
+    },
+    "training_failure_rule_5pct": true,
+    "nll_cood_mean": 4.708830106549147,
+    "nll_cood_minus_s0": 1.8849394466818836,
+    "gains": [
+     0.23796012997627258,
+     0.24046576023101807,
+     0.23895181715488434,
+     0.2382737696170807,
+     0.23736077547073364,
+     0.23739856481552124,
+     0.2371312379837036,
+     0.23703789710998535,
+     0.2370925098657608,
+     0.23730483651161194,
+     0.23764783143997192,
+     0.23807552456855774,
+     0.23842841386795044,
+     0.2392578125
+    ],
+    "write_norm_median": 306.557373046875,
+    "ratio_median_by_layer": {
+     "28": 0.23796012997627258,
+     "29": 0.24046576023101807,
+     "30": 0.23895181715488434,
+     "31": 0.2382737696170807,
+     "32": 0.23736077547073364,
+     "33": 0.23739856481552124,
+     "34": 0.2371312379837036,
+     "35": 0.23703789710998535,
+     "36": 0.2370925098657608,
+     "37": 0.23730483651161194,
+     "38": 0.23764783143997192,
+     "39": 0.23807552456855774,
+     "40": 0.23842841386795044,
+     "41": 0.2392578125
+    },
+    "param_movement": {
+     "a": 2.0046987533569336,
+     "theta_mean": 0.30311116576194763,
+     "sustain": 0.8819977045059204,
+     "V_norm": 0.6694454550743103
+    },
+    "passes": false
+   },
+   "checkpoint": "/Users/shahabanbarjafari/Desktop/MySandBox/llm-consciousness-markers/results/pilot_v12/checkpoints/P1_f0.140559_s90.pt"
+  },
+  {
+   "f": 0.14055922031402587,
+   "gain_init": 0.28111844062805175,
+   "seed": 91,
+   "train": {
+    "steps": 300,
+    "seed": 91,
+    "lr_ign": null,
+    "train_seconds": 609.4130518436432,
+    "finite": true,
+    "log_tail": [
+     {
+      "step": 260,
+      "lm": 3.7984660863876343,
+      "sec": 523.4
+     },
+     {
+      "step": 280,
+      "lm": 3.678308129310608,
+      "sec": 572.3
+     },
+     {
+      "step": 300,
+      "lm": 3.8343591690063477,
+      "sec": 609.4
+     }
+    ]
+   },
+   "eval": {
+    "engagement": {
+     "engaged": false,
+     "pass_F_sw": false,
+     "pass_F_noise": true,
+     "pass_rho28": true,
+     "F_sw": 0.0,
+     "F_noise": 0.0,
+     "frac_small_w": 4.85974414186785e-05,
+     "rho28": 0.23942333459854126,
+     "rho_min28": 0.07027961015701294
+    },
+    "o2r_condition_ii": {
+     "guaranteed_by_construction": true,
+     "f": 0.14055922627449036,
+     "rho_min28": 0.07027961015701294,
+     "note": "condition (ii) is a construction guarantee under O2r; the real engagement test is (i), basin switching"
+    },
+    "capability_gate": {
+     "pass": false,
+     "mean_diff": 0.9653127276897431,
+     "margin": 0.01980262729617973
+    },
+    "training_failure_rule_5pct": true,
+    "nll_cood_mean": 5.027366710872185,
+    "nll_cood_minus_s0": 2.2034760510049214,
+    "gains": [
+     0.23942333459854126,
+     0.24276790022850037,
+     0.24111014604568481,
+     0.23991549015045166,
+     0.23908279836177826,
+     0.23893919587135315,
+     0.23854057490825653,
+     0.2384360283613205,
+     0.23853826522827148,
+     0.2388017773628235,
+     0.23920947313308716,
+     0.23970118165016174,
+     0.24016378819942474,
+     0.24118682742118835
+    ],
+    "write_norm_median": 265.03900146484375,
+    "ratio_median_by_layer": {
+     "28": 0.23942333459854126,
+     "29": 0.24276790022850037,
+     "30": 0.24111014604568481,
+     "31": 0.23991549015045166,
+     "32": 0.23908279836177826,
+     "33": 0.23893919587135315,
+     "34": 0.23854057490825653,
+     "35": 0.2384360283613205,
+     "36": 0.23853826522827148,
+     "37": 0.2388017773628235,
+     "38": 0.23920947313308716,
+     "39": 0.23970118165016174,
+     "40": 0.24016378819942474,
+     "41": 0.24118682742118835
+    },
+    "param_movement": {
+     "a": 1.9411507844924927,
+     "theta_mean": 0.30402040481567383,
+     "sustain": 0.8758525848388672,
+     "V_norm": 0.6579050421714783
+    },
+    "passes": false
+   },
+   "checkpoint": "/Users/shahabanbarjafari/Desktop/MySandBox/llm-consciousness-markers/results/pilot_v12/checkpoints/P1_f0.140559_s91.pt"
+  }
+ ],
+ "passed": {
+  "0.07027961015701294": [
+   false,
+   false
+  ],
+  "0.1054194152355194": [
+   false,
+   false
+  ],
+  "0.14055922031402587": [
+   false,
+   false
+  ]
+ },
+ "chosen_f": null,
+ "chosen_multiplier": null,
+ "f_effective": null,
+ "dry_run_fallback_used": false,
+ "f0_reference": [
+  {
+   "f": 0.0,
+   "gain_init": 0.14055922031402587,
+   "seed": 90,
+   "train": {
+    "steps": 300,
+    "seed": 90,
+    "lr_ign": null,
+    "train_seconds": 494.5590441226959,
+    "finite": true,
+    "log_tail": [
+     {
+      "step": 260,
+      "lm": 3.1961727142333984,
+      "sec": 437.9
+     },
+     {
+      "step": 280,
+      "lm": 2.268044948577881,
+      "sec": 466.4
+     },
+     {
+      "step": 300,
+      "lm": 2.8164117336273193,
+      "sec": 494.5
+     }
+    ]
+   },
+   "eval": {
+    "engagement": {
+     "engaged": false,
+     "pass_F_sw": false,
+     "pass_F_noise": true,
+     "pass_rho28": true,
+     "F_sw": 0.005984251946210861,
+     "F_noise": 0.0,
+     "frac_small_w": 0.0,
+     "rho28": 0.10922970622777939,
+     "rho_min28": 0.07027961015701294
+    },
+    "o2r_condition_ii": {
+     "guaranteed_by_construction": false,
+     "f": 0.0,
+     "rho_min28": 0.07027961015701294,
+     "note": "condition (ii) is a construction guarantee under O2r; the real engagement test is (i), basin switching"
+    },
+    "capability_gate": {
+     "pass": false,
+     "mean_diff": 0.04933458685874939,
+     "margin": 0.01980262729617973
+    },
+    "training_failure_rule_5pct": false,
+    "nll_cood_mean": 3.562927469974611,
+    "nll_cood_minus_s0": 0.7390368101073475,
+    "gains": [
+     0.10922970622777939,
+     0.10933240503072739,
+     0.10927111655473709,
+     0.10922734439373016,
+     0.10877061635255814,
+     0.10847117006778717,
+     0.10811673849821091,
+     0.10802385210990906,
+     0.10814390331506729,
+     0.10831782221794128,
+     0.10864925384521484,
+     0.1090974286198616,
+     0.10977160185575485,
+     0.11225581914186478
+    ],
+    "write_norm_median": 286.094482421875,
+    "ratio_median_by_layer": {
+     "28": 0.10922970622777939,
+     "29": 0.10933240503072739,
+     "30": 0.10927111655473709,
+     "31": 0.10922734439373016,
+     "32": 0.10877061635255814,
+     "33": 0.10847117006778717,
+     "34": 0.10811673849821091,
+     "35": 0.10802385210990906,
+     "36": 0.10814390331506729,
+     "37": 0.10831782221794128,
+     "38": 0.10864925384521484,
+     "39": 0.1090974286198616,
+     "40": 0.10977160185575485,
+     "41": 0.11225581914186478
+    },
+    "param_movement": {
+     "a": 1.9865920543670654,
+     "theta_mean": 0.305294930934906,
+     "sustain": 0.8795202970504761,
+     "V_norm": 0.6204432845115662
+    },
+    "passes": false
+   },
+   "checkpoint": "/Users/shahabanbarjafari/Desktop/MySandBox/llm-consciousness-markers/results/pilot_v12/checkpoints/P1_f0_s90.pt"
+  },
+  {
+   "f": 0.0,
+   "gain_init": 0.14055922031402587,
+   "seed": 91,
+   "train": {
+    "steps": 300,
+    "seed": 91,
+    "lr_ign": null,
+    "train_seconds": 548.4632709026337,
+    "finite": true,
+    "log_tail": [
+     {
+      "step": 260,
+      "lm": 2.8685758113861084,
+      "sec": 474.2
+     },
+     {
+      "step": 280,
+      "lm": 2.504339814186096,
+      "sec": 511.0
+     },
+     {
+      "step": 300,
+      "lm": 2.908509850502014,
+      "sec": 548.4
+     }
+    ]
+   },
+   "eval": {
+    "engagement": {
+     "engaged": false,
+     "pass_F_sw": false,
+     "pass_F_noise": true,
+     "pass_rho28": true,
+     "F_sw": 0.005984251946210861,
+     "F_noise": 0.0,
+     "frac_small_w": 1.9531249927240423e-05,
+     "rho28": 0.10905776172876358,
+     "rho_min28": 0.07027961015701294
+    },
+    "o2r_condition_ii": {
+     "guaranteed_by_construction": false,
+     "f": 0.0,
+     "rho_min28": 0.07027961015701294,
+     "note": "condition (ii) is a construction guarantee under O2r; the real engagement test is (i), basin switching"
+    },
+    "capability_gate": {
+     "pass": false,
+     "mean_diff": 0.04232795476913452,
+     "margin": 0.01980262729617973
+    },
+    "training_failure_rule_5pct": false,
+    "nll_cood_mean": 3.54548741259226,
+    "nll_cood_minus_s0": 0.7215967527249965,
+    "gains": [
+     0.10905776172876358,
+     0.10884574055671692,
+     0.10835985839366913,
+     0.1084338054060936,
+     0.1078479215502739,
+     0.10764244198799133,
+     0.10743850469589233,
+     0.10755784064531326,
+     0.10761213302612305,
+     0.10770874470472336,
+     0.10814101994037628,
+     0.10867463797330856,
+     0.10941275954246521,
+     0.11186173558235168
+    ],
+    "write_norm_median": 271.32647705078125,
+    "ratio_median_by_layer": {
+     "28": 0.10905776172876358,
+     "29": 0.10884574055671692,
+     "30": 0.10835985839366913,
+     "31": 0.1084338054060936,
+     "32": 0.1078479215502739,
+     "33": 0.10764244198799133,
+     "34": 0.10743850469589233,
+     "35": 0.10755784064531326,
+     "36": 0.10761213302612305,
+     "37": 0.10770874470472336,
+     "38": 0.10814101994037628,
+     "39": 0.10867463797330856,
+     "40": 0.10941275954246521,
+     "41": 0.11186173558235168
+    },
+    "param_movement": {
+     "a": 1.9903714656829834,
+     "theta_mean": 0.30531054735183716,
+     "sustain": 0.8800403475761414,
+     "V_norm": 0.7641221880912781
+    },
+    "passes": false
+   },
+   "checkpoint": "/Users/shahabanbarjafari/Desktop/MySandBox/llm-consciousness-markers/results/pilot_v12/checkpoints/P1_f0_s91.pt"
+  }
+ ],
+ "untrained_S1p_reference": {
+  "90": {
+   "F_sw": 0.0,
+   "F_noise": 0.0,
+   "frac_small_w": 3.075787390116602e-06
+  },
+  "91": {
+   "F_sw": 0.0,
+   "F_noise": 0.0,
+   "frac_small_w": 1.0303887756890618e-05
+  }
+ },
+ "step_cost_sfull_vs_s2": {
+  "n_steps": 20,
+  "sec_per_step": {
+   "S2": 3.0692713975906374,
+   "Sfull": 3.6763851046562195
+  },
+  "ratio_sfull_over_s2": 1.1978038525827868,
+  "flag_gt_2x": false,
+  "note": "S-full' pass 1 runs the whole network (R3 point 11); a flag means: tell the PI before the real runs"
+ },
+ "note": "no grid f engages the workspace in both seeds: H14/H15 'not testable: component not engaged by construction'; the item-7 arm is the remaining route; the grid is NOT widened (PI decision)"
+}

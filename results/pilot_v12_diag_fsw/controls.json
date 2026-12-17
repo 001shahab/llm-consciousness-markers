@@ -1,0 +1,57 @@
+{
+ "C1_known_switch": {
+  "F_sw": 0.5039370059967041,
+  "expected": 0.5039370078740157,
+  "H_pre_max": 0.0,
+  "H_post_min": 0.5,
+  "H_post_max": 0.5
+ },
+ "C2_no_switch": {
+  "F_sw": 0.0,
+  "expected": 0.0,
+  "H_max": 0.0
+ },
+ "C3_boundary_51": {
+  "F_sw": 0.0,
+  "expected": 0.0
+ },
+ "C3_boundary_52": {
+  "F_sw": 0.5039370059967041,
+  "expected": 0.5039370078740157
+ },
+ "C4_pos0_only": {
+  "F_sw": 0.0,
+  "expected": 0.0
+ },
+ "C5i_basin_switch_switching": {
+  "F_sw": 0.5039370059967041,
+  "F_noise": 0.0,
+  "frac_small_w": 0.0,
+  "frac_small_w_xp": 0.0,
+  "small_w_thr": 0.05,
+  "expected": {
+   "F_sw": 0.5039370078740157,
+   "F_noise": 0.0,
+   "frac_small_w": 0.0
+  }
+ },
+ "C5ii_basin_switch_stable": {
+  "F_sw": 0.0,
+  "F_noise": 0.0,
+  "frac_small_w": 0.0,
+  "frac_small_w_xp": 0.0,
+  "small_w_thr": 0.05,
+  "expected": {
+   "F_sw": 0.0,
+   "F_noise": 0.0,
+   "frac_small_w": 0.0
+  }
+ },
+ "C6_near_zero_units": {
+  "F_sw": 1.0,
+  "frac_small_w": 1.0,
+  "expected": "F_sw > 0.9, frac_small_w = 1.0"
+ },
+ "all_as_expected": true,
+ "written": "2026-12-17 13:43:24 EET"
+}

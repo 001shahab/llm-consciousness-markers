@@ -132,6 +132,10 @@ class V12Config:
     k_cap: int | None = None   # segment-break arm capacity operator (None = no limit)
     lesion_mon: str | None = None   # None, "maxsoftmax" (LES'), "shuffle" (LES-SHUF)
     shuf_seed: int = 0         # fixed permutation seed per instance for LES-SHUF
+    # R10 / P1b (docs/R10_P1b_PREREG.md): centre the candidate mixture before inp, u = inp(m - mu_hat). Default off:
+    # with centre_mixture=False no buffer is registered and the forward path is unchanged (bit-identical to before R10).
+    centre_mixture: bool = False
+    mix_beta: float = 0.01     # EMA weight on the new micro-batch
 
     @property
     def W(self):
@@ -190,6 +194,14 @@ class BuildV12(nn.Module):
             self.cand = nn.Linear(d, cfg.n_cand * m, bias=False)
             self.sal = nn.Linear(m, 1)
             self.inp = nn.Linear(m, W)
+            if cfg.centre_mixture:
+                # R10: detached causal EMA of m (training), replaced after training by the frozen fit-subset mean.
+                self.register_buffer("mix_mean", torch.zeros(cfg.m))
+                self.register_buffer("mix_count", torch.zeros((), dtype=torch.long))
+                self.register_buffer("mix_frozen", torch.zeros((), dtype=torch.bool))
+                self.register_buffer("mix_frozen_value", torch.zeros(cfg.m))
+                self._mix_pending = None      # detached mean of m of the current training micro-batch
+                self.mix_last_offset = None   # offset used by the last forward (for tests / logging)
             # A = a*I + U V^T. V starts at 0 so A(0) = a_init*I exactly; U random so V receives gradient.
             self.a = nn.Parameter(torch.tensor(float(cfg.a_init)))
             self.U = nn.Parameter(torch.randn(W, cfg.rank) * (0.1 / math.sqrt(W)))
@@ -235,6 +247,42 @@ class BuildV12(nn.Module):
 
     def A(self):
         return self.a * torch.eye(self.cfg.W, device=self.a.device) + self.U @ self.V.T
+
+    # ---------------- R10 / P1b: causal mixture centring (docs/R10_P1b_PREREG.md section 2) ----------------
+    def mix_offset(self, mix):
+        """Offset subtracted from the candidate mixture. Training: mu_hat_(k-1) (causal, zero for k = 1), and the detached mean
+        of this micro-batch is stored for the update after backward. Evaluation: the frozen refitted mu. No gradient flows."""
+        if self.training and not bool(self.mix_frozen):
+            c = int(self.mix_count)
+            off = torch.zeros_like(self.mix_mean) if c == 0 else self.mix_mean / (1.0 - (1.0 - self.cfg.mix_beta) ** c)
+            self._mix_pending = mix.detach()[:, 1:].reshape(-1, mix.shape[-1]).mean(0).float()
+        else:
+            if not bool(self.mix_frozen):
+                raise RuntimeError("R10: evaluation requires the frozen refitted mu (call freeze_mix first)")
+            off = self.mix_frozen_value
+        off = off.to(mix.dtype)
+        self.mix_last_offset = off.detach().clone()
+        return off
+
+    @torch.no_grad()
+    def mix_ema_update(self):
+        """One detached EMA update from the stored micro-batch mean; call once after each training micro-batch's backward."""
+        if not getattr(self.cfg, "centre_mixture", False) or self._mix_pending is None:
+            raise RuntimeError("R10: no pending micro-batch mean to update from")
+        if bool(self.mix_frozen):
+            raise RuntimeError("R10: mu is frozen; no EMA update allowed")
+        b = self.cfg.mix_beta
+        self.mix_mean.mul_(1.0 - b).add_(b * self._mix_pending.to(self.mix_mean.dtype))
+        self.mix_count.add_(1)
+        self._mix_pending = None
+        return int(self.mix_count)
+
+    @torch.no_grad()
+    def freeze_mix(self, mu):
+        """Replace the EMA by the refitted mu and freeze it (evaluation uses this fixed value)."""
+        self.mix_frozen_value.copy_(mu.detach().to(self.mix_frozen_value.dtype).reshape(-1))
+        self.mix_frozen.fill_(True)
+        self._mix_pending = None
 
     def clear(self):
         self.b = None; self.wstates = None; self.fb_src = None; self.diag = {}
@@ -311,7 +359,10 @@ class BuildV12(nn.Module):
         top = s.topk(cfg.k_sel, dim=-1).indices
         mask = torch.full_like(s, float("-inf")).scatter(-1, top, 0.0)
         a = torch.softmax(s + mask, dim=-1)
-        u = self.inp((a.unsqueeze(-1) * C).sum(-2))
+        mix = (a.unsqueeze(-1) * C).sum(-2)
+        if getattr(cfg, "centre_mixture", False):
+            mix = mix - self.mix_offset(mix)
+        u = self.inp(mix)
         linear = cfg.kind == "C10"
         carry = cfg.carry and not linear
         lam = torch.sigmoid(self.sustain_logit) if carry else torch.zeros((), device=x.device)
