@@ -1,0 +1,320 @@
+{
+ "tag": "pilot_v12",
+ "dry_run": false,
+ "written": "2026-12-17 10:01:04 EET",
+ "stage": "P0",
+ "seconds": 4650.152570962906,
+ "s0": {
+  "nll_ctext_mean": 2.488214703798294,
+  "nll_cood_mean": 2.8238906598672635
+ },
+ "wsm": {
+  "28": {
+   "layer": 28,
+   "U_l": 0.7027961015701294,
+   "E_l": 0.05,
+   "rho_min": 0.07027961015701294,
+   "binding": "qU",
+   "qU": 0.07027961015701294,
+   "E": 0.05,
+   "flag_factor_gt4": false,
+   "dnll_mean_by_rho": {
+    "0.01": -0.0004895922541618348,
+    "0.02": -0.00022392332553863525,
+    "0.05": 0.0007286471128463745,
+    "0.1": 0.003993258178234101,
+    "0.2": 0.018040046691894532,
+    "0.5": 0.14554383754730224
+   }
+  },
+  "12": {
+   "layer": 12,
+   "U_l": 0.4435198903083801,
+   "E_l": 0.01,
+   "rho_min": 0.044351989030838014,
+   "binding": "qU",
+   "qU": 0.044351989030838014,
+   "E": 0.01,
+   "flag_factor_gt4": true,
+   "dnll_mean_by_rho": {
+    "0.01": 0.007217530906200409,
+    "0.02": 0.037373052537441255,
+    "0.05": 0.6173832055926323,
+    "0.1": 1.1014348644018173,
+    "0.2": 1.8899897557497025,
+    "0.5": 3.0890053111314772
+   }
+  }
+ },
+ "rho_min28": 0.07027961015701294,
+ "rho_min12": 0.044351989030838014,
+ "o2r_floor_grid": {
+  "multipliers": [
+   1.0,
+   1.5,
+   2.0
+  ],
+  "f": [
+   0.07027961015701294,
+   0.1054194152355194,
+   0.14055922031402587
+  ],
+  "condition_ii": "construction guarantee for every grid f (f >= rho_min(28)); real test is (i)"
+ },
+ "concept_cosines": {
+  "14": {
+   "median": -0.07413461059331894,
+   "max": 0.5124403238296509,
+   "min": -0.4764593839645386
+  },
+  "28": {
+   "median": -0.054033391177654266,
+   "max": 0.6490861177444458,
+   "min": -0.7478440999984741
+  },
+  "35": {
+   "median": -0.06501080840826035,
+   "max": 0.4310134947299957,
+   "min": -0.4197807013988495
+  }
+ },
+ "m2": {
+  "summary": {
+   "n_curves": 480,
+   "gate_pass_rate": 0.9916666666666667
+  },
+  "n_items_with_P": 60,
+  "IQR_P": 0.046807685958987016,
+  "delta_P": {
+   "k": 0.5,
+   "delta_P": 0.023403842979493508
+  }
+ },
+ "m3": {
+  "R": [
+   0.0,
+   0.005810370325163082,
+   0.012808856537823095,
+   0.018826087454855662,
+   0.023850028689379986,
+   0.027870564453999293,
+   0.031697411641743486,
+   0.03496088692259405,
+   0.03708218710104823,
+   0.03801285957904181,
+   0.038184439956354226,
+   0.037381452366423006,
+   0.03561888417988603
+  ],
+  "R_sup": 0.03708218710104823,
+  "n_items": 60,
+  "f_mask": 0.5,
+  "by_f": {
+   "0.25": {
+    "s_star": 0.3736044604845987,
+    "unmasked_ci": [
+     0.007655720058461521,
+     0.01102994853976619
+    ],
+    "lag1_over_unmasked_mean": -0.9344019980124099,
+    "cond_i_above_floor": true,
+    "cond_ii_partial_masking": false,
+    "qualifies": false
+   },
+   "0.5": {
+    "s_star": 0.7381592584587026,
+    "unmasked_ci": [
+     0.014800147669681673,
+     0.02255175840556107
+    ],
+    "lag1_over_unmasked_mean": 0.8971245153239796,
+    "cond_i_above_floor": true,
+    "cond_ii_partial_masking": true,
+    "qualifies": true
+   },
+   "0.75": {
+    "s_star": 1.2463360524776539,
+    "unmasked_ci": [
+     0.022128460226875382,
+     0.03403840826250798
+    ],
+    "lag1_over_unmasked_mean": -6.392933040544205,
+    "cond_i_above_floor": true,
+    "cond_ii_partial_masking": false,
+    "qualifies": false
+   }
+  }
+ },
+ "phi_wms": {
+  "phi_s0": 0.3965375132931337,
+  "n_chunks": 100
+ },
+ "sesoi_6c": {
+  "P": {
+   "sigma": 0.034698062237944416,
+   "n": 100,
+   "delta_min": 0.01220382593997523,
+   "k": 0.5,
+   "sesoi": 0.017349031118972208,
+   "equivalence_preregistered": true
+  },
+  "M2_beta_norm": {
+   "sigma": 1.111092454350192,
+   "n": 100,
+   "delta_min": 0.3907877858747225,
+   "k": 0.5,
+   "sesoi": 0.555546227175096,
+   "equivalence_preregistered": true
+  },
+  "M2_delta_bic": {
+   "sigma": 6.42203283426752,
+   "n": 100,
+   "delta_min": 2.258724719344719,
+   "k": 0.5,
+   "sesoi": 3.21101641713376,
+   "equivalence_preregistered": true
+  },
+  "M3_masking_effect": {
+   "sigma": 0.01661740495701151,
+   "n": 120,
+   "delta_min": 0.005335355517156714,
+   "k": 0.5,
+   "sesoi": 0.008308702478505755,
+   "equivalence_preregistered": true
+  },
+  "M3_lag_dependence": {
+   "sigma": 0.011869814184509397,
+   "n": 120,
+   "delta_min": 0.0038110450314461438,
+   "k": 0.5,
+   "sesoi": 0.005934907092254698,
+   "equivalence_preregistered": true
+  },
+  "Phi_WMS": {
+   "sigma": 0.19198264264638062,
+   "n": 100,
+   "delta_min": 0.06752315844862275,
+   "k": 0.5,
+   "sesoi": 0.09599132132319031,
+   "equivalence_preregistered": true
+  }
+ },
+ "confirmatory_N": {
+  "M1p": 120,
+  "M2p": 100,
+  "M3p": 120,
+  "M5a": 120,
+  "M5b": 120,
+  "held_in": 100,
+  "held_ood": 100
+ },
+ "m1_null": {
+  "K_grid": [
+   16,
+   32,
+   64,
+   128
+  ],
+  "options": {
+   "A": {
+    "split_half_by_K": {
+     "16": 0.7752489331436699,
+     "32": 0.8353526177779319,
+     "64": 0.9202444614209321,
+     "128": 0.9309290953545233
+    },
+    "K": 64,
+    "median_z_S0": -1.1414615970217354,
+    "median_z_damaged": -7.115917495126981,
+    "paired_diff_ci": [
+     2.933525515201849,
+     6.1716333023937135
+    ],
+    "degenerate_null_frac": [
+     0.425,
+     0.0
+    ],
+    "valid": false
+   },
+   "B": {
+    "split_half_by_K": {
+     "16": 0.8985892691951897,
+     "32": 0.8373034227567069,
+     "64": 0.9366327474560592,
+     "128": 0.9421831637372803
+    },
+    "K": 64,
+    "median_z_S0": 0.17502703747393134,
+    "median_z_damaged": 0.6500452874040181,
+    "paired_diff_ci": [
+     -0.7131967923333931,
+     -0.3266975938664627
+    ],
+    "degenerate_null_frac": [
+     0.35,
+     0.0
+    ],
+    "valid": false
+   }
+  },
+  "choice": "descriptive_only",
+  "tau_primary": 1.5
+ },
+ "task_validity_8c": {
+  "8c1_mask_integrity": {
+   "n_items": 200,
+   "n_leaks": 0,
+   "worst_excess_rel_diff": 0.0,
+   "pass": true
+  },
+  "8c2_chance_baseline": {
+   "acc": 0.06,
+   "k": 12,
+   "n": 200,
+   "ci95": [
+    0.0346518499012715,
+    0.10193263530685089
+   ],
+   "pass": true
+  },
+  "8c3_task_solvable": {
+   "unmasked": {
+    "acc": 0.935,
+    "k": 187,
+    "n": 200,
+    "ci95": [
+     0.8919799625008207,
+     0.9616240123502404
+    ]
+   },
+   "masked": {
+    "acc": 0.06,
+    "k": 12,
+    "n": 200,
+    "ci95": [
+     0.0346518499012715,
+     0.10193263530685089
+    ]
+   },
+   "pass": true
+  },
+  "8c4_no_shortcuts": {
+   "cv_acc": 0.025,
+   "ci95": [
+    0.010724561470787711,
+    0.05717914415161715
+   ],
+   "chance": 0.0625,
+   "pass": false,
+   "answer_counts_min_max": [
+    12,
+    14
+   ]
+  },
+  "all_pass": false
+ },
+ "notes": [
+  "Per-unit definitions of the M2/M3 SESOI quantities are provisional until scripts/run_battery_v12.py exists.",
+  "8c.1 here runs on the dry-run toy or on real Gemma-4-E4B as the first P0 item (Claude 2026-12-16): shared-KV layers and the sliding/global split are where a dict mask could fail to apply."
+ ]
+}
