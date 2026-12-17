@@ -1,0 +1,57 @@
+{
+  "verdict": "PASS",
+  "elapsed_sec": 4.23,
+  "preflight_seed": 999,
+  "interpretive_rule": "Subjective experience: undetermined; current experiments test functional indicators only.",
+  "checks": {
+    "check3_exact_rule_balance": {
+      "pass": true,
+      "total_rules": 16,
+      "train_rules": 12,
+      "heldout_rules": 4
+    },
+    "check4_split_and_corruption_disjointness": {
+      "pass": true,
+      "rule_overlap": 0,
+      "corruption_overlap": 0,
+      "seed_disjoint": true
+    },
+    "check1_monitor_input_isolation": {
+      "pass": true,
+      "max_abs_diff": 0.0,
+      "signal_params": [
+        "m_post",
+        "w_post",
+        "w_prev",
+        "prototypes"
+      ]
+    },
+    "check2_no_prompt_length_timing_shortcut": {
+      "pass": true,
+      "seq_len": 5,
+      "visible_inputs_bit_identical": true
+    },
+    "check5_context_bypass": {
+      "pass": true,
+      "carry_cut_delayed_acc_L": 0.21799999475479126,
+      "carry_cut_delayed_acc_C": 0.23999999463558197,
+      "carry_cut_current_cue_acc_L": 1.0,
+      "carry_cut_current_cue_acc_C": 1.0
+    },
+    "check6_independent_sham_verification": {
+      "pass": true,
+      "max_norm_diff": 4.76837158203125e-07,
+      "max_ortho_proj": 1.0945481108137756e-06,
+      "probe_val_acc": 1.0,
+      "probe_sham_agree_intact": 1.0,
+      "probe_sham_orig_cue_acc": 1.0,
+      "probe_swap_donor_cue_acc": 1.0
+    },
+    "check7_a2_per_condition_budget_match": {
+      "pass": true,
+      "a3_requests": 500,
+      "a2_requests": 500,
+      "n_trials": 500
+    }
+  }
+}
