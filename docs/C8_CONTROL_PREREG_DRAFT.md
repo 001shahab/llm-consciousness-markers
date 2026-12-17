@@ -1,7 +1,8 @@
 # C8 control for the v1.0 H6 pass: pre-registration (DRAFT, NOT FROZEN, NOT RUN)
 
-> Status: **DRAFT, NOT FROZEN.** Nothing in this file has been run. No C8 build has been trained or evaluated for it.
+> Status: **DRAFT, NOT FROZEN, NOT RUN.** Nothing in this file has been run. No C8 build has been trained or evaluated for it.
 > Drafted 2026-12-17, about 20:45 EET (Europe/Tallinn), on branch v12-draft at 8d13bda, at Shahab Anbarjafari's (PI) delegation.
+> Revised 2026-12-17, about 21:05 EET, to incorporate Dot's review (21:00); still draft, unfrozen, not run.
 > It changes no existing document, script, result or manifest. The frozen v1.0/v1.1 files and docs/FREEZE_v1.0_PASSES.md
 > (tag v1.0-passes-frozen, commit 4d88759) are not edited. The frozen H6 numbers stay exactly as recorded.
 > Items marked **OPEN** are not defined by the repository and need Dot's review and Shahab's decision. Nothing marked OPEN is decided here.
@@ -48,24 +49,28 @@ the existing definitions and lists options, all OPEN.
   data only, as already specified", but no repository text specifies them for a C8 control).
 - Not allowed: the confirmatory stimulus set, the confirmatory OOD set, the v1.2 held-out (WikiText-103 test split).
 
-## 3. Options (all OPEN; none chosen)
+## 3. Options (none chosen; Dot's review assessment added)
 
 **Option A: H12 as the C8 control (as written in the v1.2 draft).**
 - Contrast S2 > C8 (with S2 > C9 and S2 > LES-R), fresh seeds {10..14}, fresh held-out text.
 - Needs new training of S2 and C8 and the v1.2 held-out data. Not runnable under the calibration-only constraint, and it is a
   v1.2 confirmatory hypothesis rather than a check of the frozen v1.0 numbers.
 - OPEN: whether H6's "pending C8" status is resolved only by H12.
+- **Dot's review (2026-12-17 21:00): Option A is the stronger prospective test** when it is eligible (fresh held-out text, fresh seeds, run as written).
 
 **Option B: calibration-only C8 check with newly trained builds.**
 - Train C8 (and S2, if not reused) with v1.2 pilot settings on calibration data; evaluate Phi_WMS on C-text [100,200) or on a
   pre-declared part of it. Seeds: OPEN (v1.2 pilot seeds {90, 91}, or v1.0 seeds {0, 1, 2}).
 - Compare Phi_WMS of the recurrence build against C8, with the 5b strength match.
+- **Dot's review (2026-12-17 21:00): Option B is at most an engineering pilot.** It cannot confirm or downgrade H6. Whatever its
+  result, H6 stays preliminary.
 - Limitation: different seeds, training length and evaluation text from v1.0, so it speaks to the mechanism, not to the frozen H6 numbers directly.
 
 **Option C: re-analysis on the existing H6 evaluation chunks.**
 - Train C8 with the v1.0 recipe and seeds {0, 1, 2} (train_build.py defaults, 1000 steps), evaluate Phi_WMS on validation [0,100)
   with the v1.0 M6 code, and compare with the frozen Sfull (and v1.0 S2, checkpoints present in checkpoints/gemma/).
 - Uses the v1.0 held-out chunks; see section 2. OPEN.
+- It re-uses data already seen in the v1.0 H6 analysis, so it is not prospective.
 
 ## 4. Analysis (common to any option, from existing definitions)
 
@@ -75,6 +80,11 @@ the existing definitions and lists options, all OPEN.
 - Reproduction check: the frozen Sfull and C1 Phi_WMS values are recomputed from the stored v1.0 states where the option uses
   the H6 chunks, and must match 0.420948 and 0.369502. A mismatch is reported as an implementation failure, not interpreted.
 
+**Assessment after Dot's review (2026-12-17 21:00).** Option A (H12 as written, prospective on fresh held-out text with fresh
+seeds) is the stronger prospective test when eligible. Option B (calibration-only check) is at most an engineering pilot and
+cannot confirm or downgrade H6. H6 stays preliminary until a valid prospective C8 test runs. No option is chosen here, and
+nothing runs without Shahab's go-ahead.
+
 ## 5. Predictions and outcomes for H6 (frozen numbers unchanged in every case)
 
 The frozen H6 values (Sfull 0.420948, C1 0.369502, +0.051446, CI [0.030077, 0.072533]) are never changed. Only the label
@@ -82,10 +92,14 @@ The frozen H6 values (Sfull 0.420948, C1 0.369502, +0.051446, CI [0.030077, 0.07
 
 | Outcome of the C8 control | Reading for H6 (proposal, OPEN) |
 |---|---|
-| The recurrence build has higher Phi_WMS than strength-matched C8 (CI above 0, same direction in every seed) | Consistent with recurrence, not adapter placement, driving the H6 effect. H6 **stays a pass**; it may be recorded as "C8 control run: placement explanation not supported". Whether this counts as "confirmed" is OPEN, because C8 tests placement, and the H6 contrast itself (Sfull > C1) is unchanged. |
-| The recurrence build is not above C8 | The H6 effect is consistent with adapter placement at layer 12. H6 is **downgraded**: still a recorded pass against C1, but reported as "explained by adapter placement" (v1.2 draft l.133-134 wording). |
+| The recurrence build has higher Phi_WMS than strength-matched C8 (CI above 0, same direction in every seed), in a valid prospective test (Option A when eligible) | Consistent with recurrence, not adapter placement, driving the H6 effect. H6 **stays a pass**; it may be recorded as "C8 control run: placement explanation not supported". Whether this counts as "confirmed" is OPEN, because C8 tests placement, and the H6 contrast itself (Sfull > C1) is unchanged. |
+| The recurrence build is significantly **below** C8, or the pre-declared directional test fails in the placement direction, in a valid prospective test | The H6 effect is consistent with adapter placement at layer 12. H6 is **downgraded**: still a recorded pass against C1, but reported as "explained by adapter placement" (v1.2 draft l.133-134 wording). Only a valid prospective test can downgrade H6; Option B cannot. |
+| The S2-C8 contrast is **nonsignificant** (CI includes 0) | **Inconclusive.** A nonsignificant S2-C8 contrast does **not** establish the placement explanation: absence of a significant difference is not proof of equivalence and not proof that placement explains H6. H6 **stays preliminary**. An equivalence reading would need a pre-justified margin fixed before any data. |
 | C8 not strength-matchable, or implementation check fails | Inconclusive. H6 **stays preliminary**. |
 | Mixed across seeds | Reported as mixed. Proposal: H6 stays preliminary. OPEN. |
+| Option B (calibration-only engineering pilot), any result | Engineering information only. Cannot confirm or downgrade H6. H6 **stays preliminary**. |
+
+In every case, H6 stays preliminary until a valid prospective C8 test runs.
 
 No outcome is a consciousness signature. H6 is a functional integration proxy.
 
@@ -99,7 +113,13 @@ No outcome is a consciousness signature. H6 is a functional integration proxy.
 
 ## 7. Open items for Dot
 
-1. Which option (A, B or C) is "the C8 control" that H6 is pending on.
+**Settled by Dot's review (2026-12-17 21:00):** Option A is the stronger prospective test when eligible; Option B is at most an
+engineering pilot; H6 stays preliminary until a valid prospective C8 test runs; a nonsignificant S2-C8 contrast is inconclusive and
+does not establish the placement explanation.
+
+**Remaining:**
+
+1. Which option (A, B or C) is "the C8 control" that H6 is pending on (Dot: A is the stronger prospective test when eligible).
 2. Contrast: S2 vs C8 (as H12) or Sfull vs C8.
 3. Data: C-text calibration chunks, or the existing H6 eval chunks [0,100).
 4. Seeds and training recipe for C8.
