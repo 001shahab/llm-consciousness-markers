@@ -145,6 +145,39 @@ Decided by Claude (reviewing for the PI, under the authority given on 2026-12-15
 
 ---
 
+## Revision note R4 (2026-12-17, about 06:00 EET, Europe/Tallinn): LES-SHUF over the full held-out set (open point 22), instance-order seed, battery runner. Still DRAFT, NOT FROZEN.
+
+Written after R5 at the PI's request; numbered R4 because R4 had been left unwritten. Nothing was run on Gemma or on confirmatory or held-out data; the runner was exercised only in --dry-run on the tiny random CPU model.
+
+* **LES-SHUF permutation (resolves open point 22).** For each LES-SHUF instance the runner first computes the monitor's external inputs
+  (gelu(mon_in(rms(h_L_mon))), max-softmax, normalised entropy; for S-full' from pass 1) for **every** chunk of the evaluation set, one chunk per
+  call and with the lesion off. It then draws, **for every position, an independent derangement of all chunks of the set** (no chunk keeps its own
+  row; each position's column is a permutation of the chunks), and runs the set again with these shuffled inputs injected into the monitor.
+  The permutation is over the full set, never over a mini-batch (a batch of 2 could only swap the pair). In S-full' only the monitor's external
+  inputs are shuffled; the workspace-state input stays the system's own (R3). The permutation seed is fixed per instance:
+  LES_SHUF_BASE_SEED 20261217 + the instance's index in the canonical instance list. The runner records the seed, the number of chunks, the number
+  of fixed points (must be 0) and whether every position's column is a permutation. The in-system shuffle of build_v12 is unchanged; the runner
+  replaces the monitor inputs at evaluation time only.
+* **Instance-order seed (A5).** The battery instances run in an order randomised by numpy.random.default_rng(INSTANCE_ORDER_SEED).shuffle with
+  **INSTANCE_ORDER_SEED = 20261217**, declared as a constant in scripts/run_battery_v12.py and recorded here before freeze. The order is written to
+  the run manifest; a resume reuses the manifest's order.
+* **A5 implemented in scripts/run_battery_v12.py.** Each instance runs in a fresh subprocess launched by the parent orchestrator (fallback
+  --in-process: drop the system and model, gc.collect(), torch.mps.empty_cache(), reload for the next instance). Per instance the manifest logs wall
+  time, peak RSS, MPS allocated and driver memory, child pid and exit code. Completed instances are skipped on resume; SIGTERM stops the running
+  child, leaves no partial output (atomic writes) and marks the manifest interrupted. Non-CPU devices need --device and --allow-gpu. Confirmatory
+  inputs need --confirmatory and a frozen protocol; the protocol is not frozen, so this is refused.
+* **Instance list (draft section 6).** S0; trained S2 and C8 with seeds {10-14}; S1', S3', S4', S-full', C1, C10 and the M5a post-hoc predictor P4
+  with seeds {10-12}; test-time variants C9 and S2 with LES-R (seeds of S2), S-full' with LES-R / LES' / LES-SHUF / C11 / broadcast-off, S3' with
+  LES' / LES-SHUF, S1' with C11 / broadcast-off, and C5' (8-bit S-full'): 72 instances. No v1.2 training script exists yet, so checkpoints are read
+  from checkpoints/gemma_v12/<kind>_s<seed>_final.pt; a missing checkpoint stops the instance unless --allow-untrained (code checks only).
+* **Measures in the runner (draft, to be reviewed before freeze):** held pass in-domain and out-of-domain (NLL, type-2 AUROC and meta-d' with the
+  system's confidence and with the final-output max-softmax, Phi_WMS), M2' broadcast-on vs broadcast-off with the bounded persistence P, M3' window
+  readout, M5a, M5b (accuracy, d', c) and exploratory M1'. Calibration-fixed values (floor f, C8 kappa, M3' s*) are inputs (--pilot-constants).
+  Choices not fixed by the drafts, listed for review: M2' uses the first 3 concepts of the pool of 8; M5 injections use strength 2.0; the M1'
+  implementation here uses 2 real and 8 null random directions and is exploratory; the 2AFC distractors follow the v1.0 recipe with seed 123.
+
+---
+
 ## Revision note R5 (2026-12-17, about 05:30 EET, Europe/Tallinn): amendments A1-A5 adopted, lessons from v1.1. Still DRAFT, NOT FROZEN.
 
 Amendments proposed by Claude (reviewing for the PI, 2026-12-17) and adopted on 17 Dec 2026, before any v1.2 data exist. There is no R4.
@@ -708,7 +741,7 @@ least-assumption option, and each is open for the PI/Claude):
     over the 4 directions, z is computed per alpha against the K null draws and averaged over alpha {1, 2}.
 20. **[resolved, R3]** **Pilot capability gate and the 5% failure rule are computed on C-text** (validation 100-199), not on v1.0's val[0:64].
 21. **[resolved, R3]** **Arm default-capacity rule (8d) is applied to arm B** (chosen floor); arm A (f = 0, g(0) = 2 x chosen f) is reported descriptively.
-22. **[open, R3]** **LES-SHUF over the full held-out set:** the permutation across chunks must run over all evaluation chunks, so the future run_battery_v12.py
+22. **[resolved, R4: full-set permutation in run_battery_v12.py]** **LES-SHUF over the full held-out set:** the permutation across chunks must run over all evaluation chunks, so the future run_battery_v12.py
     computes the monitor inputs of every chunk before permuting (the in-system shuffle in build_v12 permutes the chunks of one call, which for a
     mini-batch of 2 is only a pair swap, and refuses a single chunk).
 

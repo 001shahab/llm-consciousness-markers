@@ -28,6 +28,10 @@
 > LES-SHUF permutes across chunks at the same position (4.3); the primary type-2 comparison in S-full' is against the system's own
 > final-output max-softmax (4.3, H16); S4' keeps the v1.0 plain gain (4.4); no equivalence claim for workspace occupancy (4.2).
 > Each marked "(R3)". Still DRAFT, NOT FROZEN.
+>
+> Revised 2026-12-17, about 06:00 EET, for revision R4 of CALIBRATION_PILOT_v1.2.md: LES-SHUF permutes over the full evaluation set of chunks
+> (monitor inputs of all chunks computed first, then a per-position derangement over all chunks; 4.3), and the battery instance order uses the fixed
+> seed 20261217 (new section 12). Implemented in scripts/run_battery_v12.py (A5: fresh subprocess per instance). Still DRAFT, NOT FROZEN.
 
 **Framing (unchanged from v1.0).** Engineering and measurement only. v1.2 looks for pre-specified *functional
 signatures* associated with theories of consciousness, measured inside the network against matched controls and
@@ -394,4 +398,17 @@ listed, not touched. No S5 result is used or interpreted here.
 * Self-reports are never used as evidence of experience.
 
 ---
+## 12. Battery runner: LES-SHUF over the full set and instance order (R4, 2026-12-17)
+
+* **LES-SHUF (4.3, open point 22 of the pilot plan).** The runner computes the monitor's external inputs for every chunk of the evaluation set
+  first, then draws for every position an independent derangement of all chunks of that set (permute across chunks at the same position), and
+  evaluates with the shuffled inputs. The permutation is never drawn within a mini-batch. Seed per instance: 20261217 + the instance's index in the
+  canonical instance list. For LES-SHUF instances the shuffled held pass is the instance's output; the intact pass is kept as held_in_intact.
+* **Instance order (A5).** Instances run in an order randomised with the fixed seed **20261217** (numpy Generator), fixed before freeze and written
+  to the run manifest. Each instance runs in a fresh subprocess; per-instance wall time, peak RSS and MPS memory are logged; resume skips completed
+  instances; SIGTERM leaves no partial output.
+* The runner refuses confirmatory inputs unless --confirmatory is given and this protocol is marked frozen. It is not frozen.
+
+---
+
 *DRAFT, NOT FROZEN. Material for the PI's own paper writing. Not part of any frozen protocol.*
