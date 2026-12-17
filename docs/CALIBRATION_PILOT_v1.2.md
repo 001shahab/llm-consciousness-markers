@@ -283,6 +283,42 @@ Count: 1 + 31 trained + 40 test-time variants = 72. The 31 checkpoints come from
 
 ---
 
+## Revision note R7 (2026-12-17, about 08:35 EET, Europe/Tallinn): pilot deviation, speed-only compiled LZ76 for v1.2 code paths; P0 progress logging. Still DRAFT, NOT FROZEN.
+
+**What happened.** The first real-model P0 run (`.venv/bin/python -u scripts/pilot_v12.py --stages P0 --device mps --allow-gpu`,
+PID 73057) started 2026-12-17 06:17 EET. Its log showed only numpy slogdet RuntimeWarnings (last log write 06:39 EET) and it saved
+nothing, because P0 writes `P0_s0_calibration.json` only at the end. At about 07:40 EET, after about 83 min at ~100% of one CPU core,
+a `sample` of the process showed the main thread entirely in the Python interpreter loop. The cause was the M1' null step
+(`m1_options` / `m1_null_rows`): every PCI value runs the pure-Python LZ76 of the frozen `src/lcm/metrics/lz.py` on
+31 layers x 16 channels = 496 sources and about 23-29 response positions (calibration stimuli 34-44 tokens), i.e. sequences of about
+11k-14k bits. Measured on the Mac: about 1.7-1.9 s per PCI call at 26 positions (1.3-3.1 s over 23-29). P0 evaluates about
+60 items x 2 systems (S0, damaged S0) x 2 alphas x (4 + 128 + 4 + 128) responses x 3 taus = 190,080 LZ evaluations, fewer only when
+p_sig < 0.01. Estimated P0 time: about 60-90 h, against the planned 20-80 min for M1' (plan section 9, from the v1.0 rate of
+0.16 s per perturbed vector; v1.0 stimuli had median 24.5 tokens). The run was stopped with SIGTERM at 07:47 EET after about 89.5 min
+(67 min CPU); PID 73057 and its `/usr/bin/time` parent 73055 exited, and no P0 output had been written.
+
+**Change (speed only).** New module `src/lcm/metrics/lz_v12.py`: `lz76_fast` is an exact C port of the frozen Kaspar-Schuster loop
+(compiled with the system C compiler into a cache directory at first use, loaded via ctypes), with the pure-Python `lz76` kept as the
+reference and used as fallback if compilation is unavailable. `normalized_lz_fast`, `pci_from_binary_fast` and `pci_from_z_fast` repeat
+the frozen functions line for line and only call `lz76_fast`. `scripts/pilot_v12.py` and `scripts/run_battery_v12.py` (both v1.2 draft
+files) now import `pci_from_z_fast as pci_from_z`. The frozen `src/lcm/metrics/lz.py` is unchanged (SHA-256
+e9490d5ac2087cb3a42f7600fe74f97a78633b989468bb7e6dbd37fbaa105290, as in MANIFEST.json), and so are pci.py and all other v1.0/v1.1 files.
+numba was not installed: it was compatible (dry run would add only numba 0.68.1 and llvmlite 0.50.0, numpy 2.5.5 unchanged), but the C
+port needs no new package.
+
+**Equivalence.** `tests/test_lz_v12.py`: identical integers against the reference on sequences of lengths 0-299 plus 30 random lengths up
+to 14,000 and edge cases (empty, length 1 and 2, all zeros, all ones, alternating, long runs ending in the other bit); identical PCI
+(exact equality) on 30 calibration-shaped 496 x 23-29 binary matrices and the matching Z at taus 1.5, 2.0, 3.0; fallback path identical;
+known v1.0 test values reproduced. Measured speed: about 1.06 s -> 0.0066 s per PCI call on 496 x 26 matrices (about 160x).
+A dry-run P0 on the toy CPU model gave identical `P0_s0_calibration.json` contents with the fast and the reference LZ (fields
+`written` and `seconds` excluded). Full test suite: 160 passed. No v1.0 PCI input (Z matrix) is stored in the repo, so a direct
+re-check on v1.0 results was not possible without rerunning v1.0 forwards; the known-value tests and the matrix checks stand in for it.
+
+**Progress logging.** P0 now prints flushed, timestamped lines at each sub-step and every 5 items of the M1' null rows. Logging only.
+
+**Consequence.** P0 is rerun from scratch on the real model with the same command and settings. No threshold, rule, grid or
+data-dependent decision changed. Calibration data only.
+
 ## 0. What this pilot may and may not do
 
 **May:** run S0 (the frozen base, no adapter) and S0 with test-time hooks on the **calibration split**; run short pilot

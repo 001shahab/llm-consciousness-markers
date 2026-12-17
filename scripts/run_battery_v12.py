@@ -780,7 +780,8 @@ def m5b(env, sysm):
 @torch.no_grad()
 def m1p(env, sysm):
     from lcm.hooks import add_vector
-    from lcm.metrics.pci import random_channels, response_z, pci_from_z
+    from lcm.metrics.pci import random_channels, response_z
+    from lcm.metrics.lz_v12 import pci_from_z_fast as pci_from_z  # R7: speed-only, identical outputs
     L = env.L_pulse
     Q = random_channels(env.d, 16, seed=1234)
     rows = []

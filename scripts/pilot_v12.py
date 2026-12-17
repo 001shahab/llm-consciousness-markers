@@ -41,7 +41,8 @@ from lcm.architectures.build_v12 import (make_build_v12, SystemV12, n_params, co
 from lcm.architectures.build import local_window_mask  # noqa: E402
 from lcm import engagement_v12 as eg  # noqa: E402
 from lcm.hooks import find_decoder_layers, add_vector  # noqa: E402
-from lcm.metrics.pci import random_channels, response_z, pci_from_z, rms_normalize  # noqa: E402
+from lcm.metrics.pci import random_channels, response_z, rms_normalize  # noqa: E402
+from lcm.metrics.lz_v12 import pci_from_z_fast as pci_from_z  # noqa: E402  R7: speed-only, identical outputs
 from lcm.metrics.ignition import fit_ignition_curve  # noqa: E402
 
 # ------------------------------------------------------------------ approved settings (R1 + R2)
@@ -654,7 +655,10 @@ def m1_null_rows(ctx, sysm, K_max, mask=None, pcs=None):
     L = ctx.L_pulse
     Q = random_channels(ctx.d, 16, seed=1234)
     rows = []
+    _t_rows = time.time()
     for ii, st in enumerate(ctx.cstim):
+        if ii % 5 == 0 or ii + 1 == len(ctx.cstim):
+            _prog(f"P0 M1' null rows ({'damaged S0' if mask is not None else 'S0'}): item {ii + 1}/{len(ctx.cstim)}, {time.time() - _t_rows:.0f}s")
         x = ctx.tens([ctx.ids(st["text"])]); T = x.shape[1]; p = max(2, T // 3)
         Ls = list(range(L, ctx.NL))
         st0, _ = capture(ctx, sysm, x, Ls, mask)
@@ -854,17 +858,29 @@ def task_validity(ctx):
             "all_pass": bool(r1["pass"] and r2["pass"] and r3["pass"] and r4["pass"])}
 
 
+def _prog(msg):
+    """R7 progress logging only: prints a timestamped line, flushed. Changes no computation."""
+    print(f"[pilot {time.strftime('%H:%M:%S')}] {msg}", flush=True)
+
+
 # ------------------------------------------------------------------ stage P0
 def stage_p0(ctx):
     t0 = time.time()
+    _prog("P0 start")
     s0 = s0_reference(ctx)
+    _prog("P0 s0_reference done")
     wsm = {str(ctx.roles["L_b"]): wsm_site(ctx, ctx.roles["L_b"]), str(ctx.roles["L_lo"]): wsm_site(ctx, ctx.roles["L_lo"])}
     rho28 = wsm[str(ctx.roles["L_b"])]["rho_min"]
+    _prog("P0 wsm done")
     _, cos = concept_vectors(ctx)
+    _prog("P0 concept_vectors done")
     m2_items, m2_summ = m2_s0(ctx)
+    _prog("P0 m2_s0 done")
     P = np.array([r["P"] for r in m2_items if r["P"] is not None], float)
     m3 = m3_mask_rule_s0(ctx)
+    _prog("P0 m3 mask rule done")
     phi = phi_jackknife_s0(ctx)
+    _prog("P0 phi jackknife done")
     sig = {}
     sig["P"] = iqr(P) / 1.349
     sig["M2_beta_norm"] = iqr([r["beta_norm"] for r in m2_items if r["beta_norm"] is not None]) / 1.349
@@ -879,7 +895,9 @@ def stage_p0(ctx):
     table = {k: sesoi(v, n_of[k]) for k, v in sig.items() if np.isfinite(v)}
     dP = delta_p_rule(iqr(P), delta_min(sig["P"], CONF_N["M2p"])) if np.isfinite(sig["P"]) else {"k": None, "delta_P": None}
     m1 = m1_options(ctx)
+    _prog("P0 m1 null options done")
     tv = task_validity(ctx)
+    _prog(f"P0 task validity done, stage {time.time() - t0:.1f}s")
     return ctx.save("P0_s0_calibration", {
         "stage": "P0", "seconds": time.time() - t0,
         "s0": {"nll_ctext_mean": float(s0["nll_ctext"].mean()), "nll_cood_mean": float(s0["nll_cood"].mean())},
