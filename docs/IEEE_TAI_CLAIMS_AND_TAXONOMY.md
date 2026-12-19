@@ -1,6 +1,6 @@
 # IEEE Transactions on Artificial Intelligence (IEEE TAI) — Claims, Conditional Taxonomy, and Empirical Ledger
 
-**Document Status:** Working manuscript framing & verified empirical ledger (Pillars 1–3 and `v3.1` confirmatory follow-ups complete)  
+**Document Status:** Working manuscript framing & verified empirical ledger (Pillars 1–3 `v3.1` confirmatory follow-ups, and `v3.2` matched-supervision study complete)  
 **Repository:** `llm-consciousness-markers` (`git rev-parse HEAD`: `55294906fdfdc372cfb4ba8ebe41f986a7345ba8`)  
 **Date:** 2026-12-19 (Europe/Tallinn, EET / UTC+2)  
 **Target Venue:** *IEEE Transactions on Artificial Intelligence* (IEEE TAI)
@@ -209,6 +209,82 @@ It must also report predicted-state evaluation separately from any oracle replay
 
 ---
 
+## 6A. Matched State-Supervision & Compute Study `v3.2` (Seeds 500–504)
+
+**Design.** Prereg `docs/V3_2_MATCHED_SUPERVISION_PREREG.md` (SHA-256 `879cc6ede993fcedc202fef588962c8ad69e3bd3dd4fb749428e3bb2b0637b57`); executed script `scripts/run_v3_2_matched_supervision.py` (`210d839bad031b41293e364db7a1d36aba74190e625ffe3639c59ba25464025a`); results `results/v3_2_matched_supervision/summary.json` (`51c086c77311067de01db2407fb92f479853da60ed46d38a2d98f232e81c0ca2`). Anchored to `HEAD` `15f7f900`; fresh seeds 500–504; 1,800 steps, batch 128, lr 3e-3; 512 evaluation episodes per cell; MPS wall time 1,592.6 s. All four arms receive the **same** 4-field state targets (auxiliary state loss weight 1.0), meeting the §6.6 requirement on state targets. Teacher-forced exposure is varied explicitly (`ws_tf` vs `ws_notf`). Compute is instrumented but **not** matched (§6A.7).
+
+#### Table 6A.1: Parameters and Compute
+
+| Arm | Params | Δ vs CoT | Single-pass MACs (T=6) | FLOPs vs CoT | MPS train s/seed |
+|---|---:|---:|---:|---:|---:|
+| `T_ws_sup_tf` | 167,844 | −0.105% | 15,124,768 | 0.397× | 57.9 |
+| `T_ws_sup_notf` | 167,796 | −0.134% | 16,273,696 | 0.427× | 57.7 |
+| `T_causal_cot_matched` | 168,021 | 0.000% | 38,090,560 | 1.000× | 117.8 |
+| `T_causal_sup_noscrat` | 167,948 | −0.043% | 29,892,224 | 0.785× | 76.2 |
+
+#### Table 6A.2: Primary Predicted-State Accuracy (teacher forcing disabled at evaluation; mean ± SD)
+
+| Arm | T6_fam | T6_unseen | T10_fam | T10_unseen |
+|---|---|---|---|---|
+| `T_ws_sup_tf` | 1.0000 ± 0.0000 | 0.6277 ± 0.0808 | 1.0000 ± 0.0000 | 0.6223 ± 0.0917 |
+| `T_ws_sup_notf` | 0.9998 ± 0.0003 | 0.3905 ± 0.0811 | 0.9838 ± 0.0122 | 0.3804 ± 0.0867 |
+| `T_causal_cot_matched` | 0.6423 ± 0.3093 | 0.6402 ± 0.2994 | 0.5118 ± 0.2064 | 0.5092 ± 0.2084 |
+| `T_causal_sup_noscrat` | 0.4733 ± 0.2132 | 0.2648 ± 0.0427 | 0.4056 ± 0.1611 | 0.2559 ± 0.0299 |
+
+Full-episode success (T6_fam / T6_unseen / T10_fam / T10_unseen): `ws_tf` 1.0000 / 0.4566 / 1.0000 / 0.4500; `ws_notf` 0.9988 / 0.1078 / 0.9070 / 0.0781; `cot_matched` 0.3703 / 0.3676 / 0.0180 / 0.0223; `noscrat` 0.1129 / 0.0035 / 0.0152 / 0.0000. 4-field state exact accuracy: `ws_tf` 1.0000 / 0.4528 / 1.0000 / 0.4497; `ws_notf` 0.9938 / 0.0702 / 0.9024 / 0.0697; `cot_matched` 0.8313 / 0.7934 / 0.6968 / 0.6690; `noscrat` 0.6638 / 0.2028 / 0.5346 / 0.1394. CoT outcomes are bimodal across seeds (high SD); this is reported, not filtered.
+
+#### Table 6A.3: Diagnostic Only — Oracle State Replay vs Predicted State (paired, same 512 episodes/cell)
+
+Oracle replay substitutes true state tokens. It is **not** a primary outcome; every verdict below uses predicted-state evaluation only.
+
+| Cell | `ws_tf` pred → oracle, gap [95% CI] (seeds) | `cot_matched` pred → oracle, gap [95% CI] (seeds) |
+|---|---|---|
+| T6_fam | 1.0000 → 1.0000, +0.0000 [0.0000, 0.0000] (0/5) | 0.6423 → 0.6476, +0.0052 [0.0013, 0.0095] (3/5) |
+| T6_unseen | 0.6277 → 0.9996, +0.3720 [0.3584, 0.3858] (5/5) | 0.6402 → 0.6558, +0.0156 [0.0105, 0.0210] (4/5) |
+| T10_fam | 1.0000 → 1.0000, +0.0000 [0.0000, 0.0000] (0/5) | 0.5118 → 0.5306, +0.0188 [0.0149, 0.0230] (5/5) |
+| T10_unseen | 0.6223 → 1.0000, +0.3777 [0.3636, 0.3913] (5/5) | 0.5092 → 0.5375, +0.0283 [0.0235, 0.0331] (4/5) |
+
+Descriptive reading: `ws_tf`'s unseen-pair deficit lies in state estimation, not in its executive/policy dynamics. CoT's ceiling is not explained by exposure bias (gaps ≤ 0.028).
+
+#### Table 6A.4: Primary Contrasts (Δ [95% CI], B = 2,000 bootstrap, Holm-adjusted; seeds favoring first arm; PASS requires 5/5 seeds and Holm p < 0.05)
+
+| Cell | cot − noscrat | ws_tf − cot | ws_notf − cot | ws_tf − ws_notf |
+|---|---|---|---|---|
+| T6_fam | +0.1691 [0.1585, 0.1795], Holm p = 0.0020, 3/5 | +0.3577 [0.3508, 0.3649], Holm p = 0.0020, 4/5 | +0.3574 [0.3505, 0.3648], Holm p = 0.0020, 4/5 | +0.0002 [0.0000, 0.0005], Holm p = 0.0450, 2/5 |
+| T6_unseen | +0.3754 [0.3648, 0.3868], Holm p = 0.0020, 5/5 (PASS) | -0.0125 [-0.0286, 0.0033], Holm p = 1.0000, 3/5 | -0.2497 [-0.2633, -0.2365], Holm p = 1.0000, 2/5 | +0.2372 [0.2189, 0.2558], Holm p = 0.0020, 5/5 (PASS) |
+| T10_fam | +0.1061 [0.0979, 0.1146], Holm p = 0.0020, 3/5 | +0.4882 [0.4822, 0.4939], Holm p = 0.0020, 5/5 (PASS) | +0.4720 [0.4659, 0.4780], Holm p = 0.0020, 5/5 (PASS) | +0.0162 [0.0141, 0.0184], Holm p = 0.0020, 5/5 (PASS) |
+| T10_unseen | +0.2534 [0.2449, 0.2619], Holm p = 0.0020, 5/5 (PASS) | +0.1131 [0.0982, 0.1278], Holm p = 0.0020, 3/5 | -0.1289 [-0.1415, -0.1163], Holm p = 1.0000, 2/5 | +0.2419 [0.2241, 0.2587], Holm p = 0.0020, 5/5 (PASS) |
+
+Secondary contrasts (raw p = 0.0005, 5/5 seeds each), `ws_tf − noscrat` / `ws_notf − noscrat`: T6_fam +0.5267 / +0.5265; T6_unseen +0.3629 / +0.1257; T10_fam +0.5944 / +0.5782; T10_unseen +0.3664 / +0.1245.
+
+#### Table 6A.5: Workspace Manipulation Checks
+
+| Check | `T_ws_sup_tf` | `T_ws_sup_notf` |
+|---|---|---|
+| MC1 zero-bypass | PASS (max_std 0.0, 5/5) | PASS (max_std 0.0, 5/5) |
+| MC2 recurrence t=3 | PASS (zero 0.7387, shuf 0.7250, 5/5) | PASS (zero 0.7359, shuf 0.7259, 5/5) |
+| MC3a zero top-down | PASS (0.2209 [0.2109, 0.2313], 5/5) | PASS (0.0765 [0.0711, 0.0820], 5/5) |
+| MC3b mask S2 | PASS (0.7068 [0.6986, 0.7153], 5/5) | PASS (0.7339 [0.7254, 0.7422], 5/5) |
+| MC4a mem swap vs sham | PASS (0.8144 vs 0.0032; Δ +0.8112 [0.7985, 0.8239], 5/5) | PASS (0.5601 vs 0.0005; Δ +0.5595 [0.5440, 0.5766], 5/5) |
+| MC4b / joint (descriptive) | td_shift Δ +0.1445; joint 1.0000 | td_shift Δ +0.0514; joint 0.5928 [0.5773, 0.6096] |
+
+Causal localization (descriptive): `cot_matched` CoT-only swap 0.6401 [0.6258, 0.6542] vs full-prefix 0.6698 vs 1-position residual 0.0902; `noscrat` 1-position 0.0945 vs full-prefix 0.3506.
+
+### 6A.6 Preregistered Verdicts
+1. **H-Scratchpad — supported on the unseen-pair cells.** With state supervision matched inside the causal Transformer, externalizing the fields as discrete CoT tokens adds +0.3754 [0.3648, 0.3868] (T6_unseen) and +0.2534 [0.2449, 0.2619] (T10_unseen), 5/5 seeds, Holm p = 0.0020. On familiar cells the gain (+0.1691, +0.1061) passes Holm but holds on only 3/5 seeds, so it does not meet the 5/5 criterion there.
+2. **H-Supervision-Equalizes — supported for `ws_tf` (state targets + teacher-forced exposure); falsified for `ws_notf` (state targets only).** `ws_tf` is statistically indistinguishable from CoT on T6_unseen (−0.0125 [−0.0286, 0.0033], Holm p = 1.000, 3/5) and exceeds it on T10_unseen (+0.1131 [0.0982, 0.1278], Holm p = 0.0020, but only 3/5 seeds, so not a 5/5 pass). `ws_notf` trails CoT on both unseen cells. `ws_tf − ws_notf` is positive on 5/5 seeds in both unseen cells, isolating teacher-forced exposure as the component that closes the v3.1 deficit. Paper wording: "matched", not "superior", on unseen pairs.
+3. **H-Workspace-Horizon — supported on T10_fam** (`ws_tf` and `ws_notf` vs CoT, 5/5, Holm p = 0.0020) and vs `noscrat` on both familiar cells (5/5). Vs CoT on T6_fam it holds on 4/5 seeds (CoT seed 501 ties at 1.0000), so it is not a 5/5 pass there.
+4. **Manipulation checks.** Both workspace arms pass MC1, MC2, MC3a/b and MC4a at the same time (5/5). The v3.1 MC3a-vs-MC4a dissociation (§6.5 item 4) was therefore design-specific, as that caveat stated.
+
+### 6A.7 Scope Caveats and Boundaries
+- **Compute not matched.** State targets are matched; FLOPs are not: `ws_tf` 0.397×, `ws_notf` 0.427×, `noscrat` 0.785× of CoT. The imbalance favors the causal arms, so workspace results are not explained by extra compute, but no strictly FLOPs-matched control has been run.
+- **Teacher-forced exposure vs autonomous rollout.** `ws_tf` sees ground-truth state fields during training; all primary results are autonomous predicted-state rollouts. Oracle replay (Table 6A.3) is diagnostic only.
+- **Seed instability.** CoT outcomes are bimodal (SD up to 0.31); five seeds limit how precisely CoT contrasts can be interpreted.
+- **Synthetic task scope.** All results come from the synthetic many-specialist environment at ~168k parameters; nothing here transfers to pretrained LLMs without a further test.
+- **Functional indicators only.** Subjective experience: undetermined; current experiments test functional indicators only.
+
+---
+
 ## 7. Artifact & Checksum Provenance
 
 | Artifact | SHA-256 |
@@ -227,3 +303,7 @@ It must also report predicted-state evaluation separately from any oracle replay
 | `scripts/run_v3_1_followup.py` (executed, unedited) | `937782a8e11f410a513054a50ac507b9f40583f432544ba9be1e2f5abffce002` |
 | `results/v3_1_followup/summary.json` | `6c8cfc03d683b65d70c151ac7142acba4c2c049ccbed49c00dc384e4cb38e3aa` |
 | `results/v3_1_followup/smoke_summary.json` | `785d6cbf5141cd067cf762bbfcf716857712e5c74e3aab2f60ac3e473b14ff8a` |
+| `docs/V3_2_MATCHED_SUPERVISION_PREREG.md` | `879cc6ede993fcedc202fef588962c8ad69e3bd3dd4fb749428e3bb2b0637b57` |
+| `scripts/run_v3_2_matched_supervision.py` | `210d839bad031b41293e364db7a1d36aba74190e625ffe3639c59ba25464025a` |
+| `results/v3_2_matched_supervision/summary.json` | `51c086c77311067de01db2407fb92f479853da60ed46d38a2d98f232e81c0ca2` |
+| `results/v3_2_matched_supervision/smoke_summary.json` | `3998b9915583e2183f54a635c8bfcc8a07fecb28cb278af29ada60b37ede1c3a` |

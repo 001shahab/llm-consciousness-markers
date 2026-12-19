@@ -1,0 +1,24 @@
+[2026-12-19 12:59:25 EET] === v3.2_matched_supervision (smoke) ===
+[2026-12-19 12:59:25 EET] Device: mps | PyTorch: 2.15.0 | HEAD: 15f7f900c157c59d9e06274f21c42f81a9c6c40c
+[2026-12-19 12:59:25 EET] Seeds: [5] | Steps: 200 | Batch: 128 | LR: 0.003 | Eval eps/cell: 128
+[2026-12-19 12:59:25 EET] Param counts: {'T_ws_sup_tf': 167844, 'T_ws_sup_notf': 167796, 'T_causal_cot_matched': 168021, 'T_causal_sup_noscrat': 167948}
+[2026-12-19 12:59:25 EET] Param deltas vs T_causal_cot_matched (%): {'T_ws_sup_tf': -0.1053, 'T_ws_sup_notf': -0.1339, 'T_causal_cot_matched': 0.0, 'T_causal_sup_noscrat': -0.0434}
+[2026-12-19 12:59:25 EET] Single-pass MACs (T=6): {'T_ws_sup_tf': 15124768, 'T_ws_sup_notf': 16273696, 'T_causal_cot_matched': 38090560, 'T_causal_sup_noscrat': 29892224} | FLOPs ratio vs CoT: {'T_ws_sup_tf': 0.3971, 'T_ws_sup_notf': 0.4272, 'T_causal_cot_matched': 1.0, 'T_causal_sup_noscrat': 0.7848}
+[2026-12-19 12:59:25 EET] --- Seed 5 ---
+[2026-12-19 12:59:32 EET]   T_ws_sup_tf            (  6.0s) | T6_fam=0.3031(st=0.216) T6_unseen=0.2828(st=0.081) T10_fam=0.3142(st=0.236) T10_unseen=0.2691(st=0.037)
+[2026-12-19 12:59:32 EET]     [oracle_replay]      | T6_fam=0.3625(gap=+0.0594) T6_unseen=0.3766(gap=+0.0938) T10_fam=0.3906(gap=+0.0764) T10_unseen=0.3472(gap=+0.0781)
+[2026-12-19 12:59:38 EET]   T_ws_sup_notf          (  5.7s) | T6_fam=0.3781(st=0.022) T6_unseen=0.4031(st=0.011) T10_fam=0.3785(st=0.016) T10_unseen=0.3559(st=0.014)
+[2026-12-19 12:59:49 EET]   T_causal_cot_matched   ( 10.5s) | T6_fam=0.3641(st=0.016) T6_unseen=0.3188(st=0.000) T10_fam=0.3498(st=0.014) T10_unseen=0.3220(st=0.003)
+[2026-12-19 12:59:49 EET]     [oracle_replay]      | T6_fam=0.3672(gap=+0.0031) T6_unseen=0.3141(gap=-0.0047) T10_fam=0.3542(gap=+0.0043) T10_unseen=0.3194(gap=-0.0026)
+[2026-12-19 12:59:56 EET]   T_causal_sup_noscrat   (  6.8s) | T6_fam=0.1500(st=0.031) T6_unseen=0.1703(st=0.017) T10_fam=0.1519(st=0.019) T10_unseen=0.1458(st=0.017)
+[2026-12-19 12:59:56 EET]   [MCs:T_ws_sup_tf] MC1_std=0.0e+00 MC2z=0.1693 MC2s=0.2005 MC3a=0.2625 MC3b=0.2875 | MC4a_mem=0.2333 vs sham=0.1500 (joint=0.2778, td_shift=0.2833, n=180)
+[2026-12-19 12:59:57 EET]   [MCs:T_ws_sup_notf] MC1_std=0.0e+00 MC2z=0.3125 MC2s=0.3151 MC3a=0.3594 MC3b=0.3031 | MC4a_mem=0.2849 vs sham=0.2258 (joint=0.3172, td_shift=0.3118, n=186)
+[2026-12-19 12:59:57 EET]   [MC4:causal] cot(cot4=0.3048, 1pos=0.2674, pref=0.3048) | noscrat(1pos=0.0426, pref=0.1064)
+[2026-12-19 12:59:57 EET] === SUMMARY (smoke, wall=31.5s) ===
+[2026-12-19 12:59:57 EET]   2x2 [T6_fam    ]: T_ws_sup_tf=0.3031 | T_ws_sup_notf=0.3781 | T_causal_cot_matched=0.3641 | T_causal_sup_noscrat=0.1500
+[2026-12-19 12:59:57 EET]   2x2 [T6_unseen ]: T_ws_sup_tf=0.2828 | T_ws_sup_notf=0.4031 | T_causal_cot_matched=0.3188 | T_causal_sup_noscrat=0.1703
+[2026-12-19 12:59:57 EET]   2x2 [T10_fam   ]: T_ws_sup_tf=0.3142 | T_ws_sup_notf=0.3785 | T_causal_cot_matched=0.3498 | T_causal_sup_noscrat=0.1519
+[2026-12-19 12:59:57 EET]   2x2 [T10_unseen]: T_ws_sup_tf=0.2691 | T_ws_sup_notf=0.3559 | T_causal_cot_matched=0.3220 | T_causal_sup_noscrat=0.1458
+[2026-12-19 12:59:57 EET]   MCs [T_ws_sup_tf]: MC1=FAIL MC2=FAIL MC3=FAIL MC4=FAIL (MC4a_diff=+0.0833, MC3a=+0.0406)
+[2026-12-19 12:59:57 EET]   MCs [T_ws_sup_notf]: MC1=FAIL MC2=FAIL MC3=FAIL MC4=FAIL (MC4a_diff=+0.0591, MC3a=+0.0188)
+[2026-12-19 12:59:57 EET] DONE -> /Users/shahabanbarjafari/Desktop/MySandBox/llm-consciousness-markers/results/v3_2_matched_supervision/smoke_summary.json

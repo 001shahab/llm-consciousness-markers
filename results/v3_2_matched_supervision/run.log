@@ -1,0 +1,64 @@
+[2026-12-19 13:00:09 EET] === v3.2_matched_supervision (confirmatory) ===
+[2026-12-19 13:00:09 EET] Device: mps | PyTorch: 2.15.0 | HEAD: 15f7f900c157c59d9e06274f21c42f81a9c6c40c
+[2026-12-19 13:00:09 EET] Seeds: [500, 501, 502, 503, 504] | Steps: 1800 | Batch: 128 | LR: 0.003 | Eval eps/cell: 512
+[2026-12-19 13:00:09 EET] Param counts: {'T_ws_sup_tf': 167844, 'T_ws_sup_notf': 167796, 'T_causal_cot_matched': 168021, 'T_causal_sup_noscrat': 167948}
+[2026-12-19 13:00:09 EET] Param deltas vs T_causal_cot_matched (%): {'T_ws_sup_tf': -0.1053, 'T_ws_sup_notf': -0.1339, 'T_causal_cot_matched': 0.0, 'T_causal_sup_noscrat': -0.0434}
+[2026-12-19 13:00:09 EET] Single-pass MACs (T=6): {'T_ws_sup_tf': 15124768, 'T_ws_sup_notf': 16273696, 'T_causal_cot_matched': 38090560, 'T_causal_sup_noscrat': 29892224} | FLOPs ratio vs CoT: {'T_ws_sup_tf': 0.3971, 'T_ws_sup_notf': 0.4272, 'T_causal_cot_matched': 1.0, 'T_causal_sup_noscrat': 0.7848}
+[2026-12-19 13:00:09 EET] --- Seed 500 ---
+[2026-12-19 13:01:02 EET]   T_ws_sup_tf            ( 52.4s) | T6_fam=1.0000(st=1.000) T6_unseen=0.5695(st=0.365) T10_fam=1.0000(st=1.000) T10_unseen=0.5731(st=0.387)
+[2026-12-19 13:01:02 EET]     [oracle_replay]      | T6_fam=1.0000(gap=+0.0000) T6_unseen=0.9996(gap=+0.4301) T10_fam=1.0000(gap=+0.0000) T10_unseen=1.0000(gap=+0.4269)
+[2026-12-19 13:01:53 EET]   T_ws_sup_notf          ( 50.4s) | T6_fam=1.0000(st=0.989) T6_unseen=0.4816(st=0.118) T10_fam=0.9924(st=0.879) T10_unseen=0.4831(st=0.140)
+[2026-12-19 13:03:32 EET]   T_causal_cot_matched   ( 95.5s) | T6_fam=0.4109(st=0.742) T6_unseen=0.4242(st=0.712) T10_fam=0.3396(st=0.680) T10_unseen=0.3424(st=0.686)
+[2026-12-19 13:03:34 EET]     [oracle_replay]      | T6_fam=0.4160(gap=+0.0051) T6_unseen=0.4328(gap=+0.0086) T10_fam=0.3442(gap=+0.0046) T10_unseen=0.3526(gap=+0.0102)
+[2026-12-19 13:04:42 EET]   T_causal_sup_noscrat   ( 66.9s) | T6_fam=0.8539(st=0.895) T6_unseen=0.3391(st=0.114) T10_fam=0.6927(st=0.703) T10_unseen=0.3010(st=0.094)
+[2026-12-19 13:04:42 EET]   [MCs:T_ws_sup_tf] MC1_std=0.0e+00 MC2z=0.2663 MC2s=0.2767 MC3a=0.7488 MC3b=0.2969 | MC4a_mem=0.8774 vs sham=0.0067 (joint=1.0000, td_shift=0.1267, n=742)
+[2026-12-19 13:04:42 EET]   [MCs:T_ws_sup_notf] MC1_std=0.0e+00 MC2z=0.2871 MC2s=0.2708 MC3a=0.9848 MC3b=0.2922 | MC4a_mem=0.5633 vs sham=0.0000 (joint=0.5768, td_shift=0.0445, n=742)
+[2026-12-19 13:04:43 EET]   [MC4:causal] cot(cot4=0.4606, 1pos=0.1324, pref=0.4690) | noscrat(1pos=0.0201, pref=0.5369)
+[2026-12-19 13:04:43 EET] --- Seed 501 ---
+[2026-12-19 13:05:39 EET]   T_ws_sup_tf            ( 55.2s) | T6_fam=1.0000(st=1.000) T6_unseen=0.6617(st=0.500) T10_fam=1.0000(st=1.000) T10_unseen=0.6389(st=0.457)
+[2026-12-19 13:05:39 EET]     [oracle_replay]      | T6_fam=1.0000(gap=+0.0000) T6_unseen=1.0000(gap=+0.3383) T10_fam=1.0000(gap=+0.0000) T10_unseen=1.0000(gap=+0.3611)
+[2026-12-19 13:06:33 EET]   T_ws_sup_notf          ( 54.4s) | T6_fam=1.0000(st=0.995) T6_unseen=0.3008(st=0.034) T10_fam=0.9894(st=0.916) T10_unseen=0.2791(st=0.037)
+[2026-12-19 13:08:29 EET]   T_causal_cot_matched   (112.6s) | T6_fam=1.0000(st=1.000) T6_unseen=0.9887(st=0.983) T10_fam=0.7578(st=0.791) T10_unseen=0.7687(st=0.778)
+[2026-12-19 13:08:31 EET]     [oracle_replay]      | T6_fam=1.0000(gap=+0.0000) T6_unseen=1.0000(gap=+0.0113) T10_fam=0.7884(gap=+0.0306) T10_unseen=0.8049(gap=+0.0362)
+[2026-12-19 13:09:42 EET]   T_causal_sup_noscrat   ( 69.9s) | T6_fam=0.3574(st=0.648) T6_unseen=0.2613(st=0.343) T10_fam=0.3108(st=0.532) T10_unseen=0.2643(st=0.232)
+[2026-12-19 13:09:42 EET]   [MCs:T_ws_sup_tf] MC1_std=0.0e+00 MC2z=0.2077 MC2s=0.2702 MC3a=0.7816 MC3b=0.2895 | MC4a_mem=0.7601 vs sham=0.0000 (joint=1.0000, td_shift=0.2158, n=746)
+[2026-12-19 13:09:43 EET]   [MCs:T_ws_sup_notf] MC1_std=0.0e+00 MC2z=0.2467 MC2s=0.2604 MC3a=0.9531 MC3b=0.2336 | MC4a_mem=0.5630 vs sham=0.0000 (joint=0.5831, td_shift=0.0161, n=746)
+[2026-12-19 13:09:43 EET]   [MC4:causal] cot(cot4=0.9035, 1pos=0.0000, pref=1.0000) | noscrat(1pos=0.1218, pref=0.2681)
+[2026-12-19 13:09:44 EET] --- Seed 502 ---
+[2026-12-19 13:10:37 EET]   T_ws_sup_tf            ( 53.7s) | T6_fam=1.0000(st=1.000) T6_unseen=0.6176(st=0.436) T10_fam=1.0000(st=1.000) T10_unseen=0.6066(st=0.436)
+[2026-12-19 13:10:38 EET]     [oracle_replay]      | T6_fam=1.0000(gap=+0.0000) T6_unseen=1.0000(gap=+0.3824) T10_fam=1.0000(gap=+0.0000) T10_unseen=1.0000(gap=+0.3934)
+[2026-12-19 13:11:29 EET]   T_ws_sup_notf          ( 50.9s) | T6_fam=0.9992(st=0.995) T6_unseen=0.3914(st=0.066) T10_fam=0.9633(st=0.887) T10_unseen=0.3815(st=0.068)
+[2026-12-19 13:13:20 EET]   T_causal_cot_matched   (108.1s) | T6_fam=0.3699(st=0.781) T6_unseen=0.3824(st=0.745) T10_fam=0.3405(st=0.666) T10_unseen=0.3492(st=0.654)
+[2026-12-19 13:13:22 EET]     [oracle_replay]      | T6_fam=0.3664(gap=-0.0035) T6_unseen=0.3734(gap=-0.0090) T10_fam=0.3477(gap=+0.0072) T10_unseen=0.3487(gap=-0.0004)
+[2026-12-19 13:14:35 EET]   T_causal_sup_noscrat   ( 71.7s) | T6_fam=0.3867(st=0.619) T6_unseen=0.2352(st=0.171) T10_fam=0.3481(st=0.516) T10_unseen=0.2556(st=0.112)
+[2026-12-19 13:14:35 EET]   [MCs:T_ws_sup_tf] MC1_std=0.0e+00 MC2z=0.2858 MC2s=0.2839 MC3a=0.7930 MC3b=0.2926 | MC4a_mem=0.8074 vs sham=0.0000 (joint=1.0000, td_shift=0.2150, n=758)
+[2026-12-19 13:14:35 EET]   [MCs:T_ws_sup_notf] MC1_std=0.0e+00 MC2z=0.2728 MC2s=0.2741 MC3a=0.8465 MC3b=0.2566 | MC4a_mem=0.5871 vs sham=0.0013 (joint=0.6372, td_shift=0.1253, n=758)
+[2026-12-19 13:14:36 EET]   [MC4:causal] cot(cot4=0.4043, 1pos=0.1560, pref=0.4184) | noscrat(1pos=0.1059, pref=0.3150)
+[2026-12-19 13:14:36 EET] --- Seed 503 ---
+[2026-12-19 13:15:36 EET]   T_ws_sup_tf            ( 59.5s) | T6_fam=1.0000(st=1.000) T6_unseen=0.7469(st=0.645) T10_fam=1.0000(st=1.000) T10_unseen=0.7680(st=0.674)
+[2026-12-19 13:15:36 EET]     [oracle_replay]      | T6_fam=1.0000(gap=+0.0000) T6_unseen=0.9984(gap=+0.2516) T10_fam=1.0000(gap=+0.0000) T10_unseen=1.0000(gap=+0.2320)
+[2026-12-19 13:16:42 EET]   T_ws_sup_notf          ( 65.9s) | T6_fam=1.0000(st=0.996) T6_unseen=0.3187(st=0.038) T10_fam=0.9922(st=0.926) T10_unseen=0.3110(st=0.038)
+[2026-12-19 13:19:02 EET]   T_causal_cot_matched   (136.1s) | T6_fam=0.4742(st=0.737) T6_unseen=0.4617(st=0.652) T10_fam=0.4086(st=0.671) T10_unseen=0.3837(st=0.577)
+[2026-12-19 13:19:04 EET]     [oracle_replay]      | T6_fam=0.4766(gap=+0.0023) T6_unseen=0.4914(gap=+0.0297) T10_fam=0.4141(gap=+0.0054) T10_unseen=0.4123(gap=+0.0286)
+[2026-12-19 13:20:31 EET]   T_causal_sup_noscrat   ( 85.6s) | T6_fam=0.3750(st=0.586) T6_unseen=0.2406(st=0.199) T10_fam=0.3414(st=0.473) T10_unseen=0.2246(st=0.140)
+[2026-12-19 13:20:32 EET]   [MCs:T_ws_sup_tf] MC1_std=0.0e+00 MC2z=0.2624 MC2s=0.2747 MC3a=0.7781 MC3b=0.2988 | MC4a_mem=0.7692 vs sham=0.0040 (joint=1.0000, td_shift=0.2294, n=754)
+[2026-12-19 13:20:32 EET]   [MCs:T_ws_sup_notf] MC1_std=0.0e+00 MC2z=0.2194 MC2s=0.2786 MC3a=0.9242 MC3b=0.2746 | MC4a_mem=0.5438 vs sham=0.0013 (joint=0.5729, td_shift=0.0398, n=754)
+[2026-12-19 13:20:33 EET]   [MC4:causal] cot(cot4=0.5329, 1pos=0.1357, pref=0.5229) | noscrat(1pos=0.1094, pref=0.3210)
+[2026-12-19 13:20:33 EET] --- Seed 504 ---
+[2026-12-19 13:21:42 EET]   T_ws_sup_tf            ( 68.7s) | T6_fam=1.0000(st=1.000) T6_unseen=0.5426(st=0.318) T10_fam=1.0000(st=1.000) T10_unseen=0.5250(st=0.295)
+[2026-12-19 13:21:42 EET]     [oracle_replay]      | T6_fam=1.0000(gap=+0.0000) T6_unseen=1.0000(gap=+0.4574) T10_fam=1.0000(gap=+0.0000) T10_unseen=1.0000(gap=+0.4750)
+[2026-12-19 13:22:49 EET]   T_ws_sup_notf          ( 67.0s) | T6_fam=0.9996(st=0.993) T6_unseen=0.4598(st=0.095) T10_fam=0.9818(st=0.904) T10_unseen=0.4473(st=0.066)
+[2026-12-19 13:25:10 EET]   T_causal_cot_matched   (136.6s) | T6_fam=0.9566(st=0.896) T6_unseen=0.9438(st=0.875) T10_fam=0.7122(st=0.675) T10_unseen=0.7023(st=0.650)
+[2026-12-19 13:25:12 EET]     [oracle_replay]      | T6_fam=0.9789(gap=+0.0223) T6_unseen=0.9813(gap=+0.0375) T10_fam=0.7587(gap=+0.0464) T10_unseen=0.7689(gap=+0.0666)
+[2026-12-19 13:26:40 EET]   T_causal_sup_noscrat   ( 86.7s) | T6_fam=0.3934(st=0.571) T6_unseen=0.2477(st=0.187) T10_fam=0.3353(st=0.449) T10_unseen=0.2337(st=0.120)
+[2026-12-19 13:26:41 EET]   [MCs:T_ws_sup_tf] MC1_std=0.0e+00 MC2z=0.2845 MC2s=0.2695 MC3a=0.7937 MC3b=0.2883 | MC4a_mem=0.8579 vs sham=0.0051 (joint=1.0000, td_shift=0.1307, n=788)
+[2026-12-19 13:26:41 EET]   [MCs:T_ws_sup_notf] MC1_std=0.0e+00 MC2z=0.2923 MC2s=0.2845 MC3a=0.9078 MC3b=0.2723 | MC4a_mem=0.5431 vs sham=0.0000 (joint=0.5939, td_shift=0.0736, n=788)
+[2026-12-19 13:26:42 EET]   [MC4:causal] cot(cot4=0.8995, 1pos=0.0267, pref=0.9389) | noscrat(1pos=0.1151, pref=0.3119)
+[2026-12-19 13:26:45 EET] === SUMMARY (confirmatory, wall=1592.6s) ===
+[2026-12-19 13:26:45 EET]   2x2 [T6_fam    ]: T_ws_sup_tf=1.0000 | T_ws_sup_notf=0.9998 | T_causal_cot_matched=0.6423 | T_causal_sup_noscrat=0.4733
+[2026-12-19 13:26:45 EET]   2x2 [T6_unseen ]: T_ws_sup_tf=0.6277 | T_ws_sup_notf=0.3905 | T_causal_cot_matched=0.6402 | T_causal_sup_noscrat=0.2648
+[2026-12-19 13:26:45 EET]   2x2 [T10_fam   ]: T_ws_sup_tf=1.0000 | T_ws_sup_notf=0.9838 | T_causal_cot_matched=0.5118 | T_causal_sup_noscrat=0.4056
+[2026-12-19 13:26:45 EET]   2x2 [T10_unseen]: T_ws_sup_tf=0.6223 | T_ws_sup_notf=0.3804 | T_causal_cot_matched=0.5092 | T_causal_sup_noscrat=0.2559
+[2026-12-19 13:26:45 EET]   MCs [T_ws_sup_tf]: MC1=PASS MC2=PASS MC3=PASS MC4=PASS (MC4a_diff=+0.8112, MC3a=+0.2209)
+[2026-12-19 13:26:45 EET]   MCs [T_ws_sup_notf]: MC1=PASS MC2=PASS MC3=PASS MC4=PASS (MC4a_diff=+0.5595, MC3a=+0.0765)
+[2026-12-19 13:26:45 EET] DONE -> /Users/shahabanbarjafari/Desktop/MySandBox/llm-consciousness-markers/results/v3_2_matched_supervision/summary.json
