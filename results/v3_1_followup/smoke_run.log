@@ -1,0 +1,21 @@
+[2026-12-19 11:23:29 EET] === v3.1_followup (DEVELOPMENT_SMOKE_NON_CONFIRMATORY) ===
+[2026-12-19 11:23:29 EET] device=mps torch=2.15.0 seeds=[3] steps=200 batch=128 lr=0.003 eval_eps=128
+[2026-12-19 11:23:29 EET] git_head=55294906fdfdc372cfb4ba8ebe41f986a7345ba8 (expected=55294906fdfdc372cfb4ba8ebe41f986a7345ba8)
+[2026-12-19 11:23:29 EET] Param counts: {'T_ws_native': 167897, 'T_causal_fullctx_deep': 168269, 'T_causal_fullctx_cot': 168021, 'T_ws_strict_bottleneck': 167933}
+[2026-12-19 11:23:29 EET] Param deltas vs T_ws_native: {'T_ws_native': '+0.000%', 'T_causal_fullctx_deep': '+0.222%', 'T_causal_fullctx_cot': '+0.074%', 'T_ws_strict_bottleneck': '+0.021%'}
+[2026-12-19 11:23:29 EET] --- Seed 3 ---
+[2026-12-19 11:23:35 EET]   [T_ws_native] train=5.7s | T6_fam=0.1875 T6_unseen=0.1844 T10_fam=0.1927 T10_unseen=0.1710
+[2026-12-19 11:23:47 EET]   [T_causal_fullctx_deep] train=11.2s | T6_fam=0.2328 T6_unseen=0.2422 T10_fam=0.1667 T10_unseen=0.1858
+[2026-12-19 11:23:58 EET]   [T_causal_fullctx_cot] train=10.6s | T6_fam=0.2781(cot=0.278) T6_unseen=0.2703(cot=0.059) T10_fam=0.2370(cot=0.174) T10_unseen=0.2760(cot=0.055)
+[2026-12-19 11:24:05 EET]   [T_ws_strict_bottleneck] train=6.5s | T6_fam=0.1859 T6_unseen=0.1922 T10_fam=0.1580 T10_unseen=0.1398
+[2026-12-19 11:24:05 EET]   [MC:T_ws_native] MC1_std=0.0e+00 MC2_z=0.1927 MC2_s=0.1146 MC3a=0.2078 MC3b=0.1813 MC4a_mem=0.1365 vs sham=0.1502 (joint=0.1297, td_shift=0.3242, n=293)
+[2026-12-19 11:24:05 EET]   [MC:T_ws_strict_bottleneck] MC1_std=0.0e+00 MC2_z=0.1562 MC2_s=0.1094 MC3a=0.1844 MC3b=0.1766 MC4a_mem=0.1486 vs sham=0.0709 (joint=0.1453, td_shift=0.0203, n=296)
+[2026-12-19 11:24:05 EET]   [MC4:causal] deep(1pos=0.1448, pref=0.2241) | cot(cot4=0.2383, 1pos=0.1510, pref=0.2383)
+[2026-12-19 11:24:06 EET] === SUMMARY (DEVELOPMENT_SMOKE_NON_CONFIRMATORY, wall=36.5s) ===
+[2026-12-19 11:24:06 EET]   2x2 [T6_fam    ]: T_ws_native=0.1875 | T_causal_fullctx_deep=0.2328 | T_causal_fullctx_cot=0.2781 | T_ws_strict_bottleneck=0.1859
+[2026-12-19 11:24:06 EET]   2x2 [T6_unseen ]: T_ws_native=0.1844 | T_causal_fullctx_deep=0.2422 | T_causal_fullctx_cot=0.2703 | T_ws_strict_bottleneck=0.1922
+[2026-12-19 11:24:06 EET]   2x2 [T10_fam   ]: T_ws_native=0.1927 | T_causal_fullctx_deep=0.1667 | T_causal_fullctx_cot=0.2370 | T_ws_strict_bottleneck=0.1580
+[2026-12-19 11:24:06 EET]   2x2 [T10_unseen]: T_ws_native=0.1710 | T_causal_fullctx_deep=0.1858 | T_causal_fullctx_cot=0.2760 | T_ws_strict_bottleneck=0.1398
+[2026-12-19 11:24:06 EET]   MCs [T_ws_native]: MC1=FAIL MC2=FAIL MC3=FAIL MC4=FAIL (MC4a_diff=-0.0137, MC3a=-0.0203)
+[2026-12-19 11:24:06 EET]   MCs [T_ws_strict_bottleneck]: MC1=FAIL MC2=FAIL MC3=FAIL MC4=FAIL (MC4a_diff=+0.0777, MC3a=+0.0016)
+[2026-12-19 11:24:06 EET] DONE -> /Users/shahabanbarjafari/Desktop/MySandBox/llm-consciousness-markers/results/v3_1_followup/smoke_summary.json

@@ -1,0 +1,16 @@
+[2026-12-19 03:43:53 EET] Starting v2.1_workspace_native (DEVELOPMENT_SMOKE_1SEED) | HEAD=55294906fdfdc372cfb4ba8ebe41f986a7345ba8 | workers=5
+[2026-12-19 03:43:53 EET] Parameter counts: {'W_native': 19825, 'C_feedforward': 19825, 'C_local_perm': 19826, 'C_no_consequence': 19825, 'C_detached_cons': 19825} | pct diff vs W_native: {'W_native': 0.0, 'C_feedforward': 0.0, 'C_local_perm': 0.005, 'C_no_consequence': 0.0, 'C_detached_cons': 0.0}
+[2026-12-19 03:44:42 EET] Finished W_native         seed=1 (45.6s) | ID joint=0.9742 ep_ok=0.8984 | OOD joint=0.5703 ep_ok=0.0898
+[2026-12-19 03:44:42 EET] Finished C_feedforward    seed=1 (42.5s) | ID joint=0.2148 ep_ok=0.0000 | OOD joint=0.2266 ep_ok=0.0000
+[2026-12-19 03:44:42 EET] Finished C_local_perm     seed=1 (31.2s) | ID joint=0.2844 ep_ok=0.0039 | OOD joint=0.2640 ep_ok=0.0000
+[2026-12-19 03:44:42 EET] Finished C_no_consequence seed=1 (44.4s) | ID joint=0.9555 ep_ok=0.8359 | OOD joint=0.3075 ep_ok=0.0000
+[2026-12-19 03:44:42 EET] Finished C_detached_cons  seed=1 (44.9s) | ID joint=0.9758 ep_ok=0.9062 | OOD joint=0.5720 ep_ok=0.0977
+[2026-12-19 03:44:42 EET] === VERDICT SUMMARY (DEVELOPMENT_SMOKE_1SEED, wall=49.4s) ===
+[2026-12-19 03:44:42 EET] MC1 (zero-bypass):   PASS (act_drop=0.9094, cons_drop=0.6688, std=0.0e+00)
+[2026-12-19 03:44:42 EET] MC2 (recurrence):    PASS (zero_drop=0.7083, shuf_drop=0.6875)
+[2026-12-19 03:44:42 EET] MC3 (broadcast/s2):  PASS (mask_s2_drop=0.7313, zero_td_drop=0.3500)
+[2026-12-19 03:44:42 EET] MC4a (mem-only CF):  PASS (gt_cf=0.6627, sham=0.0161, diff=0.6466)
+[2026-12-19 03:44:42 EET] MC4b (td-only pert): PASS (flip=0.3213, sham_flip=0.0522, diff=0.2691, td_gt_cf=0.0964, joint_gt_cf=0.9920)
+[2026-12-19 03:44:42 EET] MC5 (ID separation): FAIL {'W_native_vs_C_feedforward': True, 'W_native_vs_C_local_perm': True, 'W_native_vs_C_no_consequence': True, 'W_native_vs_C_detached_cons': False}
+[2026-12-19 03:44:42 EET] MC5 (OOD separation):FAIL {'W_native_vs_C_feedforward': True, 'W_native_vs_C_local_perm': True, 'W_native_vs_C_no_consequence': True, 'W_native_vs_C_detached_cons': False}
+[2026-12-19 03:44:42 EET] DONE -> /Users/shahabanbarjafari/Desktop/MySandBox/llm-consciousness-markers/results/v2_1_workspace_native/smoke_summary.json

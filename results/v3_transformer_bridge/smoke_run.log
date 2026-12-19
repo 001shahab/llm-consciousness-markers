@@ -1,0 +1,27 @@
+[2026-12-19 03:55:06 EET] === Pillar 3: v3_transformer_bridge (smoke_development_only) ===
+[2026-12-19 03:55:06 EET] device=mps | torch=2.15.0 | threads=2
+[2026-12-19 03:55:06 EET] HEAD=55294906fdfdc372cfb4ba8ebe41f986a7345ba8 | prereg_sha=ae73da020a11c29c... | script_sha=453d122bfe757cb3...
+[2026-12-19 03:55:06 EET] seeds=[2] | steps=1200 | batch_size=128 | lr=0.003 | eval_eps=256
+[2026-12-19 03:55:06 EET]   param_count[T_ws_native       ] = 167,897 (+0.00% vs T_ws_native)
+[2026-12-19 03:55:06 EET]   param_count[T_causal_step     ] = 168,077 (+0.11% vs T_ws_native)
+[2026-12-19 03:55:06 EET]   param_count[T_causal_fullctx  ] = 168,077 (+0.11% vs T_ws_native)
+[2026-12-19 03:55:06 EET]   param_count[T_local_perm      ] = 168,033 (+0.08% vs T_ws_native)
+[2026-12-19 03:55:06 EET]   param_count[T_detached_cons   ] = 167,897 (+0.00% vs T_ws_native)
+[2026-12-19 03:55:06 EET] --- Seed 2 ---
+[2026-12-19 03:58:01 EET]   [T_ws_native     ] train=172.8s | ID joint=0.3711 (ep=0.0117) | OOD(T=10) joint=0.3659 (ep=0.0000)
+[2026-12-19 03:59:40 EET]   [T_causal_step   ] train= 99.5s | ID joint=0.2258 (ep=0.0000) | OOD(T=10) joint=0.2331 (ep=0.0000)
+[2026-12-19 04:03:00 EET]   [T_causal_fullctx] train=198.2s | ID joint=0.0914 (ep=0.0000) | OOD(T=10) joint=0.0786 (ep=0.0000)
+[2026-12-19 04:04:41 EET]   [T_local_perm    ] train=100.2s | ID joint=0.1117 (ep=0.0000) | OOD(T=10) joint=0.1137 (ep=0.0000)
+[2026-12-19 04:06:29 EET]   [T_detached_cons ] train=107.7s | ID joint=0.3664 (ep=0.0117) | OOD(T=10) joint=0.3633 (ep=0.0000)
+[2026-12-19 04:06:30 EET]   [MC1 zero-bypass]  act=0.0969 (maj=0.6367) cons=0.3305 (maj=0.4625) max_std=0.0e+00
+[2026-12-19 04:06:30 EET]   [MC2 recurrence]   zero_post_t3=0.2500 (base=0.3490) | shuf_post_t3=0.2500 (base=0.3529)
+[2026-12-19 04:06:30 EET]   [MC3 td & s2]      no_td=0.2953 | mask_s2=0.2938 (base=0.3711)
+[2026-12-19 04:06:30 EET]   [MC4 counterfact]  n=778 | mem_B=0.2121 | td_B=0.1735 (shift=0.3740) | sham_B=0.1812 | fullctx_1pos=0.0637 vs pref=0.0974
+[2026-12-19 04:06:31 EET] === VERDICT SUMMARY (smoke_development_only, wall=683.5s) ===
+[2026-12-19 04:06:31 EET] MC1 (zero-bypass):   FAIL (max_std=0.0e+00)
+[2026-12-19 04:06:31 EET] MC2 (recurrence):    FAIL (zero_drop=0.0990, shuf_drop=0.1029)
+[2026-12-19 04:06:31 EET] MC3 (td & binding):  FAIL (MC3a_td=0.0758[True], MC3b_s2=0.0773[False])
+[2026-12-19 04:06:31 EET] MC4 (counterfact):   FAIL (mem=0.2121 vs sham=0.1812, diff=0.0308; td_shift=0.3740; fullctx_1pos=0.0637 vs pref=0.0974)
+[2026-12-19 04:06:31 EET] MC5 (ID separation): FAIL {'T_ws_native_vs_T_causal_step': True, 'T_ws_native_vs_T_causal_fullctx': True, 'T_ws_native_vs_T_local_perm': True, 'T_ws_native_vs_T_detached_cons': False}
+[2026-12-19 04:06:31 EET] MC5 (OOD separation):FAIL {'T_ws_native_vs_T_causal_step': True, 'T_ws_native_vs_T_causal_fullctx': True, 'T_ws_native_vs_T_local_perm': True, 'T_ws_native_vs_T_detached_cons': False}
+[2026-12-19 04:06:31 EET] DONE -> /Users/shahabanbarjafari/Desktop/MySandBox/llm-consciousness-markers/results/v3_transformer_bridge/smoke_summary.json

@@ -1,0 +1,13 @@
+[2026-12-19 00:02:35 EET] === C8 Option A (Prospective H12) SMOKE START ===
+[2026-12-19 00:02:35 EET] HEAD=55294906fdfdc372cfb4ba8ebe41f986a7345ba8 prereg_sha256=395137e0db3155d5773faefe74562a4eac2073856db6aeaee68a4caf6f5b8ea1 device=mps seeds=(10,) steps=20
+[2026-12-19 00:02:35 EET] Data loaded: train=(6000, 128), ctext=(10, 128), held=(10, 128) (held_sha=ecb32c9eb55ad1e33a673236a341919b963896b4853cfb5eaa1168f2070a10d1)
+[2026-12-19 00:02:35 EET] Loading google/gemma-4-E4B (torch.bfloat16) on mps...
+[2026-12-19 00:02:49 EET] Model loaded in 13.9s: NL=42, d=2560, roles={'L_r': 14, 'L_b': 28, 'L_lo': 12, 'L_hi': 20, 'L_mon': 35}, M6_layers=(14, 21, 28, 35)
+[2026-12-19 00:02:56 EET] S0 baseline: ctext_nll=2.70652, held_nll=2.72865, held_phi_wms=0.884547
+[2026-12-19 00:02:56 EET] --- Seed 10: Training S2 and C8 ---
+[2026-12-19 00:03:06 EET]   S2_s10 attempt=0 step=20/20 lm=2.8455 elapsed=9.5s (0.473s/step)
+[2026-12-19 00:03:15 EET]   C8_s10 attempt=0 step=20/20 lm=2.8904 elapsed=8.0s (0.402s/step)
+[2026-12-19 00:03:17 EET]   Seed 10 C-text checks: r_S2=0.00735 (engaged=False), r_C8=0.01744, ratio=2.3725, matched_raw=False, kappa=0.42149, post_ratio=1.0000, C8m_ctext_cap_pass=True
+[2026-12-19 00:03:20 EET]   Seed 10 Held-out Phi_WMS: S2=0.898606, C8m=0.885910, C8u=0.887120, C9=0.891848, LES-R=0.884547 (|LESR-S0|=0.00e+00)
+[2026-12-19 00:03:20 EET] Running paired chunk bootstrap (B=100, seed=20261218)...
+[2026-12-19 00:03:22 EET] Wrote smoke_summary.json in 47.3s | H12 verdict=INCONCLUSIVE_MANIPULATION_CHECK_FAILED | H6=stays preliminary (manipulation check or strength-match failure)

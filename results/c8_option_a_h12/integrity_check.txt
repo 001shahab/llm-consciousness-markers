@@ -1,0 +1,8 @@
+Integrity check: 2026-12-19 02:56:18 EET
+git_head: 55294906fdfdc372cfb4ba8ebe41f986a7345ba8
+prereg_sha256: 395137e0db3155d5773faefe74562a4eac2073856db6aeaee68a4caf6f5b8ea1 (matches frozen: True)
+heldout_sha256: ecb32c9eb55ad1e33a673236a341919b963896b4853cfb5eaa1168f2070a10d1
+summary_sha256: b43c20ee73b8374fc39d4dd80e15d0e6bbb5638a6b45b2e1062aa61a4706098b
+wall_seconds: 10352.27
+h12_verdict: INCONCLUSIVE_MANIPULATION_CHECK_FAILED
+h6_status: stays preliminary (manipulation check or strength-match failure)

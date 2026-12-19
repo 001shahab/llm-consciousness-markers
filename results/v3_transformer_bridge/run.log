@@ -1,0 +1,67 @@
+[2026-12-19 04:07:42 EET] === Pillar 3: v3_transformer_bridge (confirmatory) ===
+[2026-12-19 04:07:42 EET] device=mps | torch=2.15.0 | threads=2
+[2026-12-19 04:07:42 EET] HEAD=55294906fdfdc372cfb4ba8ebe41f986a7345ba8 | prereg_sha=ae73da020a11c29c... | script_sha=5b0e9240d51ef0ca...
+[2026-12-19 04:07:42 EET] seeds=[300, 301, 302, 303, 304] | steps=1800 | batch_size=128 | lr=0.003 | eval_eps=512
+[2026-12-19 04:07:42 EET]   param_count[T_ws_native       ] = 167,897 (+0.00% vs T_ws_native)
+[2026-12-19 04:07:42 EET]   param_count[T_causal_step     ] = 168,077 (+0.11% vs T_ws_native)
+[2026-12-19 04:07:42 EET]   param_count[T_causal_fullctx  ] = 168,077 (+0.11% vs T_ws_native)
+[2026-12-19 04:07:42 EET]   param_count[T_local_perm      ] = 168,033 (+0.08% vs T_ws_native)
+[2026-12-19 04:07:42 EET]   param_count[T_detached_cons   ] = 167,897 (+0.00% vs T_ws_native)
+[2026-12-19 04:07:42 EET] --- Seed 300 ---
+[2026-12-19 04:10:31 EET]   [T_ws_native     ] train=168.3s | ID joint=0.8156 (ep=0.3730) | OOD(T=10) joint=0.2999 (ep=0.0000)
+[2026-12-19 04:12:39 EET]   [T_causal_step   ] train=127.6s | ID joint=0.2039 (ep=0.0000) | OOD(T=10) joint=0.2003 (ep=0.0000)
+[2026-12-19 04:18:30 EET]   [T_causal_fullctx] train=347.0s | ID joint=0.3371 (ep=0.0020) | OOD(T=10) joint=0.2268 (ep=0.0000)
+[2026-12-19 04:21:15 EET]   [T_local_perm    ] train=163.9s | ID joint=0.2449 (ep=0.0000) | OOD(T=10) joint=0.2641 (ep=0.0000)
+[2026-12-19 04:24:02 EET]   [T_detached_cons ] train=166.4s | ID joint=0.8191 (ep=0.3789) | OOD(T=10) joint=0.3216 (ep=0.0000)
+[2026-12-19 04:24:03 EET]   [MC1 zero-bypass]  act=0.2766 (maj=0.2766) cons=0.2652 (maj=0.4965) max_std=0.0e+00
+[2026-12-19 04:24:03 EET]   [MC2 recurrence]   zero_post_t3=0.3066 (base=0.7936) | shuf_post_t3=0.2786 (base=0.8132)
+[2026-12-19 04:24:03 EET]   [MC3 td & s2]      no_td=0.5703 | mask_s2=0.2289 (base=0.8156)
+[2026-12-19 04:24:03 EET]   [MC4 counterfact]  n=739 | mem_B=0.3735 | td_B=0.1204 (shift=0.3329) | sham_B=0.0325 | fullctx_1pos=0.1147 vs pref=0.2321
+[2026-12-19 04:24:03 EET] --- Seed 301 ---
+[2026-12-19 04:26:41 EET]   [T_ws_native     ] train=157.4s | ID joint=0.8113 (ep=0.3398) | OOD(T=10) joint=0.2756 (ep=0.0000)
+[2026-12-19 04:28:25 EET]   [T_causal_step   ] train=104.1s | ID joint=0.1930 (ep=0.0000) | OOD(T=10) joint=0.1899 (ep=0.0000)
+[2026-12-19 04:32:10 EET]   [T_causal_fullctx] train=223.1s | ID joint=0.2816 (ep=0.0020) | OOD(T=10) joint=0.2198 (ep=0.0000)
+[2026-12-19 04:33:58 EET]   [T_local_perm    ] train=107.0s | ID joint=0.2379 (ep=0.0020) | OOD(T=10) joint=0.2526 (ep=0.0000)
+[2026-12-19 04:35:50 EET]   [T_detached_cons ] train=111.6s | ID joint=0.8406 (ep=0.4434) | OOD(T=10) joint=0.2936 (ep=0.0000)
+[2026-12-19 04:35:51 EET]   [MC1 zero-bypass]  act=0.2961 (maj=0.2961) cons=0.4984 (maj=0.4984) max_std=0.0e+00
+[2026-12-19 04:35:51 EET]   [MC2 recurrence]   zero_post_t3=0.2676 (base=0.7858) | shuf_post_t3=0.2949 (base=0.7897)
+[2026-12-19 04:35:51 EET]   [MC3 td & s2]      no_td=0.2863 | mask_s2=0.1934 (base=0.8113)
+[2026-12-19 04:35:51 EET]   [MC4 counterfact]  n=717 | mem_B=0.1409 | td_B=0.3096 (shift=0.7169) | sham_B=0.0544 | fullctx_1pos=0.1559 vs pref=0.2655
+[2026-12-19 04:35:51 EET] --- Seed 302 ---
+[2026-12-19 04:37:40 EET]   [T_ws_native     ] train=108.7s | ID joint=0.8074 (ep=0.3359) | OOD(T=10) joint=0.3197 (ep=0.0000)
+[2026-12-19 04:38:55 EET]   [T_causal_step   ] train= 74.9s | ID joint=0.2086 (ep=0.0020) | OOD(T=10) joint=0.1979 (ep=0.0000)
+[2026-12-19 04:41:01 EET]   [T_causal_fullctx] train=124.2s | ID joint=0.2719 (ep=0.0020) | OOD(T=10) joint=0.2025 (ep=0.0000)
+[2026-12-19 04:42:31 EET]   [T_local_perm    ] train= 89.4s | ID joint=0.2941 (ep=0.0059) | OOD(T=10) joint=0.2452 (ep=0.0000)
+[2026-12-19 04:43:29 EET]   [T_detached_cons ] train= 58.5s | ID joint=0.8121 (ep=0.3789) | OOD(T=10) joint=0.2847 (ep=0.0000)
+[2026-12-19 04:43:30 EET]   [MC1 zero-bypass]  act=0.3070 (maj=0.3070) cons=0.2953 (maj=0.4867) max_std=0.0e+00
+[2026-12-19 04:43:30 EET]   [MC2 recurrence]   zero_post_t3=0.3092 (base=0.7845) | shuf_post_t3=0.3034 (base=0.7936)
+[2026-12-19 04:43:30 EET]   [MC3 td & s2]      no_td=0.4055 | mask_s2=0.1824 (base=0.8074)
+[2026-12-19 04:43:30 EET]   [MC4 counterfact]  n=753 | mem_B=0.2112 | td_B=0.2430 (shift=0.6773) | sham_B=0.0491 | fullctx_1pos=0.1239 vs pref=0.2310
+[2026-12-19 04:43:30 EET] --- Seed 303 ---
+[2026-12-19 04:45:15 EET]   [T_ws_native     ] train=104.9s | ID joint=0.8188 (ep=0.3711) | OOD(T=10) joint=0.3158 (ep=0.0000)
+[2026-12-19 04:46:44 EET]   [T_causal_step   ] train= 88.7s | ID joint=0.2051 (ep=0.0000) | OOD(T=10) joint=0.2096 (ep=0.0000)
+[2026-12-19 04:51:21 EET]   [T_causal_fullctx] train=273.4s | ID joint=0.1313 (ep=0.0000) | OOD(T=10) joint=0.1226 (ep=0.0000)
+[2026-12-19 04:53:52 EET]   [T_local_perm    ] train=150.7s | ID joint=0.2164 (ep=0.0020) | OOD(T=10) joint=0.2211 (ep=0.0000)
+[2026-12-19 04:56:42 EET]   [T_detached_cons ] train=169.8s | ID joint=0.8145 (ep=0.3965) | OOD(T=10) joint=0.2910 (ep=0.0000)
+[2026-12-19 04:56:44 EET]   [MC1 zero-bypass]  act=0.3168 (maj=0.3168) cons=0.4820 (maj=0.4820) max_std=0.0e+00
+[2026-12-19 04:56:44 EET]   [MC2 recurrence]   zero_post_t3=0.3138 (base=0.8008) | shuf_post_t3=0.2747 (base=0.8105)
+[2026-12-19 04:56:44 EET]   [MC3 td & s2]      no_td=0.4410 | mask_s2=0.1793 (base=0.8188)
+[2026-12-19 04:56:44 EET]   [MC4 counterfact]  n=752 | mem_B=0.2074 | td_B=0.2646 (shift=0.6649) | sham_B=0.0479 | fullctx_1pos=0.0575 vs pref=0.0996
+[2026-12-19 04:56:44 EET] --- Seed 304 ---
+[2026-12-19 05:00:13 EET]   [T_ws_native     ] train=209.1s | ID joint=0.8098 (ep=0.4531) | OOD(T=10) joint=0.3381 (ep=0.0020)
+[2026-12-19 05:02:35 EET]   [T_causal_step   ] train=141.2s | ID joint=0.2313 (ep=0.0000) | OOD(T=10) joint=0.2040 (ep=0.0000)
+[2026-12-19 05:08:59 EET]   [T_causal_fullctx] train=380.1s | ID joint=0.3391 (ep=0.0156) | OOD(T=10) joint=0.3173 (ep=0.0000)
+[2026-12-19 05:11:52 EET]   [T_local_perm    ] train=172.4s | ID joint=0.1895 (ep=0.0020) | OOD(T=10) joint=0.2192 (ep=0.0000)
+[2026-12-19 05:14:34 EET]   [T_detached_cons ] train=161.2s | ID joint=0.8270 (ep=0.4082) | OOD(T=10) joint=0.3346 (ep=0.0000)
+[2026-12-19 05:14:35 EET]   [MC1 zero-bypass]  act=0.3129 (maj=0.3129) cons=0.4941 (maj=0.4941) max_std=0.0e+00
+[2026-12-19 05:14:35 EET]   [MC2 recurrence]   zero_post_t3=0.2578 (base=0.7884) | shuf_post_t3=0.2812 (base=0.8027)
+[2026-12-19 05:14:35 EET]   [MC3 td & s2]      no_td=0.4105 | mask_s2=0.2734 (base=0.8098)
+[2026-12-19 05:14:35 EET]   [MC4 counterfact]  n=767 | mem_B=0.3585 | td_B=0.1343 (shift=0.4668) | sham_B=0.0613 | fullctx_1pos=0.1707 vs pref=0.2991
+[2026-12-19 05:14:38 EET] === VERDICT SUMMARY (confirmatory, wall=4013.3s) ===
+[2026-12-19 05:14:38 EET] MC1 (zero-bypass):   PASS (max_std=0.0e+00)
+[2026-12-19 05:14:38 EET] MC2 (recurrence):    PASS (zero_drop=0.4996, shuf_drop=0.5154)
+[2026-12-19 05:14:38 EET] MC3 (td & binding):  PASS (MC3a_td=0.3898[True], MC3b_s2=0.6011[True])
+[2026-12-19 05:14:38 EET] MC4 (counterfact):   FAIL (mem=0.2583 vs sham=0.0490, diff=0.2093; td_shift=0.5717; fullctx_1pos=0.1245 vs pref=0.2255)
+[2026-12-19 05:14:38 EET] MC5 (ID separation): FAIL {'T_ws_native_vs_T_causal_step': True, 'T_ws_native_vs_T_causal_fullctx': True, 'T_ws_native_vs_T_local_perm': True, 'T_ws_native_vs_T_detached_cons': False}
+[2026-12-19 05:14:38 EET] MC5 (OOD separation):FAIL {'T_ws_native_vs_T_causal_step': True, 'T_ws_native_vs_T_causal_fullctx': True, 'T_ws_native_vs_T_local_perm': True, 'T_ws_native_vs_T_detached_cons': False}
+[2026-12-19 05:14:38 EET] DONE -> /Users/shahabanbarjafari/Desktop/MySandBox/llm-consciousness-markers/results/v3_transformer_bridge/summary.json
