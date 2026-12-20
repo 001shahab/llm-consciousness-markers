@@ -7,6 +7,7 @@ The only constants in this file are preregistered decision thresholds
 
     .venv/bin/python paper/scripts/generate_tables_and_figures.py
 """
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -22,6 +23,36 @@ TAB = ROOT / "paper" / "tables"
 FIG = ROOT / "paper" / "figures"
 TAB.mkdir(parents=True, exist_ok=True)
 FIG.mkdir(parents=True, exist_ok=True)
+
+_parser = argparse.ArgumentParser(description="Generate IEEE TAI manuscript tables and figures.")
+_parser.add_argument(
+    "--supplement-dir",
+    type=Path,
+    default=ROOT / "paper" / "reproducibility",
+    help="Fallback directory containing clean-checkout supplement copies of untracked JSON inputs.",
+)
+_args, _ = _parser.parse_known_args()
+SUPP = _args.supplement_dir
+SUPP_FALLBACKS = {
+    "results/v3_3_orbit_disjoint/preflight.json": "v3_3_preflight.json",
+    "results/many_specialist_pilot/splits_frozen.json": "splits_frozen.json",
+}
+_USED_FALLBACKS = set()
+
+
+def resolve_input(rel_from_root: str) -> Path:
+    primary = ROOT / rel_from_root
+    if primary.exists():
+        return primary
+    supp_name = SUPP_FALLBACKS.get(rel_from_root)
+    if supp_name is not None:
+        fallback = SUPP / supp_name
+        if fallback.exists():
+            if rel_from_root not in _USED_FALLBACKS:
+                print(f"[supplement fallback] {rel_from_root} -> {fallback}")
+                _USED_FALLBACKS.add(rel_from_root)
+            return fallback
+    raise FileNotFoundError(f"Missing required input: {rel_from_root} (and no supplement fallback found in {SUPP})")
 
 # Preregistered gates (from the frozen preregistrations, not from results).
 SEED_GATE = 5            # 5/5 seed-consistency gate
@@ -45,13 +76,13 @@ plt.rcParams.update({
 
 
 def load(rel):
-    with open(RES / rel) as f:
+    with open(resolve_input(f"results/{rel}")) as f:
         return json.load(f)
 
 
 def sha256(path):
     h = hashlib.sha256()
-    with open(ROOT / path, "rb") as f:
+    with open(resolve_input(path), "rb") as f:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
@@ -368,8 +399,7 @@ ART = [
 ]
 rows = []
 for p, lab in ART:
-    if not (ROOT / p).exists():
-        raise FileNotFoundError(p)
+    resolve_input(p)
     h = sha256(p)
     rows.append(f"{lab} & \\texttt{{\\detokenize{{{p}}}}} & \\texttt{{{h[:16]}\\ldots{{}}{h[-8:]}}}")
 write("tab_artifact_provenance.tex", table(

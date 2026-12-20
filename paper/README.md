@@ -8,8 +8,11 @@
 - `main.tex`: IEEEtran journal manuscript source
 - `references.bib`: verified foundational references only
 - `scripts/make_task_architecture_fig.py`: generates Figure 0 (`figures/fig0_task_and_architecture.pdf/.png`)
-- `scripts/generate_tables_and_figures.py`: builds every LaTeX table and result figure from the frozen JSON summaries in `results/` (no hard-coded result numbers; only preregistered gates are constants)
-- `tables/`: generated LaTeX tables plus `provenance_full.txt` (full SHA-256 list)
+- `scripts/generate_tables_and_figures.py`: builds every LaTeX table and result figure from the frozen JSON summaries in `results/` (with automatic fallback to `reproducibility/` in a clean checkout; no hard-coded result numbers, only preregistered gates are constants)
+- `scripts/compute_v3_3_posthoc_diagnostics.py`: read-only post-hoc constant-baseline and class-wise recall audit for v3.3 (reads the 100 test `.npz` files in `results/v3_3_orbit_disjoint/logits/` when present, or falls back automatically to `reproducibility/v3_3_posthoc_score_supplement.npz` in a clean checkout)
+- `scripts/build_reproducibility_supplement.py`: builds the checksummed clean-checkout supplement under `reproducibility/` from the frozen `results/` artifacts (read-only)
+- `reproducibility/`: checksummed clean-checkout reproducibility supplement (`v3_3_preflight.json`, `splits_frozen.json`, `v3_3_posthoc_score_supplement.npz`, `manifest.json`, `SHA256SUMS.txt`)
+- `tables/`: generated LaTeX tables, `v3_3_posthoc_diagnostics.json`, and `provenance_full.txt` (full SHA-256 list)
 - `figures/`: generated figures (vector PDF and 300-DPI PNG, Okabe–Ito colour-blind-safe palette)
 
 ## Clean-Checkout Experiment Reproduction
@@ -60,15 +63,33 @@ All commands below assume a clean checkout at the repository root with the Pytho
   .venv/bin/python scripts/run_v3_3_orbit_disjoint.py --run-confirmatory
   ```
 - The two arms have **matched nominal parameter counts** (161,252) and **matched CPU-traced operator compute**, not matched effective capacity: in P, a first-layer map [A B C] on [r; r; r] reduces algebraically to (A+B+C) r.
-- **Saved artifacts vs. deterministic regeneration:** saved artifacts are metrics JSONs (`summary.json`, `preflight.json`), per-cell `.npz` files holding targets, logits and per-episode joint scores, checkpoints, and `run.log`. They do **not** contain full observations or step-by-step state traces. Training-orbit membership is asserted by the split construction, but per-step training visitation is not logged to disk. Reconstructing observations and state traces requires **deterministic regeneration** (re-running the frozen script with the recorded seed keys).
+- **Deterministic observation replay vs. instrumented trace export:** saved v3.3 artifacts are metrics JSONs (`summary.json`, `preflight.json`), per-cell `.npz` files holding targets, fp16 logits, and exact per-step correctness masks, checkpoints, and `run.log`. They do **not** contain full observation sequences or internal step-by-step state traces, and per-step training pair visitation is not logged to disk (training-orbit membership is enforced by split construction).
+  - *Deterministic observation replay* reconstructs exact validation/test observation and target sequences from the frozen simulator and recorded seed keys (as performed by `paper/scripts/compute_v3_3_posthoc_diagnostics.py`, which verified 358,400/358,400 exact target matches).
+  - *Instrumented trace export* (capturing internal activations, specialist states, or per-step visitation logs) is **not** performed by `scripts/run_v3_3_orbit_disjoint.py`: the existing runner skips already-completed cells when resuming and does not export full internal traces. Obtaining internal traces requires adding an evaluation-time hook over saved checkpoints or running a separate instrumented script.
 
 *(Each confirmatory script also supports `--smoke` for a fast non-confirmatory engineering check.)*
 
-## Rebuild Tables, Figures, and PDF (from repository root)
+## Rebuild Tables, Figures, and PDF (Clean Checkout + Supplement)
+
+A clean git checkout tracks the frozen result summaries under `results/` (including `results/v3_3_orbit_disjoint/summary.json`) but does not track `results/v3_3_orbit_disjoint/preflight.json`, `results/many_specialist_pilot/splits_frozen.json`, or the 12 MB of raw fp16 logits under `results/v3_3_orbit_disjoint/logits/`. Those missing inputs are supplied in checksummed form under `paper/reproducibility/`:
+
+- `paper/reproducibility/v3_3_preflight.json`: exact copy of `results/v3_3_orbit_disjoint/preflight.json`
+- `paper/reproducibility/splits_frozen.json`: exact copy of `results/many_specialist_pilot/splits_frozen.json`
+- `paper/reproducibility/v3_3_posthoc_score_supplement.npz`: exact-output minimal supplement (486 KB) containing all 100 cells' saved targets (`a_stars`, `c_stars`), exact correctness masks (`W_joint`, `P_joint`), and exact fp16-logit argmax mismatch indicators (`W_fp16_mismatch`, `P_fp16_mismatch`)
+- `paper/reproducibility/manifest.json` & `paper/reproducibility/SHA256SUMS.txt`: SHA-256 digests of all supplement files and all 100 source `.npz` files
+
+From the repository root of a clean checkout (or a full working tree):
 
 ```bash
+# 1. Verify supplement checksums
+shasum -a 256 -c paper/reproducibility/SHA256SUMS.txt
+
+# 2. Rebuild Figure 0, all manuscript tables/figures, and the v3.3 post-hoc diagnostic table
 .venv/bin/python paper/scripts/make_task_architecture_fig.py
 .venv/bin/python paper/scripts/generate_tables_and_figures.py
+.venv/bin/python paper/scripts/compute_v3_3_posthoc_diagnostics.py
+
+# 3. Compile the IEEEtran PDF
 cd paper
 export PATH=/Library/TeX/texbin:$PATH
 pdflatex -interaction=nonstopmode main.tex
@@ -77,7 +98,9 @@ pdflatex -interaction=nonstopmode main.tex
 pdflatex -interaction=nonstopmode main.tex
 ```
 
-Read-only frozen result inputs (never edited): `results/comprehensive_study/pillar1_ledger.json`, `results/c8_option_a_h12/summary.json`, `results/v2_1_workspace_native/summary.json`, `results/v3_transformer_bridge/summary.json`, `results/v3_1_followup/summary.json`, `results/v3_2_matched_supervision/summary.json`, `results/v3_3_orbit_disjoint/summary.json`, `results/v3_3_orbit_disjoint/preflight.json`.
+Both table scripts prefer `results/` when present and automatically fall back to `paper/reproducibility/` in a clean checkout (override with `--supplement-dir` on `generate_tables_and_figures.py` or `--use-supplement` / `--supplement` on `compute_v3_3_posthoc_diagnostics.py`). Verified from a clean `git archive` checkout to reproduce all 10 files under `paper/tables/` bit-for-bit (`0` diffs).
+
+Read-only frozen result inputs (never edited): `results/comprehensive_study/pillar1_ledger.json`, `results/c8_option_a_h12/summary.json`, `results/v2_1_workspace_native/summary.json`, `results/v3_transformer_bridge/summary.json`, `results/v3_1_followup/summary.json`, `results/v3_2_matched_supervision/summary.json`, `results/v3_3_orbit_disjoint/summary.json`, `results/v3_3_orbit_disjoint/preflight.json` (or `paper/reproducibility/v3_3_preflight.json`), `results/many_specialist_pilot/splits_frozen.json` (or `paper/reproducibility/splits_frozen.json`).
 
 ## Preregistration Chronology Audit
 

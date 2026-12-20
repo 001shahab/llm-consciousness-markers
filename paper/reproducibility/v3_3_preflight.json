@@ -1,0 +1,223 @@
+{
+  "timestamp_eet": "2026-12-20 00:41:13 EET",
+  "all_passed": true,
+  "parent_lock": {
+    "path": "/Users/shahabanbarjafari/Desktop/MySandBox/llm-consciousness-markers/docs/V3_3_ORBIT_DISJOINT_PREREG_DOT.md",
+    "sha256": "1f0e2b3849abcc3226f1eea0406c3968742eac1c26adedbc2756025af44a0300"
+  },
+  "amendment_1": {
+    "path": "/Users/shahabanbarjafari/Desktop/MySandBox/llm-consciousness-markers/docs/V3_3_ORBIT_DISJOINT_PREREG_AMENDMENT_1.md",
+    "sha256": "25888f9e987939d8252245faa59fa3ff24e7ecd59daee53df98dbe82b4894ee6"
+  },
+  "script_sha256": "09dc0aa71750c224b5857bb65ea10bd50b71883197de008f61ceace928c23cc9",
+  "git": {
+    "head": "80a037bc7add43e37742d3b1c429330e3c2f624e",
+    "branch": "v12-draft",
+    "status_short": "M docs/IEEE_TAI_CLAIMS_AND_TAXONOMY.md\n M docs/R11_P1c_WRITEBACK_DIAG_PREREG_DRAFT.md\n?? docs/INTEROCEPTIVE_R1B_RULE_GENERALIZATION_PREREG.md\n?? docs/INTEROCEPTIVE_R3B_WORKSPACE_PREREG.md\n?? docs/INTEROCEPTIVE_R3C_WORKSPACE_PREREG.md\n?? docs/INTEROCEPTIVE_R3D_WORKSPACE_PREREG.md\n?? docs/INTEROCEPTIVE_R3E_WORKSPACE_PREREG.md\n?? docs/INTEROCEPTIVE_R3_WORKSPACE_PREREG.md\n?? docs/R11_P1c_AMENDMENT_A1_SOLVER.md\n?? docs/R11_P1c_CLOSURE_NOTE.md\n?? docs/R11_P1c_WRITEBACK_DIAG_PREREG.md\n?? docs/V2_WORKSPACE_NATIVE_SPEC.md\n?? docs/V3_3_ORBIT_DISJOINT_PREREG_AMENDMENT_1.md\n?? docs/V3_3_ORBIT_DISJOINT_PREREG_DOT.md\n?? paper/\n?? results/battery_v12_dryrun/\n?? results/causal_consequence_sim/\n?? results/causal_consequence_sim_v2/\n?? results/causal_consequence_sim_v2_1/\n?? results/interoceptive_r1b/\n?? results/interoceptive_r3/\n?? results/interoceptive_r3b/\n?? results/interoceptive_r3c/\n?? results/interoceptive_r3d/\n?? results/interoceptive_r3e/\n?? results/interoceptive_r3e_dev/\n?? results/many_specialist_detst/\n?? results/many_specialist_diag/\n?? results/many_specialist_e2e_fix/\n?? results/many_specialist_pilot/\n?? results/many_specialist_supervised/\n?? results/phase3_battery/gemma/instances/\n?? results/phase5_battery/gemma/STATS_v11.json.partial_4of25\n?? results/phase5_battery/gemma/SUMMARY_v11.md.partial_4of25\n?? results/phase5_battery/gemma/instances/\n?? results/phase5_smoke/\n?? results/phase5_train/\n?? results/pilot_v12_diag_fsw/run1.log\n?? results/pilot_v12_diag_fsw/run2.log\n?? results/pilot_v12_diag_fsw/run3_untrained.log\n?? results/pilot_v12_diag_fsw/run4_offset.log\n?? results/pilot_v12_diag_fsw/run5_centring.log\n?? results/pilot_v12_dryrun_leak/\n?? results/pilot_v12_dryrun_r7/\n?? results/pilot_v12_dryrun_r7ref/\n?? results/pilot_v12_p1c/\n?? results/pilot_v12_p1c_a1/\n?? results/pilot_v12_smoke_r9/\n?? results/v2_workspace_native/\n?? results/v3_3_orbit_disjoint/\n?? scripts/dev_interoceptive_r3e.py\n?? scripts/diag_many_specialist_e2e_fix.py\n?? scripts/diag_many_specialist_staged.py\n?? scripts/diag_many_specialist_supervised.py\n?? scripts/diag_p1c_writeback_a1_v12.py\n?? scripts/diag_p1c_writeback_v12.py\n?? scripts/pilot_many_specialist.py\n?? scripts/repro_spotcheck_s5.py\n?? scripts/run_causal_consequence_sim.py\n?? scripts/run_causal_consequence_sim_v2.py\n?? scripts/run_causal_consequence_sim_v2_1.py\n?? scripts/run_interoceptive_r1b.py\n?? scripts/run_interoceptive_r3.py\n?? scripts/run_interoceptive_r3b.py\n?? scripts/run_interoceptive_r3c.py\n?? scripts/run_interoceptive_r3d.py\n?? scripts/run_interoceptive_r3e.py\n?? scripts/run_many_specialist_eval_detst.py\n?? scripts/run_v2_workspace_native.py\n?? scripts/run_v3_3_orbit_disjoint.py"
+  },
+  "env": {
+    "python": "3.13.13",
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "device": "mps"
+  },
+  "sandbox_stream": {
+    "key": [
+      330330,
+      99,
+      0,
+      0,
+      6
+    ],
+    "derived_u32": 1630530068
+  },
+  "orbit_reachability_proof": {
+    "passed": true,
+    "transitions_checked": 180,
+    "invariance_violations": 0,
+    "fold_proofs": {
+      "1": {
+        "train_offsets": [
+          3,
+          4,
+          5
+        ],
+        "val_offsets": [
+          2
+        ],
+        "test_offsets": [
+          1
+        ],
+        "reachable_sizes": {
+          "train": 18,
+          "val": 6,
+          "test": 6
+        },
+        "pairwise_intersections": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        }
+      },
+      "2": {
+        "train_offsets": [
+          1,
+          4,
+          5
+        ],
+        "val_offsets": [
+          3
+        ],
+        "test_offsets": [
+          2
+        ],
+        "reachable_sizes": {
+          "train": 18,
+          "val": 6,
+          "test": 6
+        },
+        "pairwise_intersections": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        }
+      },
+      "3": {
+        "train_offsets": [
+          1,
+          2,
+          5
+        ],
+        "val_offsets": [
+          4
+        ],
+        "test_offsets": [
+          3
+        ],
+        "reachable_sizes": {
+          "train": 18,
+          "val": 6,
+          "test": 6
+        },
+        "pairwise_intersections": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        }
+      },
+      "4": {
+        "train_offsets": [
+          1,
+          2,
+          3
+        ],
+        "val_offsets": [
+          5
+        ],
+        "test_offsets": [
+          4
+        ],
+        "reachable_sizes": {
+          "train": 18,
+          "val": 6,
+          "test": 6
+        },
+        "pairwise_intersections": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        }
+      },
+      "5": {
+        "train_offsets": [
+          2,
+          3,
+          4
+        ],
+        "val_offsets": [
+          1
+        ],
+        "test_offsets": [
+          5
+        ],
+        "reachable_sizes": {
+          "train": 18,
+          "val": 6,
+          "test": 6
+        },
+        "pairwise_intersections": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        }
+      }
+    }
+  },
+  "jacobian_and_perturbation_audit": {
+    "W": {
+      "max_offdiag_jacobian": 0.00771894957870245,
+      "offdiag_jacobian_blocks": {
+        "d_s1_by_s2": 0.006450823973864317,
+        "d_s1_by_ctx": 0.0057324012741446495,
+        "d_s2_by_s1": 0.006361648440361023,
+        "d_s2_by_ctx": 0.00469786673784256,
+        "d_ctx_by_s1": 0.00771894957870245,
+        "d_ctx_by_s2": 0.006798136979341507
+      },
+      "max_offdiag_step_perturbation": 0.04978223145008087,
+      "max_offdiag_post_readback_perturbation": 1.2282257080078125
+    },
+    "P": {
+      "max_offdiag_jacobian": 0.0,
+      "offdiag_jacobian_blocks": {
+        "d_s1_by_s2": 0.0,
+        "d_s1_by_ctx": 0.0,
+        "d_s2_by_s1": 0.0,
+        "d_s2_by_ctx": 0.0,
+        "d_ctx_by_s1": 0.0,
+        "d_ctx_by_s2": 0.0
+      },
+      "max_offdiag_step_perturbation": 0.0,
+      "max_offdiag_post_readback_perturbation": 0.0
+    },
+    "passed": true
+  },
+  "compute_and_timing_audit": {
+    "passed": true,
+    "device": "mps",
+    "params_W": 161252,
+    "params_P": 161252,
+    "param_rel_diff": 0.0,
+    "flops": {
+      "W": {
+        "train_fwd_bwd_flops_B128_T6": 11842461696,
+        "eval_flops_B128_T6": 3971645440,
+        "eval_flops_B128_T10": 6470615040
+      },
+      "P": {
+        "train_fwd_bwd_flops_B128_T6": 11842461696,
+        "eval_flops_B128_T6": 3971645440,
+        "eval_flops_B128_T10": 6470615040
+      }
+    },
+    "flops_rel_diff": {
+      "train_fwd_bwd_T6": 0.0,
+      "eval_T6": 0.0,
+      "eval_T10": 0.0
+    },
+    "timing": {
+      "ms_per_paired_update_W_plus_P": 62.30133473291062,
+      "est_sec_per_fold_1800_updates": 117.14240251923911,
+      "est_total_min_50_folds": 97.6186687660326
+    },
+    "allocated_mem_mb": 6.138916015625
+  },
+  "obs_only_reference_dev_audit": {
+    "passed": true,
+    "total_decision_steps": 8960,
+    "act_acc": 1.0,
+    "cons_acc": 1.0,
+    "joint_acc": 1.0
+  }
+}

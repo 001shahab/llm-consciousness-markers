@@ -10,6 +10,7 @@ Outputs:
   - paper/tables/tab_v3_3_posthoc_diagnostics.tex
   - paper/tables/v3_3_posthoc_diagnostics.json
 """
+import argparse
 import json
 import os
 import sys
@@ -45,8 +46,39 @@ def regenerate_targets(pairs, allowed_offsets, world_stream, act_stream, s, f, T
 
 
 def main():
+    parser = argparse.ArgumentParser(
+        description="Read-only post-hoc diagnostic audit of the frozen v3.3 orbit-disjoint study."
+    )
+    parser.add_argument(
+        "--logits-dir",
+        default=os.path.join(ROOT, "results", "v3_3_orbit_disjoint", "logits"),
+        help="Directory containing the 100 saved v3.3 test NPZ files.",
+    )
+    parser.add_argument(
+        "--supplement",
+        default=os.path.join(ROOT, "paper", "reproducibility", "v3_3_posthoc_score_supplement.npz"),
+        help="Clean-checkout minimal score supplement NPZ (used if --logits-dir is absent or --use-supplement is set).",
+    )
+    parser.add_argument(
+        "--use-supplement",
+        action="store_true",
+        help="Force reading from --supplement even when --logits-dir is present.",
+    )
+    args = parser.parse_args()
+
     device = torch.device("cpu")
-    logits_dir = os.path.join(ROOT, "results", "v3_3_orbit_disjoint", "logits")
+    logits_dir = args.logits_dir
+    use_supplement = args.use_supplement or not os.path.isdir(logits_dir)
+    supp_data = None
+    if use_supplement:
+        if not os.path.isfile(args.supplement):
+            raise FileNotFoundError(
+                f"Neither logits dir ({logits_dir}) nor supplement ({args.supplement}) found."
+            )
+        print(f"[input mode] clean-checkout supplement: {args.supplement}")
+        supp_data = np.load(args.supplement)
+    else:
+        print(f"[input mode] full saved NPZ directory: {logits_dir}")
 
     cell_W_acc = []
     cell_P_acc = []
@@ -87,12 +119,19 @@ def main():
                     sp["test_pairs"], sp["test_offsets"],
                     v33.STREAM_TEST_WORLD, v33.STREAM_TEST_ACT, s, f, T, device,
                 )
-                npz_path = os.path.join(logits_dir, f"s{s}_f{f}_T{T}.npz")
-                d = np.load(npz_path)
-                a_saved = d["a_stars"]
-                c_saved = d["c_stars"]
-                W_joint = d["W_joint"].astype(np.int8)
-                P_joint = d["P_joint"].astype(np.int8)
+                cell_key = f"s{s}_f{f}_T{T}"
+                if use_supplement:
+                    a_saved = supp_data[f"{cell_key}__a_stars"]
+                    c_saved = supp_data[f"{cell_key}__c_stars"]
+                    W_joint = supp_data[f"{cell_key}__W_joint"].astype(np.int8)
+                    P_joint = supp_data[f"{cell_key}__P_joint"].astype(np.int8)
+                else:
+                    npz_path = os.path.join(logits_dir, f"{cell_key}.npz")
+                    d = np.load(npz_path)
+                    a_saved = d["a_stars"]
+                    c_saved = d["c_stars"]
+                    W_joint = d["W_joint"].astype(np.int8)
+                    P_joint = d["P_joint"].astype(np.int8)
 
                 n_steps = a_saved.size
                 total_steps += n_steps
@@ -110,16 +149,20 @@ def main():
                 cell_const_fixed_acc.append(float(const_fixed_mask.mean()))
 
                 # 4. fp16 logit argmax vs exact saved correctness masks
-                W_fp16_ok = (
-                    (d["W_act_logits"].argmax(axis=-1) == a_saved)
-                    & (d["W_cons_logits"].argmax(axis=-1) == c_saved)
-                ).astype(np.int8)
-                P_fp16_ok = (
-                    (d["P_act_logits"].argmax(axis=-1) == a_saved)
-                    & (d["P_cons_logits"].argmax(axis=-1) == c_saved)
-                ).astype(np.int8)
-                fp16_W_disagree += int(np.sum(W_fp16_ok != W_joint))
-                fp16_P_disagree += int(np.sum(P_fp16_ok != P_joint))
+                if use_supplement:
+                    fp16_W_disagree += int(np.sum(supp_data[f"{cell_key}__W_fp16_mismatch"]))
+                    fp16_P_disagree += int(np.sum(supp_data[f"{cell_key}__P_fp16_mismatch"]))
+                else:
+                    W_fp16_ok = (
+                        (d["W_act_logits"].argmax(axis=-1) == a_saved)
+                        & (d["W_cons_logits"].argmax(axis=-1) == c_saved)
+                    ).astype(np.int8)
+                    P_fp16_ok = (
+                        (d["P_act_logits"].argmax(axis=-1) == a_saved)
+                        & (d["P_cons_logits"].argmax(axis=-1) == c_saved)
+                    ).astype(np.int8)
+                    fp16_W_disagree += int(np.sum(W_fp16_ok != W_joint))
+                    fp16_P_disagree += int(np.sum(P_fp16_ok != P_joint))
 
                 # 5. Class-wise counts from exact saved correctness masks
                 j_saved = (a_saved.astype(np.int32) * 4 + c_saved.astype(np.int32)).reshape(-1)
