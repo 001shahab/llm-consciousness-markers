@@ -1,0 +1,28 @@
+\begin{table*}[!t]
+\centering
+\scriptsize
+\caption{v3.1 follow-up: 2$\times$2 horizon $\times$ initial-pair split per-step joint accuracy (mean $\pm$ SD; fam./unseen denote $t{=}0$ initial pairs), contrasts and strict-bottleneck trade-off.}
+\label{tab:v31}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Arm & Params & $T{=}6$ fam. & $T{=}6$ unseen & $T{=}10$ fam. & $T{=}10$ unseen \\
+\midrule
+\texttt{T\_ws\_native} & 167,897 & 0.8158 $\pm$ 0.0154 & 0.3209 $\pm$ 0.0153 & 0.7309 $\pm$ 0.0234 & 0.3099 $\pm$ 0.0125 \\
+\texttt{T\_ws\_strict\_bottleneck} & 167,933 & 0.8218 $\pm$ 0.0133 & 0.3451 $\pm$ 0.0505 & 0.7828 $\pm$ 0.0208 & 0.3296 $\pm$ 0.0455 \\
+\texttt{T\_causal\_fullctx\_cot} & 168,021 & 0.5278 $\pm$ 0.1908 & 0.5110 $\pm$ 0.1878 & 0.4417 $\pm$ 0.1371 & 0.4254 $\pm$ 0.1231 \\
+\texttt{T\_causal\_fullctx\_deep} & 168,269 & 0.3670 $\pm$ 0.0416 & 0.2871 $\pm$ 0.0543 & 0.3294 $\pm$ 0.0224 & 0.2699 $\pm$ 0.0485 \\
+\midrule
+\multicolumn{6}{l}{\emph{\texttt{T\_ws\_native} minus control: $\Delta$, Holm $p$, seeds favouring \texttt{T\_ws\_native}}} \\
+vs.\ \texttt{T\_ws\_strict\_bottleneck} & & $-$0.0060, 0.9535, 2/5 & $-$0.0242, 1.0000, 3/5 & $-$0.0519, 1.0000, 1/5 & $-$0.0197, 1.0000, 2/5 \\
+vs.\ \texttt{T\_causal\_fullctx\_cot} & & $+$0.2880, 0.0015, 4/5 & $-$0.1902, 1.0000, 0/5 & $+$0.2892, 0.0015, 5/5 & $-$0.1156, 1.0000, 0/5 \\
+vs.\ \texttt{T\_causal\_fullctx\_deep} & & $+$0.4488, 0.0015, 5/5 & $+$0.0338, 0.0015, 3/5 & $+$0.4015, 0.0015, 5/5 & $+$0.0399, 0.0015, 4/5 \\
+\midrule
+\multicolumn{6}{l}{\texttt{T\_ws\_native}: MC3a PASS (0.4158); MC4a \textbf{FAIL} ($\Delta$ $+$0.1848 [0.1705, 0.1999], 5/5)} \\
+\multicolumn{6}{l}{\texttt{T\_ws\_strict\_bottleneck}: MC3a \textbf{FAIL} (0.0009); MC4a PASS ($\Delta$ $+$0.4483 [0.4322, 0.4657], 5/5)} \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{\linewidth}{\footnotesize The CoT unseen-pair gain belongs to the full trained package (state supervision + teacher-forced exposure), not to an isolated scratchpad. Exp A1 passed 5/5 on familiar cells only. The MC3a/MC4a trade-off holds for this tested design only.}
+\end{table*}

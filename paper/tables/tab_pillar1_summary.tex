@@ -1,0 +1,20 @@
+\begin{table*}[!t]
+\centering
+\scriptsize
+\caption{Pillar 1: bolt-on workspaces on a frozen feedforward LLM (\texttt{google/gemma-4-E4B}).}
+\label{tab:pillar1}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{p{0.17\linewidth}p{0.38\linewidth}p{0.37\linewidth}}
+\toprule
+Study & Verdict & Key statistic \\
+\midrule
+v1.0 battery (H1--H8) & 2 of 8 supported (H6 \emph{preliminary}, H8); 1 mixed; 5 not supported & H6: $\phi_{\mathrm{wms}}$ 0.4209 vs.\ 0.3695, $\Delta$ $+$0.0514 [0.0301, 0.0725]; preliminary pending C8 \\
+v1.1 S5 battery & 0 of 4 passed (MC1 failed) & $n=240$ held-out items \\
+v1.2 pilots P1 / P1b & Failed pilots (0/8; 0/8 runs passed) & No v1.2 marker passes \\
+C8 Option A (H12) & \texttt{INCONCLUSIVE\_MANIPULATION\_CHECK\_FAILED}; 0 of 5 seeds met the recurrence-engagement threshold & $r_{S2}\in[0.01780, 0.02106]$ $<\rho_{\min 12}=0.044352$; S2$-$C8\_matched $+$0.0541 [0.0415, 0.0676] (\emph{descriptive only}); H6 preliminary/inconclusive \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{\linewidth}{\footnotesize H6 remains preliminary/inconclusive: in C8 Option A, 0 of 5 seeds met the preregistered recurrence-engagement threshold, so its S2$>$C8 contrast is descriptive only and is explicitly not evidence of the absence of recurrence. H8 is capability preservation, not workspace or consciousness evidence. Source: \texttt{pillar1\_ledger.json}, \texttt{c8\_option\_a\_h12/summary.json}.}
+\end{table*}

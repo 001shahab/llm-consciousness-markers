@@ -1,0 +1,35 @@
+\begin{table*}[!t]
+\centering
+\scriptsize
+\caption{v3.3 orbit-disjoint cross-specialist feedback study (10 seed bundles $\times$ 5 rotating difference-orbit folds, $T\in\{6,10\}$, 512 episodes/cell): shared ($W$) vs.\ private ($P$) feedback.}
+\label{tab:v33}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Bundle & $W$ joint & $P$ joint & $W{-}P$ & Act ($W/P$) & Label ($W/P$) & Full-ep ($W/P$) & Auto ($W/P$) \\
+\midrule
+0 & 0.3843 & 0.3517 & $+$0.0326 \checkmark & 0.4557 / 0.4815 & 0.5894 / 0.5483 & 0.0561 / 0.0092 & 0.3855 / 0.3185 \\
+1 & 0.4508 & 0.3424 & $+$0.1083 \checkmark & 0.5390 / 0.4920 & 0.6371 / 0.5444 & 0.0768 / 0.0428 & 0.4238 / 0.3168 \\
+2 & 0.3677 & 0.3190 & $+$0.0487 \checkmark & 0.4928 / 0.4892 & 0.5606 / 0.5348 & 0.0330 / 0.0082 & 0.3372 / 0.2638 \\
+3 & 0.4316 & 0.3984 & $+$0.0333 \checkmark & 0.5100 / 0.4960 & 0.5943 / 0.5505 & 0.0424 / 0.0508 & 0.4223 / 0.3702 \\
+4 & 0.3871 & 0.3975 & $-$0.0104 & 0.4806 / 0.5402 & 0.5791 / 0.5669 & 0.0254 / 0.0713 & 0.3758 / 0.3793 \\
+5 & 0.3801 & 0.3611 & $+$0.0190 & 0.4855 / 0.4739 & 0.5614 / 0.5424 & 0.0195 / 0.0111 & 0.3768 / 0.3370 \\
+6 & 0.3789 & 0.2669 & $+$0.1120 \checkmark & 0.4891 / 0.4371 & 0.5864 / 0.5043 & 0.0123 / 0.0008 & 0.3552 / 0.2338 \\
+7 & 0.4383 & 0.4104 & $+$0.0279 & 0.5206 / 0.5257 & 0.5874 / 0.5852 & 0.0727 / 0.0201 & 0.4301 / 0.3685 \\
+8 & 0.4944 & 0.4114 & $+$0.0830 \checkmark & 0.5587 / 0.5527 & 0.6540 / 0.5903 & 0.0967 / 0.1121 & 0.4881 / 0.3942 \\
+9 & 0.3391 & 0.3552 & $-$0.0161 & 0.4508 / 0.5060 & 0.5366 / 0.5497 & 0.0270 / 0.0139 & 0.3228 / 0.3167 \\
+\midrule
+Mean & 0.4052 & 0.3614 & $+$0.0438 & 0.4983 / 0.4994 & 0.5886 / 0.5517 & 0.0462 / 0.0340 & 0.3918 / 0.3299 \\
+\multicolumn{8}{l}{Primary ($W{-}P$ across 10 bundles): median $+$0.0329, mean $+$0.0438 (descriptive 95\% $t$-interval for the mean [0.0118, 0.0758], not the preregistered sign test), range [$-$0.0161, $+$0.1120]; \textbf{6/10 strictly $>$ 0.03, sign-test $p=0.3770$ (FAIL; gate $\ge 9/10$)}} \\
+\midrule
+\multicolumn{8}{l}{Per-offset mean $W{-}P$ (count $>0.03$) at $T{=}6$: $d{=}1$: $+$0.0970 (7/10), $d{=}2$: $+$0.0700 (6/10), $d{=}3$: $-$0.0287 (4/10), $d{=}4$: $+$0.0848 (7/10), $d{=}5$: $+$0.0109 (5/10)} \\
+\multicolumn{8}{l}{Per-offset mean $W{-}P$ (count $>0.03$) at $T{=}10$: $d{=}1$: $+$0.1068 (7/10), $d{=}2$: $+$0.0575 (6/10), $d{=}3$: $-$0.0279 (4/10), $d{=}4$: $+$0.0720 (7/10), $d{=}5$: $-$0.0040 (4/10)} \\
+\midrule
+\multicolumn{8}{l}{Donor swap ($t{=}3$, model-prediction match): $W$ match 0.1059 (recip loss 0.2809 vs.\ sham 0.1497, 24,207/25,600 elig.); $P$ match 0.1289 (recip loss 0.3759 vs.\ sham 0.1894, 24,180/25,600 elig.)} \\
+\multicolumn{8}{l}{Exact observation-only reference: 1.0000 across all 50 test cells; nominal params 161,252 vs.\ 161,252 (0.00\% diff); CPU-traced operator compute 0.00\% diff (MPS timing 62.30\,ms/pair).} \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{\linewidth}{\footnotesize \checkmark{} denotes bundle $W{-}P > 0.03$. Primary gate requires $\ge 9/10$ bundles strictly $>0.03$ (exact one-sided sign test $p\le 11/1024\approx 0.0107$); 6/10 fails the gate (below-gate is neither confirmation of a shared-feedback gain nor proof of equivalence or harm). Compute audit uses CPU-traced operator counts (MPS backward is not counted by \texttt{FlopCounterMode}) with MPS timing. Donor swaps measure match to donor model predictions on fixed current input, not simulator-verified counterfactual answers. Parity is in nominal parameter counts and CPU-traced operator compute, not effective capacity ($[A\;B\;C][r_m;r_m;r_m]=(A+B+C)r_m$ in $P$). Autonomous rollouts (Auto) have divergent prefixes across arms. Interim seed 0/1 fold scores appeared in a 01:00 EET progress log; frozen configuration, sample, and decision rule were unchanged.}
+\end{table*}

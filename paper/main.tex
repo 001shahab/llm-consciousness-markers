@@ -1,0 +1,290 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+\begin{document}
+
+\title{Functional Global-Workspace Indicators in Language Models and Small Transformers: A Preregistered Intervention Study with Conditional Architectural Scenarios}
+
+\author{Akbar Anbar Jafari, \IEEEmembership{Student Member, IEEE}, Cagri Ozcinar \IEEEmembership{Member, IEEE},  and Gholamreza Anbarjafari, \IEEEmembership{Senior Member, IEEE}
+\thanks{A. A. Jafari and Assoc. Prof. C. Ozcinar are with University of Tartu, Estonia (e-mail: \{akbar.anbar.jafari,chagri.ozchinar\}@ut.ee).}
+\thanks{Prof. G. Anbarjafari is with 3S Holding O\"U, Estonia and Estonian Business School, Tallinn, Estonia (e-mail: shb@3sholding.com).}
+\thanks{Manuscript draft prepared for submission to the \emph{IEEE Transactions on Artificial Intelligence}.}
+}
+
+\markboth{IEEE Transactions on Artificial Intelligence (draft)}{Jafari \emph{et al.}: Functional Global-Workspace Indicators}
+
+\maketitle
+
+\begin{abstract}
+We test whether functional global-workspace indicators arise in (i) a frozen feedforward large language model with bolt-on recurrent workspaces, (ii) a native recurrent workspace network, and (iii) parameter-matched ($\approx$168k-parameter) causal Transformers. Each study is preregistered with study-specific decision gates (including Holm--Bonferroni adjustment, positive 95\% bootstrap confidence-interval lower bounds, and 5/5 seed consistency where preregistered, with episode-level bootstrap intervals conditional on the five trained seeds) and manipulation checks (MC1--MC5). Subjective experience is undetermined; the experiments test functional indicators only. On \code{google/gemma-4-E4B}, v1.0 passed 2 of 8 markers (H6, a whole-minus-sum Gaussian mutual-information integration proxy, preliminary; H8 capability preservation), S5 passed 0 of 4 (MC1 failed), and in C8 Option A 0 of 5 seeds met the recurrence-engagement threshold, leaving H6 preliminary/inconclusive rather than evidence of the absence of recurrence. In the Transformer bridge, a workspace-native arm outperformed step-local, full-context and local-permutation controls on per-step joint accuracy (ID $+0.5404$ to $+0.6042$, OOD held-out initial pairs $+0.0694$ to $+0.1095$, 5/5 seeds) and passed MC1--MC3, but missed the MC4a gate ($+0.2093$ vs.\ $\geq 0.30$), falsifying H3-B (the workspace-native necessity hypothesis) in that tested regime. A 2$\times$2 follow-up separated horizon from held-out initial pairs, showing a larger initial-pair effect than horizon effect and a design-specific trade-off between top-down necessity and single-register sufficiency. In a matched state-supervision study, a chain-of-thought scratchpad/readback plus teacher-forcing package improved held-out initial-pair accuracy over a matched no-scratchpad Transformer ($+0.3754$, $+0.2534$, 5/5 seeds), whereas both held-out initial-pair workspace-versus-scratchpad contrasts missed the preregistered gate and demonstrate neither equivalence nor superiority. In an orbit-disjoint follow-up isolating cross-specialist feedback with centralized readout in both arms (10 seed bundles $\times$ 5 rotating difference-orbit folds, matched nominal parameter counts of 161,252 and matched CPU-traced operator compute), shared feedback ($W$) exceeded private feedback ($P$) by $>0.03$ in only 6 of 10 seed bundles (median $+0.0329$, mean $+0.0438$, exact one-sided sign test $p=0.3770$), missing the preregistered $\ge 9/10$ gate. We organize these findings in a conditional taxonomy (Scenarios X, Y, Z) limited strictly to the tested configurations.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Global workspace theory, consciousness indicators, Transformers, chain-of-thought, causal intervention, preregistration, negative results.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{C}{laims} that large language models (LLMs) are, or can never be, conscious are frequently made without operational definitions or falsifiable tests. Indicator-based frameworks \cite{butlin2023} instead derive testable computational properties from scientific theories of consciousness, most prominently Global Workspace Theory (GWT) \cite{baars1988,dehaene2011,mashour2020}. This paper tests such functional indicators by intervention against matched controls.
+
+\subsection{Epistemic Boundary}
+All experiments test \emph{functional} global-workspace indicators: zero-bypass routing (MC1), recurrent state dependence (MC2), top-down broadcast and multi-specialist binding (MC3), fixed-input counterfactual state transfer (MC4), and separation from parameter-matched controls (MC5). Passing or failing them is evidence about computational organization, not about phenomenal experience. First-person text produced by LLMs is linguistic behavior and is not evidence of felt subjectivity. Finite experiments on specific models cannot establish that LLMs can never be conscious.
+
+\noindent\textbf{Status.} Subjective experience: undetermined; current experiments test functional indicators only.
+
+\subsection{Conditional Architectural Taxonomy (Tested Configurations)}
+We frame the evidence as \textquotedblleft not in standard form; conditional scenarios X, Y, Z\textquotedblright, with every claim limited strictly to the tested architectures, $\approx$168k scale (in Pillars 2--3), and synthetic \code{DMHCC}/\code{LG-DMHCC} tasks:
+\begin{itemize}
+\item \emph{Default regime (tested):} frozen \code{google/gemma-4-E4B} with bolt-on adapters under passive language-modeling loss, and tested 3-layer ($\approx$168k) standard causal Transformers. These failed the tested criteria in our configurations.
+\item \emph{Scenario X (tested):} $\approx$19.8k and $\approx$168k native recurrent workspace architectures trained end-to-end on synthetic tasks. Recurrence and top-down dependence passed, single-register counterfactual sufficiency failed in Pillar 3, and on a strictly orbit-disjoint split with centralized readout in both arms (v3.3), shared cross-specialist feedback missed the preregistered $\ge 9/10$ gate over matched private feedback (6/10 bundles $>0.03$, $p=0.3770$).
+\item \emph{Scenario Y (tested):} closed-loop synthetic environments where workspace states govern actions with consequences. Closed-loop training enabled native recurrence; on the detached-arm contrast (\code{T_ws_native}$-$\code{T_detached_cons}), ID $\Delta=-0.0101$ [$-0.0173, -0.0035$] (Holm $p=0.9970$, 1/5) and OOD $\Delta=+0.0047$ [$-0.0034, 0.0127$] (Holm $p=0.1319$, 3/5), with no equivalence test run and auxiliary consequence-loss gradients into memory left intact.
+\item \emph{Scenario Z (tested):} a 6-layer ($\approx$168k) causal Transformer and a 3-layer ($\approx$168k) causal Transformer with a 4-token chain-of-thought (CoT) scratchpad/readback plus teacher-forcing package. Depth did not close the familiar initial-pair gap; the CoT package improved held-out initial-pair accuracy over no-scratchpad controls, while held-out initial-pair workspace-versus-scratchpad contrasts remain unresolved.
+\end{itemize}
+
+\subsection{Contributions}
+(1) A preregistered, multi-pillar falsification protocol with study-specific gates and manipulation checks. (2) Negative and preliminary/inconclusive results on bolt-on workspaces in a frozen LLM, reported in full. (3) A parameter-matched Transformer bridge in which the workspace-native arm separates from standard controls yet H3-B is falsified. (4) A 2$\times$2 design separating horizon from held-out initial pairs (with full disclosure of mitigation-induced index rotation), and a matched state-supervision study bounding what can be concluded about scratchpad/readback plus teacher-forcing packages versus workspaces. (5) An orbit-disjoint cross-specialist feedback test (v3.3) with matched parameters and CPU-traced operator FLOPs that reports an honest negative verdict against its preregistered gate. (6) Full artifact provenance (Appendix~\ref{app:prov}).
+
+\section{Related Work}
+\subsection{Global Workspace Theory and Positioning Beyond Goyal \emph{et al.}}
+GWT posits a limited-capacity workspace whose contents are broadcast to specialist processors \cite{baars1988}; the global neuronal workspace hypothesis gives it a neural formulation \cite{dehaene2011,mashour2020}. Deep-learning implementations include shared-workspace coordination among neural modules \cite{goyal2022} and proposals for a global latent workspace \cite{vanrullen2021}.
+
+Our study builds directly on the shared-workspace bottleneck motif of Goyal \emph{et al.} \cite{goyal2022}, who investigate architectural coordination among modular specialists for downstream generalization and systematicity. What is new here beyond \cite{goyal2022} is fourfold: (i) a preregistered, intervention-gated \emph{falsification} protocol (MC1--MC5) that separates wiring sanity checks from counterfactual state transfer and control separation; (ii) head-to-head evaluation across both frozen pretrained LLMs with bolt-on workspaces (Pillar 1) and parameter-matched causal Transformers including trained CoT scratchpad/readback packages (Pillars 2--3); (iii) full reporting of negative, inconclusive, and falsified outcomes (S5, P1/P1b, C8 Option A, H3-B falsification, and unresolved unseen workspace-versus-scratchpad contrasts) without post-hoc gate relaxation; and (iv) an explicit conditional taxonomy (Scenarios X, Y, Z) bounded strictly to functional indicators and tested configurations rather than general architectural or phenomenal claims.
+
+\subsection{Consciousness Indicator Frameworks}
+Butlin \emph{et al.} \cite{butlin2023} derive indicator properties from several theories and assess current AI systems against them. We operationalize a subset of GWT-derived indicators as preregistered manipulation checks.
+
+\subsection{Externalized Scratchpads and Chain-of-Thought}
+Intermediate-token scratchpads \cite{nye2021} and chain-of-thought prompting \cite{wei2022} externalize computation into the token stream of Transformers \cite{vaswani2017}. Teacher forcing \cite{williams1989} and the exposure bias it induces \cite{bengio2015} are central to interpreting such packages.
+
+\subsection{Causal Localization and Intervention}
+Activation patching and causal tracing \cite{meng2022} and causal-abstraction interchange interventions \cite{geiger2021} motivate our fixed-input counterfactual swaps (MC4).
+
+\section{Methodology and Preregistration Protocol}
+\subsection{Functional Indicators and Primary Hypothesis Definitions}
+Before reporting results, we define the manipulation checks (MC1--MC5) and the two named hypotheses referenced throughout the study (H6 in Pillar 1 and H3-B in Pillar 3).
+
+\emph{Manipulation checks (MC1--MC5).}
+MC1 (zero-bypass wiring check) zeroes the workspace vector $w_t$ before the executive readout and requires accuracy to collapse to or below the majority baseline. We explicitly distinguish MC1 from evidence of useful coordination: MC1 is an architectural routing sanity check confirming that the executive head cannot shortcut around $w_t$, and passing MC1 alone provides no evidence of cross-specialist integration or useful workspace computation. Useful coordination requires passing the downstream causal tests: MC2 zeroes or shuffles the recurrent state after $t{=}3$; MC3a zeroes the top-down broadcast $b^{\mathrm{td}}_{t-1}$; MC3b masks one active specialist ($s_2$) from cross-attention; MC4a swaps workspace memory $w_2$ from a donor episode at fixed step-$t{=}3$ input and measures exact donor-target match minus a matched sham swap (replacing an inactive distractor specialist encoder state); MC4b swaps $b^{\mathrm{td}}_2$ alone; and MC5 requires Holm-adjusted separation from every parameter-matched control.
+
+\emph{Definition of H6 and the $\Phi_{\mathrm{WMS}}$ Gaussian MI proxy (Pillar 1).}
+In Pillar 1 on frozen \code{google/gemma-4-E4B}, hidden states are tapped at four transformer layers $L \in \{14, 21, 28, 35\}$, projected via a fixed random projection to 8 dimensions per layer, and concatenated into $Z_t \in \mathbb{R}^{32}$ across token positions $t$ in held-out chunks. Writing $Z_t = [Z_t^{(1)}; Z_t^{(2)}; Z_t^{(3)}; Z_t^{(4)}]$ with $Z_t^{(m)} \in \mathbb{R}^8$, the whole-minus-sum Gaussian mutual-information integration proxy is
+\begin{equation}\label{eq:phi_wms}
+\Phi_{\mathrm{WMS}} = I_G(Z_t; Z_{t+1}) - \sum_{m=1}^{4} I_G\!\left(Z_t^{(m)}; Z_{t+1}^{(m)}\right),
+\end{equation}
+where for empirical covariance matrices $\Sigma_X, \Sigma_Y, \Sigma_{[X,Y]}$ regularized by $+10^{-6}I$,
+\begin{equation}\label{eq:gauss_mi}
+I_G(X; Y) = \frac{1}{2}\!\left(\log\det\Sigma_X + \log\det\Sigma_Y - \log\det\Sigma_{[X,Y]}\right).
+\end{equation}
+Hypothesis H6 tests whether adding the recurrent workspace (\code{S-full} in v1.0, or \code{S2} alone in C8 Option A) increases $\Phi_{\mathrm{WMS}}$ relative to the feedforward baseline \code{C1} (and, in C8 Option A, relative to a strength-matched feedforward layer-12 adapter control \code{C8_matched}).
+
+\emph{Definition of H3-B (Pillar 3).}
+In Pillar 3, hypothesis H3-B (workspace-native necessity) predicts that the workspace-native recurrent Transformer (\code{T_ws_native}) simultaneously (i) outperforms all four parameter-matched controls (\code{T_causal_step}, \code{T_causal_fullctx}, \code{T_local_perm}, \code{T_detached_cons}) on ID and OOD per-step joint accuracy (MC5) and (ii) passes MC1--MC4, including the MC4a single-register counterfactual swap gate ($\Delta \ge 0.30$ over matched sham). Per the frozen v3 preregistration, failing MC4 (or any of MC1--MC3) falsifies H3-B in the tested regime.
+
+\subsection{LG-DMHCC Task, Equations, Initial-Pair Split, and Worked Trajectory}
+Pillars 2--3 use the closed-loop many-specialist token environment (\code{DMHCC}/\code{LG-DMHCC}; Fig.~\ref{fig:task_arch}a) with $K{=}6$ channels, vocabulary size 36, an unrepeated cue frame at $t{=}0$, and $T{-}1$ active steps ($t=1,\dots,T{-}1$).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig0_task_and_architecture.pdf}
+\caption{(a) Closed-loop \code{LG-DMHCC} token environment showing the $t{=}0$ cue, per-step channel observations, rule-derived targets ($c^*_t = 2d^*_t + u^*_t$ is a diagnostic rule label, not an action-conditioned future-state forecast), and mitigation-induced $+1\bmod 6$ index rotation. (b) \code{T_ws_native} architecture separating local channel-wise specialist encoding from shared workspace cross-attention, factorized recurrent registers $w_t$, top-down FiLM broadcast $b^{\mathrm{td}}$, and strict zero-bypass executive readout $\mathrm{Dec}(w_t)$, alongside the four parameter-matched Pillar 3 controls.}
+\label{fig:task_arch}
+\end{figure*}
+
+\emph{Observations.}
+At $t{=}0$, each channel $k \in \{0,\dots,5\}$ emits a 7-token cue block
+\begin{equation}\label{eq:cue}
+x^{\mathrm{ch}}_{0,k} = \bigl[\text{CUE},\, \text{CH}_k,\, \text{flag}_k,\, s_{1,k},\, s_{2,k},\, r_k,\, h_{0,k}\bigr],
+\end{equation}
+where exactly one randomly selected channel $k_{\mathrm{cue}}$ has $\text{flag}_{k_{\mathrm{cue}}} = \text{VALID\_CH}$ and carries the true initial state $(s_{1,0}, s_{2,0}, r, h_0) \in \{0,\dots,5\}^2 \times \{0,1\} \times \{0,1,2\}$ ($s_{1,0}\neq s_{2,0}$), while the other five channels carry $\text{NOISE\_CH}$ with random distractors (37 tokens in the flattened causal-Transformer stream). At each active step $t \in \{1,\dots,T{-}1\}$, channel $k$ emits a 5-token block
+\begin{equation}\label{eq:obs}
+x^{\mathrm{ch}}_{t,k} = \bigl[\text{OBS},\, a_{t-1},\, \text{CH}_k,\, v_{t,k},\, u_{t,k}\bigr],
+\end{equation}
+with $v_{t,k}, u_{t,k} \in \{0,1\}$ sampled i.i.d.\ uniformly and $a_0 = \text{ACT\_NONE}$ (21 flat tokens ending in $\text{DEC}$).
+
+\emph{Rule-derived targets (not future-state forecasts).}
+Given latent state $(s_{1,t}, s_{2,t}, r, h_t)$ and observations $(v_t, u_t)$, \code{compute_targets} defines:
+\begin{align}
+u^*_t &= u_{t,s_{1,t}} \oplus u_{t,s_{2,t}}, \label{eq:ustar}\\
+d^*_t &= \begin{cases} \mathbf{1}[u^*_t{=}1 \wedge h_t{\ge}1], & r = 0, \\ \mathbf{1}[u^*_t{=}1 \vee h_t{=}2], & r = 1, \end{cases} \label{eq:dstar}\\
+a^{\mathrm{nom}}_t &= 2 v_{t,s_{1,t}} + v_{t,s_{2,t}} \in \{0,1,2,3\}, \label{eq:anom}\\
+a^*_t &= \begin{cases} 4\;(\text{ACT\_MIT}), & d^*_t = 1, \\ a^{\mathrm{nom}}_t, & d^*_t = 0, \end{cases} \qquad c^*_t = 2 d^*_t + u^*_t. \label{eq:astar_cstar}
+\end{align}
+Crucially, $c^*_t = 2 d^*_t + u^*_t \in \{0,1,2,3\}$ is a \emph{rule-derived diagnostic label} summarizing current-step danger and XOR parity, \emph{not} an action-conditioned future-state forecast. High agreement with $(a^*_t, c^*_t)$ therefore does not establish world modeling or planning.
+
+\emph{Closed-loop state transitions.}
+Executing action $a_t$ updates $(s_{1,t}, s_{2,t}, h_t)$ via \code{step_state}: for mitigation ($a_t = 4$),
+\begin{align}
+h_{t+1} &= \max(0, h_t - 1), \nonumber\\
+(s_{1,t+1}, s_{2,t+1}) &= \bigl((s_{1,t}+1)\bmod 6,\; (s_{2,t}+1)\bmod 6\bigr); \label{eq:trans_mit}
+\end{align}
+for non-mitigation ($a_t \in \{0,1,2,3\}$),
+\begin{align}
+(s_{1,t+1}, s_{2,t+1}) &= (s_{1,t}, s_{2,t}), \nonumber\\
+h_{t+1} &= \begin{cases} \min(2, h_t + 1), & u^*_t{=}1 \vee a_t{\neq}a^{\mathrm{nom}}_t, \\ h_t, & \text{otherwise}. \end{cases} \label{eq:trans_nonmit}
+\end{align}
+
+\emph{Held-out initial-pair split and rotation disclosure (v3--v3.2).}
+In v3, v3.1, and v3.2, the 30 ordered pairs $(i,j)$ ($i\neq j$) are partitioned into 20 \code{ID_PAIRS} and 10 \code{OOD_PAIRS}, sampled only as \emph{initial pairs at $t{=}0$}. Because \eqref{eq:trans_mit} rotates both indices by $+1\bmod 6$ upon every mitigation, all 10 of 10 \code{OOD_PAIRS} map into \code{ID_PAIRS} after one mitigation, and 10 of 20 \code{ID_PAIRS} map into \code{OOD_PAIRS} (e.g., $(5,0) \to (0,1)$). Accordingly, we label these splits \emph{familiar vs.\ held-out initial pairs} throughout. This rotation creates potential training-time exposure to held-out pairs rather than proof of actual leakage frequency or invalid accuracy; per-step pair visitation was not logged in the frozen v3--v3.2 summaries. Table~\ref{tab:traj} gives a concrete worked trajectory illustrating both the task rules and the $(5,0)\to(0,1)$ rotation.
+
+\begin{table*}[!t]
+\centering
+\scriptsize
+\caption{Worked \code{LG-DMHCC} trajectory ($t{=}0$ cue and steps $t{=}1,2$) starting from $(5,0) \in \texttt{ID\_PAIRS}$, showing mitigation-induced rotation to $(0,1) \in \texttt{OOD\_PAIRS}$.}
+\label{tab:traj}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{ccccccccc}
+\toprule
+Step & Latent $(s_1,s_2,r,h)$ & Observation (active channels / cue) & $u^*_t$ & $d^*_t$ & $a^{\mathrm{nom}}_t$ & Target $(a^*_t, c^*_t)$ & Executed $a_t$ & Next $(s_1,s_2,h)$ \\
+\midrule
+$t{=}0$ & $(5,0,0,1)$ & $k_{\mathrm{cue}}{=}2$: \code{VALID_CH} $(5,0,0,1)$; 5 \code{NOISE_CH} & --- & --- & --- & --- & \code{ACT_NONE} & $(5,0,1)$ \\
+$t{=}1$ & $(5,0,0,1)$ & $(v_{1,5},u_{1,5}){=}(1,1),\;(v_{1,0},u_{1,0}){=}(0,0)$ & $1\oplus 0{=}1$ & $1$ & $2$ & $(4\;\text{[MIT]},\; 3)$ & $4$ (MIT) & $(0,1,0)$ \\
+$t{=}2$ & $(0,1,0,0)$ & $(v_{2,0},u_{2,0}){=}(1,1),\;(v_{2,1},u_{2,1}){=}(0,1)$ & $1\oplus 1{=}0$ & $0$ & $2$ & $(2\;\text{[ACT\_2]},\; 0)$ & $2$ & $(0,1,0)$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Local Storage vs.\ Shared Workspace Access and Metrics}
+In \code{T_ws_native} (Fig.~\ref{fig:task_arch}b), each channel $k$ is encoded locally without cross-channel attention by a 2-layer RoPE \cite{su2021} causal Transformer modulated by FiLM \cite{perez2018} from the previous top-down broadcast $b^{\mathrm{td}}_{t-1}$:
+\begin{align}
+\tilde{x}_{t,k} &= E(x^{\mathrm{ch}}_{t,k}) \odot \bigl(1 + \tfrac{1}{2}\tanh\gamma(b^{\mathrm{td}}_{t-1})\bigr) + \beta(b^{\mathrm{td}}_{t-1}), \label{eq:film}\\
+h^{\mathrm{spec}}_{t,k} &= \mathrm{Enc}_{\mathrm{RoPE}}(\tilde{x}_{t,k})[-1] \in \mathbb{R}^{d_{\mathrm{model}}}. \label{eq:enc}
+\end{align}
+Shared workspace access occurs only via slot-asymmetric cross-attention queried by three factorized registers $w_{t-1} = [r_{s_1,t-1}; r_{s_2,t-1}; r_{\mathrm{ctx},t-1}]$ over $H^{\mathrm{spec}}_t = [h^{\mathrm{spec}}_{t,0},\dots,h^{\mathrm{spec}}_{t,5}]$:
+\begin{equation}\label{eq:slot_attn}
+\mathrm{att}_m = \mathrm{softmax}\!\left(\frac{q_m(r_{m,t-1}) K_m(H^{\mathrm{spec}}_t)^\top}{\sqrt{d_{\mathrm{reg}}}}\right) V_m(H^{\mathrm{spec}}_t),
+\end{equation}
+for $m \in \{s_1, s_2, \mathrm{ctx}\}$, followed by factorized GRU updates
+\begin{align}
+r_{s_1,t} &= \mathrm{GRU}_{s_1}([\mathrm{att}_{s_1};\, e_{a_{t-1}}],\, r_{s_1,t-1}), \nonumber\\
+r_{s_2,t} &= \mathrm{GRU}_{s_2}([\mathrm{att}_{s_2};\, e_{a_{t-1}}],\, r_{s_2,t-1}), \nonumber\\
+r_{\mathrm{ctx},t} &= \mathrm{GRU}_{\mathrm{ctx}}([\mathrm{att}_{s_1};\, \mathrm{att}_{s_2};\, \mathrm{att}_{\mathrm{ctx}};\, e_{a_{t-1}}],\, r_{\mathrm{ctx},t-1}). \label{eq:grus}
+\end{align}
+Setting $w_t = [r_{s_1,t}; r_{s_2,t}; r_{\mathrm{ctx},t}]$, the next broadcast is $b^{\mathrm{td}}_t = f_{\mathrm{td}}(w_t)$ and the strict zero-bypass executive readout computes $\hat{c}_t$ and $\hat{a}_t$ from $w_t$ alone (with $e_c = \alpha g(b_{\mathrm{ex}}) \odot \psi(\mathrm{softmax}(\hat{c}_t))$ fed into \code{act_head} in \code{T_ws_native} and set to $0$ in \code{T_detached_cons}). By contrast, \code{T_local_perm} maintains strictly local per-channel recurrent states with no shared cross-channel hub, \code{T_causal_step} processes only the current step's flat 21 tokens, and \code{T_causal_fullctx} attends autoregressively over the entire flattened episode prefix.
+
+\emph{Per-step joint accuracy vs.\ full-episode success.}
+All \code{joint_acc} values reported in v2.1 and v3--v3.2 measure \emph{per-step joint accuracy},
+\begin{equation}\label{eq:acc_step}
+\mathrm{Acc}_{\mathrm{step}} = \frac{1}{B(T-1)} \sum_{b=1}^{B} \sum_{t=1}^{T-1} \mathbf{1}\!\left[\hat{a}_{b,t}{=}a^*_{b,t} \wedge \hat{c}_{b,t}{=}c^*_{b,t}\right],
+\end{equation}
+which is strictly distinct from \emph{full-episode success},
+\begin{equation}\label{eq:acc_ep}
+\mathrm{Acc}_{\mathrm{ep}} = \frac{1}{B} \sum_{b=1}^{B} \mathbf{1}\!\left[\forall t{\ge}1:\;\hat{a}_{b,t}{=}a^*_{b,t} \wedge \hat{c}_{b,t}{=}c^*_{b,t}\right].
+\end{equation}
+Because v3 OOD shifted both horizon ($T{=}6\to 10$) and initial pairs simultaneously, v3.1 and v3.2 use a 2$\times$2 design ($T\in\{6,10\}$ $\times$ familiar/held-out initial pairs).
+
+\subsection{Study-Specific Preregistered Gates and Inference}
+Decision rules were fixed per study before data collection and were never relaxed afterwards:
+\begin{itemize}
+\item \emph{Pillar 1 (v1.0, S5, P1/P1b, C8 Option A):} v1.0 used per-hypothesis gates (H6 paired chunk-bootstrap 95\% CI $>0$; H8 noninferiority NLL margin $\log(1.02)$); S5 gated H9--H11 on MC1; exploratory pilots P1/P1b used the $\rho_{\min 28}=0.0703$ floor; C8 Option A required $r_{S2}\geq\rho_{\min 12}=0.044352$ in 5/5 seeds, strength-matchable C8 in 5/5 seeds, and all three H12 contrasts with Holm $p<0.05$, 95\% CI lower bound $\mathrm{CI}_{\mathrm{lo}}>0$, and 5/5 seeds positive.
+\item \emph{Pillars 2--3 (v2.1, v3) and v3.1/v3.2:} paired episode-level bootstrap ($B=2000$) \cite{efron1993} with Holm--Bonferroni adjustment within each preregistered family \cite{holm1979}. Primary contrasts pass only when Holm $p<0.05$, $\mathrm{CI}_{\mathrm{lo}}>0$, and 5/5 seeds favor the first arm. Study-specific MC4a floors are $\geq 0.50$ raw donor match in v2.1 and $\Delta\geq 0.30$ over sham in v3, v3.1, and v3.2.
+\item \emph{v3.3 orbit-disjoint study:} 10 independent seed bundles ($s=0,\dots,9$) $\times$ 5 rotating difference-orbit folds ($T\in\{6,10\}$, 512 test episodes per cell under common prescribed histories); primary gate requires bundle mean $W{-}P > 0.03$ in at least 9 of 10 bundles (exact one-sided sign test $p \le 11/1024 \approx 0.0107$; ties are not wins).
+\end{itemize}
+All paired episode-level bootstrap 95\% CIs are \emph{conditional on the five trained seeds}: they quantify sampling variability across the 512 evaluation episodes per cell for those fixed models, not across-seed population intervals. No equivalence test (e.g., TOST \cite{schuirmann1987}) was preregistered for any arm contrast; non-significant contrasts are never read as equivalence.
+
+\section{Experimental Results}
+\subsection{Pillar 1: Bolt-On Workspaces and C8}
+Table~\ref{tab:pillar1} summarizes Pillar 1. v1.0 supported H6 ($\Phi_{\mathrm{WMS}}$, preliminary) and H8 (capability preservation, not workspace evidence); S5 passed 0 of 4 with MC1 failed; the exploratory v1.2 pilot grids P1 and P1b both failed (0/8 runs each). In C8 Option A, 0 of 5 seeds met the recurrence-engagement threshold ($r_{S2}<\rho_{\min 12}$), so the S2$>$C8\_matched difference is descriptive only and neither rules out placement nor resolves H6. Accordingly, H6 is reported as \emph{preliminary/inconclusive} and explicitly \emph{not} as evidence of the absence of recurrence. The earlier smoke check overlapped the first 10 of 100 held-out chunks; this is disclosed and the confirmatory run was not altered.
+\input{tables/tab_pillar1_summary.tex}
+
+\subsection{Pillar 2: Workspace-Native Recurrent Baseline}
+In \code{v2.1} (19,825 parameters, seeds 200--204), \code{W_native} reached ID per-step joint accuracy $0.7977\pm0.2458$ and OOD $0.3062\pm0.0899$. MC2 and MC3 passed; MC1 failed on the consequence-drop floor in two non-grokked seeds; MC4a failed its 0.50 raw floor (0.3708 donor match); MC4b passed; MC5 failed against \code{C_no_consequence} and \code{C_detached_cons}.
+
+\subsection{Pillar 3: Transformer Bridge and H3-B Falsification}
+Table~\ref{tab:v3} reports the parameter-matched bridge (all arms within 0.11\%). \code{T_ws_native} exceeded \code{T_causal_step}, \code{T_causal_fullctx} and \code{T_local_perm} on ID ($T{=}6$, familiar initial pairs) and OOD ($T{=}10$, held-out initial pairs) on 5/5 seeds (Holm $p=0.0020$, $\mathrm{CI}_{\mathrm{lo}}>0$) and passed MC1--MC3. It missed the preregistered MC4a gate, so \textbf{H3-B is falsified in this tested regime}; no double dissociation is claimed. On the detached-arm contrast (\code{T_ws_native}$-$\code{T_detached_cons}), ID $\Delta=-0.0101$ [$-0.0173, -0.0035$] (Holm $p=0.9970$, 1/5) and OOD $\Delta=+0.0047$ [$-0.0034, 0.0127$] (Holm $p=0.1319$, 3/5); no equivalence test was run.
+\input{tables/tab_v3_bridge.tex}
+
+\subsection{v3.1 Follow-Up: Horizon, Held-Out Initial Pairs and Bottleneck}
+Table~\ref{tab:v31} shows that both workspace arms extrapolate to $T{=}10$ with modest loss on familiar initial pairs but drop to about 0.32--0.35 on held-out initial pairs, demonstrating a larger initial-pair effect than horizon effect in the tested 2$\times$2 design. A 6-layer causal Transformer did not close the familiar initial-pair gap (5/5 on familiar cells only). The CoT arm beat \code{T_ws_native} on held-out initial pairs on 5/5 seeds ($+0.1902$ at $T{=}6$, $+0.1156$ at $T{=}10$), an effect of the full trained scratchpad/readback plus teacher-forcing package, not of an isolated scratchpad. The strict bottleneck restored MC4a ($+0.4483$) while MC3a failed ($0.0009$), a trade-off for this tested design only.
+\input{tables/tab_v3_1_followup.tex}
+
+\subsection{v3.2 Matched State-Supervision Study}
+All four v3.2 arms (seeds 500--504) receive identical 4-field state targets. Scratchpad/readback plus teacher-forcing exposure is varied as a package (\code{T_ws_sup_tf} vs.\ \code{T_ws_sup_notf}, which also differ in feedforward width, $d_{ff}=157$ vs.\ $181$, to match total parameters within $\pm 0.15\%$). Estimated single-pass forward FLOPs ($2\times$MACs) are instrumented, while total compute was not matched (Table~\ref{tab:v32}, Fig.~\ref{fig:v32}). All bootstrap 95\% CIs are conditional on the five trained seeds. CoT outcomes are bimodal across seeds and are reported unfiltered.
+
+\emph{H-Scratchpad.} With state supervision matched inside the causal Transformer, the CoT scratchpad/readback plus teacher-forcing package improved held-out initial-pair per-step joint accuracy over \code{T_causal_sup_noscrat} ($+0.3754$ [0.3648, 0.3868] and $+0.2534$ [0.2449, 0.2619], 5/5, Holm $p=0.0020$, $\mathrm{CI}_{\mathrm{lo}}>0$); familiar-cell gains held on 3/5 seeds only.
+
+\emph{Workspace versus scratchpad on held-out initial pairs.} \code{T_ws_sup_tf}$-$\code{T_causal_cot_matched} was $-0.0125$ [$-0.0286$, 0.0033] (Holm $p=1.0000$, 3/5) at $T{=}6$ and $+0.1131$ [0.0982, 0.1278] (Holm $p=0.0020$, 3/5) at $T{=}10$; \code{T_ws_sup_notf}$-$CoT favored the workspace on 2/5 seeds in both cells. Both contrasts miss the full preregistered gate (5/5 seeds, Holm $p<0.05$, $\mathrm{CI}_{\mathrm{lo}}>0$) and demonstrate \textbf{neither equivalence nor superiority}.
+
+\emph{Bundled package.} \code{T_ws_sup_tf}$-$\code{T_ws_sup_notf} passed on 5/5 seeds in both held-out initial-pair cells ($+0.2372$, $+0.2419$, Holm $p=0.0020$, $\mathrm{CI}_{\mathrm{lo}}>0$), but \code{T_ws_sup_tf} bundles discrete state-token readback/feedback injection (\code{inj_s1}, \code{inj_s2}, \code{inj_ctx}) with teacher-forced exposure and uses $d_{ff}=157$ vs.\ $181$, so the contrast does not isolate teacher forcing.
+
+\emph{Horizon and manipulation checks.} Both workspace arms exceeded CoT on $T{=}10$ familiar initial pairs (5/5, Holm $p=0.0020$, $\mathrm{CI}_{\mathrm{lo}}>0$); at $T{=}6$ familiar the gate held on 4/5 seeds. Both arms passed MC1, MC2, MC3a/b and MC4a (Table~\ref{tab:v32oracle}, Fig.~\ref{fig:mc}), so the v3.1 MC3a/MC4a dissociation was design-specific.
+
+\emph{Diagnostic oracle replay.} Substituting true state tokens raised \code{T_ws_sup_tf} to near ceiling on held-out initial pairs, whereas CoT gaps were at most 0.0283 (Fig.~\ref{fig:oracle}). This diagnostic shows sensitivity to supplied ground-truth state only; it does not identify where errors first arise and supports no verdict.
+
+\input{tables/tab_v3_2_matrix.tex}
+\input{tables/tab_v3_2_oracle_and_mc.tex}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig1_v3_2_matrix.pdf}
+\caption{v3.2 predicted-state per-step joint accuracy (mean $\pm$ SD; familiar vs.\ held-out $t{=}0$ initial pairs) with per-seed points; the CoT arm's bimodality across seeds is visible.}
+\label{fig:v32}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig2_v3_2_oracle_diagnostic.pdf}
+\caption{\textbf{Diagnostic only.} Sensitivity to supplied ground-truth state (predicted-state vs.\ oracle-replay per-step joint accuracy; paired gaps with 95\% CIs conditional on the five trained seeds). No verdict uses oracle replay.}
+\label{fig:oracle}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig3_v3_2_mc_and_contrasts.pdf}
+\caption{Left: v3.2 primary contrasts with 95\% bootstrap CIs (conditional on the five trained seeds); filled markers meet the full preregistered gate (5/5 seeds, Holm $p<0.05$, and $\mathrm{CI}_{\mathrm{lo}}>0$), open markers miss it. Right: workspace manipulation-check effects with 95\% CIs.}
+\label{fig:mc}
+\end{figure*}
+
+\subsection{v3.3 Orbit-Disjoint Cross-Specialist Feedback Study}
+To eliminate mitigation-induced pair crossover, v3.3 partitions the 30 ordered pairs $(i,j)$ ($i\neq j$) into five difference orbits $d = (j - i)\bmod 6 \in \{1,2,3,4,5\}$, each containing six ordered pairs. Because mitigation shifts both indices by $+1\bmod 6$, $d$ is invariant under every legal action sequence (verified exhaustively across all 180 transitions, 0 violations). Across five rotating folds ($f=1,\dots,5$), fold $f$ tests on orbit $d{=}f$, validates on $d{=}1+(f\bmod 5)$, and trains on the remaining three orbits (18 train, 6 validation, and 6 test reachable active pairs; zero pairwise overlap; distractor cue slots still carry independent random pairs).
+
+Both arms share one graph with a matched nominal parameter count of 161,252 and centralized executive readout and isolate cross-specialist feedback: in shared feedback ($W$), each recipient $m\in\{s_1,s_2,\mathrm{ctx}\}$ receives $b^{\mathrm{td}}_m = f_{\mathrm{td}}([r_{s_1}; r_{s_2}; r_{\mathrm{ctx}}])$; in private feedback ($P$), each receives $b^{\mathrm{td}}_m = f_{\mathrm{td}}([r_m; r_m; r_m])$. Per prospective Amendment 1 (frozen prior to test access), \code{encode_specialists} runs once unconditioned with post-encoder per-recipient FiLM, \code{gru_ctx} cross-slot edges (\code{att_s1}, \code{att_s2}) are removed in both arms, auxiliary state heads and state-token readback injection are strictly owner-local, all three recurrent cells use \code{LinearGRUCell} for native operator tracing, Bernoulli teacher forcing anneals linearly from $1\to 0$ per episode-step over 1,800 updates (disabled at test), and \code{couple_alpha} $= 1.0$ is fixed. Preflight confirmed exact $0.0$ off-diagonal Jacobian and perturbation isolation in $P$ (vs.\ $0.0077$, $0.0498$, and $1.2282$ in $W$), exact nominal parameter-count parity ($161{,}252$ vs.\ $161{,}252$, $0.00\%$), and $0.00\%$ FLOPs difference under CPU-traced operator counts (\code{FlopCounterMode}: $11.84\times 10^9$ train forward+backward at $B{=}128, T{=}6$; $3.97\times 10^9$ eval $T{=}6$; $6.47\times 10^9$ eval $T{=}10$; MPS backward is not counted) with MPS timing ($62.30\,\mathrm{ms}$ per paired update, $6.14\,\mathrm{MB}$ allocated).
+
+\emph{Nominal versus effective capacity.} Matched nominal parameter counts and CPU-traced operator compute do not imply matched effective representational capacity: in $P$, a first-layer linear map $[A\;B\;C]$ acting on $[r_m; r_m; r_m]$ reduces algebraically to $(A+B+C)\,r_m$, so $P$'s feedback projection has a lower effective input dimension than $W$'s.
+
+\emph{Saved artifacts versus deterministic regeneration.} The saved v3.3 artifacts are metrics JSON files (\code{summary.json}, \code{preflight.json}), per-cell \code{.npz} files recording targets, logits, and per-episode joint scores, checkpoints, and the run log. They do not record full observations or step-by-step state traces. Training-orbit membership is guaranteed and asserted by the split construction, but per-step training pair visitation was not logged to disk. Observations and state traces can be reconstructed only by deterministic regeneration, that is, by re-running the frozen script with the recorded seed keys.
+
+\emph{Primary verdict (negative).} Across 10 independent seed bundles $\times$ 5 folds under common prescribed histories ($0.75$ exact rule action, $0.25$ uniform), $W$ averaged $0.4052$ and $P$ averaged $0.3614$ per-step joint accuracy (Table~\ref{tab:v33}). Bundle differences $W{-}P$ had mean $+0.0438$ (descriptive across-bundle 95\% $t$-interval for the mean, $[+0.0118, +0.0758]$; not the preregistered median-margin sign test), median $+0.0329$, and range $[-0.0161, +0.1120]$. Only \textbf{6 of 10 bundles strictly exceeded $0.03$} (exact one-sided sign test $p = 0.3770$), \textbf{failing the preregistered $\ge 9/10$ gate} ($p \le 11/1024 \approx 0.0107$). This negative verdict provides no confirmatory evidence that cross-specialist feedback improves orbit-disjoint generalization over matched private feedback, nor does it prove equivalence or harm.
+
+\emph{Secondary diagnostics.} Per-offset effects were heterogeneous: offsets $d\in\{1,2,4\}$ favored $W$ ($+0.0575$ to $+0.1068$), whereas $d{=}3$ favored $P$ ($-0.0287$ at $T{=}6$, $-0.0279$ at $T{=}10$) and $d{=}5$ was near zero ($+0.0109$, $-0.0040$). Mean action accuracy was nearly identical ($W$ $0.4983$ vs.\ $P$ $0.4994$), rule-label accuracy was $0.5886$ vs.\ $0.5517$, full-episode success remained low ($0.0462$ vs.\ $0.0340$), and autonomous closed-loop rollouts (whose prefixes diverge across arms) averaged $0.3918$ vs.\ $0.3299$. The exact observation-only reference scored $1.0000$ across all 50 test cells (dev $8{,}960/8{,}960$), confirming full task solvability from observations alone. In the secondary $t{=}3$ donor-swap check (measuring match to donor \emph{model predictions} on fixed current input, not simulator-verified counterfactual answers), $W$ achieved $0.1059$ joint donor-prediction match ($0.2252$ action, $0.3862$ label; recipient loss $0.2809$ vs.\ sham $0.1497$; $24{,}207/25{,}600$ eligible, $1{,}393$ unavailable) compared with $0.1289$ for $P$ ($0.2957$ action, $0.4301$ label; recipient loss $0.3759$ vs.\ sham $0.1894$; $24{,}180/25{,}600$ eligible, $1{,}420$ unavailable).
+
+\input{tables/tab_v3_3_orbit_disjoint.tex}
+
+\section{Discussion, Methodological Disclosures and Limitations}
+\begin{enumerate}
+\item \emph{Initial-pair split rotation (v3--v3.2).} In v3, v3.1, and v3.2, \code{ID_PAIRS} and \code{OOD_PAIRS} govern only the initial pair at $t{=}0$, while \code{step_state} rotates both active indices by $+1\bmod 6$ on every mitigation ($a_t{=}4$). All 10 of 10 \code{OOD_PAIRS} rotate into \code{ID_PAIRS} after one mitigation, and 10 of 20 \code{ID_PAIRS} rotate into \code{OOD_PAIRS} (e.g., $(5,0)\to(0,1)$). This constitutes potential training-time exposure to held-out pairs rather than proof of actual leakage frequency or invalid accuracy; per-step pair visitation was not logged in the frozen v3--v3.2 summaries. Testing strictly unreachable active pairs requires partitioning by the rotation-invariant difference orbit $(s_2 - s_1)\bmod 6$.
+\item \emph{Rule-derived target scope.} Because $c^*_t = 2d^*_t + u^*_t$ is a rule-derived diagnostic label rather than an action-conditioned future-state forecast, label agreement in \code{LG-DMHCC} does not establish world modeling or planning. Likewise, MC1 verifies only zero-bypass architectural wiring and is not itself evidence of useful cross-specialist coordination.
+\item \emph{H3-B falsified.} Per the frozen v3 preregistration, failing MC4 falsifies H3-B in this tested regime. It is reported alongside the ID/OOD gains, without a double-dissociation claim.
+\item \emph{\code{T_detached_cons} scope.} The arm zeros only the forward consequence-to-action vector $e_c$ before the action head; consequence-loss gradients into workspace memory are preserved. The detached-arm contrast (\code{T_ws_native}$-$\code{T_detached_cons}: ID $-0.0101$ [$-0.0173, -0.0035$], Holm $p=0.9970$, 1/5; OOD $+0.0047$ [$-0.0034, 0.0127$], Holm $p=0.1319$, 3/5) tests only $e_c$, and no equivalence test was run.
+\item \emph{$d_{ff}$ discrepancy (v3).} The v3 preregistration lists $d_{ff}{=}264$ for \code{T_causal_step} and \code{T_causal_fullctx}; the executed script used $d_{ff}{=}284$ (and $d_{ff}{=}316$, $d_{loc}{=}64$ instead of 232/40 for \code{T_local_perm}) to reach parameter parity within 0.11\%. The preregistration was not edited; both hashes are disclosed.
+\item \emph{H6 preliminary/inconclusive.} In C8 Option A, 0 of 5 seeds met the recurrence-engagement threshold; H6 remains preliminary/inconclusive and is explicitly not evidence of the absence of recurrence.
+\item \emph{v3.1 caveats.} The CoT held-out initial-pair gain belongs to the full trained scratchpad/readback plus teacher-forcing package; Exp A1 passed 5/5 on familiar cells only; the bottleneck trade-off applies to that tested design only.
+\item \emph{v3.2 caveats.} Held-out initial-pair workspace-versus-scratchpad contrasts missed the full preregistered gate (5/5 seeds, Holm $p<0.05$, $\mathrm{CI}_{\mathrm{lo}}>0$) and show neither equivalence nor superiority; no equivalence test was run. Episode-level bootstrap 95\% CIs are conditional on the five trained seeds. Both CoT and \code{T_ws_sup_tf}$-$\code{T_ws_sup_notf} bundle scratchpad/readback with teacher forcing, and \code{T_ws_sup_tf} vs.\ \code{T_ws_sup_notf} also differ in feedforward width ($d_{ff}=157$ vs.\ $181$). Oracle replay is diagnostic only and measures sensitivity to supplied ground-truth state rather than identifying where errors first arise. Workspace arms have lower estimated single-pass forward FLOPs ($2\times$MACs), while total compute was not matched and no FLOPs-matched control was run.
+\item \emph{v3.3 orbit-disjoint disclosures and negative verdict.} (a) Interim test scores (seed 0 and seed 1 folds) were exposed in a 01:00 EET progress log during execution; the frozen configuration, sample, and decision rule were not changed afterward. (b) The compute audit reports CPU-traced operator counts (\code{FlopCounterMode}; MPS backward is not counted) together with MPS timing and memory. (c) Secondary donor swaps measure match to donor model predictions on fixed current input, not simulator-verified counterfactual answers. (d) Parity refers to matched nominal parameter counts and CPU-traced operator compute, not matched effective capacity, since $[A\;B\;C][r_m;r_m;r_m]=(A+B+C)r_m$ in $P$. (e) Saved score files contain targets, logits, and per-episode joint scores but not full observations or state traces, and training visitation was not saved; those require deterministic regeneration from the frozen script and seeds. With 6/10 bundles strictly $>0.03$ ($p=0.3770$), v3.3 fails its preregistered $\ge 9/10$ gate; below-gate is neither confirmation of a shared-feedback advantage nor proof of equivalence or harm.
+\item \emph{Scope.} All X/Y/Z findings are limited strictly to the tested configurations: frozen \code{google/gemma-4-E4B} in Pillar 1 and synthetic \code{DMHCC}/\code{LG-DMHCC} models of $\approx$168k parameters or fewer in Pillars 2--3. Nothing transfers to larger or pretrained LLMs without further tests, and five seeds limit precision for bimodal arms.
+\item \emph{Implications.} In the tested configurations, the default regime did not pass our functional global-workspace criteria; whether functional indicators arise under Scenarios X, Y, or Z remains conditional on architecture and training. No result here bears on phenomenal experience.
+\end{enumerate}
+
+\section{Conclusion}
+Under preregistered, intervention-based tests with study-specific gates, bolt-on workspaces on frozen \code{google/gemma-4-E4B} did not yield confirmed workspace passes, and in C8 Option A 0 of 5 seeds met the recurrence-engagement threshold, leaving H6 preliminary/inconclusive rather than evidence of the absence of recurrence. In the tested $\approx$168k synthetic configurations, workspace-native Transformers separate from matched standard controls and pass recurrence and top-down checks, yet H3-B was falsified in Pillar 3 and later sufficiency results are design-dependent. A CoT scratchpad/readback plus teacher-forcing package improves held-out initial-pair per-step joint accuracy over a matched no-scratchpad Transformer, while held-out initial-pair workspace-versus-scratchpad comparisons remain unresolved. Finally, on a strictly orbit-disjoint split isolating cross-specialist feedback with matched parameters and CPU-traced operator FLOPs (v3.3), shared feedback exceeded private feedback by $>0.03$ in only 6 of 10 seed bundles ($p=0.3770$), missing the preregistered $\ge 9/10$ gate. Within the tested configurations, whether functional global-workspace indicators arise under Scenarios X, Y, or Z remains conditional rather than established. Subjective experience: undetermined; current experiments test functional indicators only.
+
+\appendices
+\section{Artifact and SHA-256 Provenance}\label{app:prov}
+Hashes are computed at build time by \url{paper/scripts/generate_tables_and_figures.py}.
+\input{tables/tab_artifact_provenance.tex}
+
+\section*{Acknowledgment}
+[TODO: Insert authors' IEEE AI-use disclosure statement before submission.]
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
+

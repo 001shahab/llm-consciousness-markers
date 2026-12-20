@@ -1,0 +1,28 @@
+\begin{table*}[!t]
+\centering
+\scriptsize
+\caption{v3.2 \textbf{diagnostic-only} oracle state replay vs.\ predicted state (per-step joint accuracy, gap [95\% CI], seeds with positive gap) and workspace manipulation checks.}
+\label{tab:v32oracle}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lcc}
+\toprule
+Cell & \texttt{T\_ws\_sup\_tf} pred.\ $\to$ oracle & \texttt{T\_causal\_cot\_matched} pred.\ $\to$ oracle \\
+\midrule
+$T{=}6$ fam. & 1.0000 $\to$ 1.0000, $+$0.0000 [0.0000, 0.0000] (0/5) & 0.6423 $\to$ 0.6476, $+$0.0052 [0.0013, 0.0095] (3/5) \\
+$T{=}6$ unseen & 0.6277 $\to$ 0.9996, $+$0.3720 [0.3584, 0.3858] (5/5) & 0.6402 $\to$ 0.6558, $+$0.0156 [0.0105, 0.0210] (4/5) \\
+$T{=}10$ fam. & 1.0000 $\to$ 1.0000, $+$0.0000 [0.0000, 0.0000] (0/5) & 0.5118 $\to$ 0.5306, $+$0.0188 [0.0149, 0.0230] (5/5) \\
+$T{=}10$ unseen & 0.6223 $\to$ 1.0000, $+$0.3777 [0.3636, 0.3913] (5/5) & 0.5092 $\to$ 0.5375, $+$0.0283 [0.0235, 0.0331] (4/5) \\
+\midrule
+\multicolumn{3}{l}{\emph{Workspace manipulation checks (both arms)}} \\
+Check & \texttt{T\_ws\_sup\_tf} & \texttt{T\_ws\_sup\_notf} \\
+MC1 zero-bypass & PASS (max std 0.0) & PASS (max std 0.0) \\
+MC2 recurrence $t{=}3$ & PASS (zero 0.7387, shuf 0.7250) & PASS (zero 0.7359, shuf 0.7259) \\
+MC3a zero top-down & PASS (0.2209 [0.2109, 0.2313]) & PASS (0.0765 [0.0711, 0.0820]) \\
+MC3b mask $s_2$ & PASS (0.7068) & PASS (0.7339) \\
+MC4a mem.\ swap $-$ sham & PASS ($+$0.8112 [0.7985, 0.8239], 5/5) & PASS ($+$0.5595 [0.5440, 0.5766], 5/5) \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{\linewidth}{\footnotesize Oracle replay substitutes true state tokens; it is diagnostic only, measures sensitivity to supplied ground-truth state, and supports no verdict. 95\% CIs are conditional on the 5 trained seeds.}
+\end{table*}
